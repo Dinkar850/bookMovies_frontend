@@ -6,7 +6,7 @@ import {
     styled,
 } from '@mui/material';
 
-import movieIconsBg from '@assets/images/movie-icons-bg.png';
+import movieIconsBg from '@assets/images/movie-icons-bg.webp';
 import { COLORS, SCROLLBAR } from '@constants';
 
 export const OuterContainer = styled(MuiStack)({

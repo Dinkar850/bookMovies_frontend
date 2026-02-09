@@ -36,17 +36,6 @@ const commonConfig: UserConfig = {
 
                     return '[name]-[hash][extname]';
                 },
-                manualChunks: {
-                    react: ['react', 'react-dom'],
-                    mui: [
-                        '@mui/material',
-                        '@mui/system',
-                        '@emotion/react',
-                        '@emotion/styled',
-                        '@mui/icons-material',
-                    ],
-                    charts: ['recharts'],
-                },
             },
         },
     },
