@@ -7,15 +7,15 @@ import {
 } from '@mui/material';
 
 import movieIconsBg from '@assets/images/movie-icons-bg.webp';
-import { COLORS, SCROLLBAR } from '@constants';
 
-export const OuterContainer = styled(MuiStack)({
+export const OuterContainer = styled(MuiStack)(({ theme: { palette } }) => ({
     height: '100dvh',
 
     backgroundImage: `
-        radial-gradient(circle at top center, ${alpha(COLORS.LIGHT_BLUE[600], 0.3)}, transparent 65%)
+        radial-gradient(circle at top center, ${alpha(palette.primary.dark, 0.3)}, transparent 65%)
       `,
 
+    // Spans background to the whole page with repetition and prevents styles from interfering with main content
     '&::before': {
         content: '""',
         position: 'fixed',
@@ -27,7 +27,7 @@ export const OuterContainer = styled(MuiStack)({
         pointerEvents: 'none',
         zIndex: -1,
     },
-});
+}));
 
 export const InnerContainer = styled(MuiContainer)<MuiContainerProps>(() => ({
     display: 'flex',
@@ -39,14 +39,4 @@ export const ContentWrapper = styled(MuiStack)({
     flex: 1,
     overflowY: 'auto',
     scrollbarGutter: 'stable',
-
-    '&::-webkit-scrollbar-thumb': {
-        backgroundColor: 'transparent',
-    },
-
-    '&:hover': {
-        '&::-webkit-scrollbar-thumb': {
-            backgroundColor: SCROLLBAR.COLOR,
-        },
-    },
 });
