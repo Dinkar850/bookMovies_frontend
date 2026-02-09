@@ -3,11 +3,6 @@ import type {
     MixinsOptions,
 } from '@mui/material/styles/createMixins';
 
-/**
- * Creates a CSS block for clamping text to a specified number of lines
- * @param lines - Number of Lines to clamp
- * @returns Returns Line clamp CSS properties
- */
 const lineClamp = (lines: number = 1): CSSProperties => ({
     display: '-webkit-box',
     overflow: 'hidden',
@@ -16,6 +11,20 @@ const lineClamp = (lines: number = 1): CSSProperties => ({
     WebkitLineClamp: lines,
 });
 
+const flexContainer = (
+    gap: string = '0px',
+    alignItems: string = 'stretch',
+    justifyContent: string = 'flex-start',
+    flexDirection: 'row' | 'column' = 'row',
+): CSSProperties => ({
+    display: 'flex',
+    gap,
+    flexDirection: flexDirection,
+    alignItems,
+    justifyContent,
+});
+
 export const mixins: MixinsOptions = {
     lineClamp,
+    flexContainer,
 };

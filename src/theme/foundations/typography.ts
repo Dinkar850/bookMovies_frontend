@@ -4,41 +4,88 @@ import type {
     TypographyUtils,
 } from '@mui/material/styles/createTypography';
 
-import { HTML_FONT_SIZE } from '@constant';
+import { FONT_SIZES, HTML_FONT_SIZE } from '@constants';
 
 /* Custom px to rem function */
 const typographyUtil: TypographyUtils = {
     /**
      * Converts a pixel value to rem units.
-     * @param px - The pixel value to convert.
+     * @param px The pixel value to convert.
      * @returns The equivalent value in rem units as a string.
      */
-    pxToRem: (px: number) => `${px / HTML_FONT_SIZE}` + 'rem',
+    pxToRem: (px: number) => `${px / HTML_FONT_SIZE}rem`,
 };
 
-// TODO: Add the necessary typographies here.
 /**
  * Creates a typography block with various styles
- * @param theme - Theme object to access the breakpoints.
+ * @param theme Theme object to access the breakpoints.
  * @returns The function returns a TypographyOptions object, which includes various typography settings,
  */
 const typographyStyle = (theme: Theme): TypographyOptions => ({
-    fontFamily: 'Inter',
+    fontFamily:
+        'Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif',
     htmlFontSize: HTML_FONT_SIZE,
-
-    fontWeightLight: 400,
-    fontWeightRegular: 500,
-    fontWeightMedium: 600,
+    fontWeightLight: 300,
+    fontWeightRegular: 400,
+    fontWeightMedium: 500,
 
     h1: {
-        fontSize: typographyUtil.pxToRem(30),
+        fontSize: typographyUtil.pxToRem(FONT_SIZES['xl']),
         fontWeight: 700,
-        lineHeight: typographyUtil.pxToRem(45),
+        lineHeight: 1.3,
 
         [theme.breakpoints.up('md')]: {
-            fontSize: typographyUtil.pxToRem(48),
-            lineHeight: typographyUtil.pxToRem(62.5),
+            fontSize: typographyUtil.pxToRem(FONT_SIZES['xxl']),
         },
+    },
+
+    h2: {
+        fontSize: typographyUtil.pxToRem(FONT_SIZES['lg']),
+        fontWeight: 700,
+        lineHeight: 1.5,
+    },
+
+    button: {
+        fontSize: typographyUtil.pxToRem(FONT_SIZES['sm']),
+        fontWeight: 600,
+        lineHeight: 1.5,
+        textTransform: 'none',
+    },
+
+    body1: {
+        fontSize: typographyUtil.pxToRem(FONT_SIZES['md']),
+        fontWeight: 400,
+        lineHeight: 1.5,
+    },
+
+    body2: {
+        fontSize: typographyUtil.pxToRem(FONT_SIZES['sm']),
+        fontWeight: 400,
+        lineHeight: 1.5,
+    },
+
+    subtitle1: {
+        fontSize: typographyUtil.pxToRem(FONT_SIZES['md']),
+        fontWeight: 600,
+        lineHeight: 1.5,
+    },
+
+    subtitle2: {
+        fontSize: typographyUtil.pxToRem(FONT_SIZES['md']),
+        fontWeight: 500,
+        lineHeight: 1.5,
+    },
+
+    overline: {
+        fontSize: typographyUtil.pxToRem(FONT_SIZES['sm']),
+        fontWeight: 600,
+        lineHeight: 1.5,
+    },
+
+    caption: {
+        fontSize: typographyUtil.pxToRem(FONT_SIZES['xs']),
+        fontWeight: 400,
+        lineHeight: 1.5,
     },
 });
 

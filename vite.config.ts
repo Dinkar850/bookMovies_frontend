@@ -7,7 +7,14 @@ import react from '@vitejs/plugin-react';
 
 /* Common Config for both PROD and DEV mode */
 const commonConfig: UserConfig = {
-    plugins: [react(), tsconfigPaths()],
+    plugins: [
+        react({
+            babel: {
+                plugins: ['babel-plugin-react-compiler'],
+            },
+        }),
+        tsconfigPaths(),
+    ],
     /* Customizing build folder structure */
     build: {
         /* 
@@ -18,13 +25,27 @@ const commonConfig: UserConfig = {
         rollupOptions: {
             output: {
                 entryFileNames: 'js/[name]-[hash].js',
-                assetFileNames: ({ name }) => {
-                    if (/\.(webp|jpe?g|png)$/.test(name ?? '')) {
+                assetFileNames: (assetInfo) => {
+                    const file = assetInfo.originalFileNames[0] ?? '';
+                    const ext = file.split('.').pop() ?? '';
+                    if (/\.(webp|jpe?g|png)$/.test(ext)) {
                         return 'assets/images/[name]-[hash][extname]';
                     }
-                    if (/\.(woff2|ttf)$/.test(name ?? ''))
+                    if (/\.(woff2|ttf)$/.test(ext))
                         return 'assets/fonts/[name]-[hash][extname]';
+
                     return '[name]-[hash][extname]';
+                },
+                manualChunks: {
+                    react: ['react', 'react-dom'],
+                    mui: [
+                        '@mui/material',
+                        '@mui/system',
+                        '@emotion/react',
+                        '@emotion/styled',
+                        '@mui/icons-material',
+                    ],
+                    charts: ['recharts'],
                 },
             },
         },
@@ -45,7 +66,7 @@ export default defineConfig(({ mode }): UserConfig => {
                 /* Image optimization for production build */
                 ViteImageOptimizer({
                     test: /\.(jpe?g|webp|png)$/i,
-                    includePublic: false,
+                    includePublic: true,
                     logStats: true,
                     jpg: {
                         quality: 90,
