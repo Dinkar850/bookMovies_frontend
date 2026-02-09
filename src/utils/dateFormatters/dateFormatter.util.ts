@@ -5,13 +5,13 @@ import { DATE_FORMATTER_OPTIONS } from './dateFormatter.options';
 /**
  * Formats a given date string into a localized date string based on the specified locale and formatting options.
  *
- * @param date - The date string to be formatted.
- * @param options - options for customizing date.
- * @param locale - a culturally specific convention for presenting dates.
+ * @param date The date string to be formatted.
+ * @param options Options for customizing date.
+ * @param locale A culturally specific convention for presenting dates.
  * @returns A formatted date string.
  */
 export const dateFormatter = (
-    date: string,
+    date: string | Date,
     options: Intl.DateTimeFormatOptions = DATE_FORMATTER_OPTIONS,
     locale: Intl.LocalesArgument = LOCALE.DEFAULT,
 ) => {

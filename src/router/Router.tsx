@@ -1,8 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom';
 
 import { Error } from '@components';
-import { STATUS_CODES } from '@constants';
-import { ROUTES } from '@constants';
+import { ROUTES, STATUS_CODES } from '@constants';
 import { RootLayout } from '@layouts';
 import { Home } from '@pages';
 

@@ -15,10 +15,10 @@ const LOCALE_CURRENCY_MAP: Record<string, string> = {
  * Formats a number as compact form, `1000 -> 1K`, adds currency if currency is passed
  * Currency is inferred from the locale by default
  *
- * @param value - Numeric value to format
- * @param currency - Override currency code (e.g. "USD", "INR")
- * @param options - Intl.NumberFormat options (compact by default)
- * @param locale - Locale used for formatting (defaults to DEFAULT_LOCALE)
+ * @param value Numeric value to format
+ * @param currency Whether to format as currency (currency code is inferred from locale)
+ * @param options Intl.NumberFormat options (compact by default)
+ * @param locale Locale used for formatting (defaults to DEFAULT_LOCALE)
  *
  */
 export const numberFormatter = (

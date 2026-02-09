@@ -12,10 +12,10 @@ const lineClamp = (lines: number = 1): CSSProperties => ({
 });
 
 const flexContainer = (
-    gap: string = '0px',
-    alignItems: string = 'stretch',
-    justifyContent: string = 'flex-start',
-    flexDirection: 'row' | 'column' = 'row',
+    gap: CSSProperties['gap'] = '0px',
+    alignItems: CSSProperties['alignItems'] = 'stretch',
+    justifyContent: CSSProperties['justifyContent'] = 'flex-start',
+    flexDirection: CSSProperties['flexDirection'] = 'row',
 ): CSSProperties => ({
     display: 'flex',
     gap,

@@ -21,10 +21,4 @@ export const scrollbarStyles = {
         borderRadius: SCROLLBAR.BORDER_RADIUS,
         transition: 'all 1s ease',
     },
-
-    '*:hover': {
-        '*::-webkit-scrollbar-thumb': {
-            backgroundColor: SCROLLBAR.COLOR,
-        },
-    },
 } satisfies CSSObject;

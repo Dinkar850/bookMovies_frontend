@@ -9,7 +9,7 @@ export const errorConfig = {
     404: {
         title: 'Page Not Found',
         description:
-            'Oops! Looks like you followed a bad link. If you think this is a problem with us, let us know!.',
+            'Oops! Looks like you followed a bad link. If you think this is a problem with us, let us know!',
         buttonText: 'Go Back Home',
         path: ROUTES.ROOT,
 
@@ -21,7 +21,7 @@ export const errorConfig = {
 
     500: {
         title: 'Something has gone seriously wrong',
-        description: `It's always time for a coffee break We should be back by the time you finish your coffee.`,
+        description: `It's always time for a coffee break. We should be back by the time you finish your coffee.`,
         buttonText: 'Go Back Home',
         path: ROUTES.ROOT,
 

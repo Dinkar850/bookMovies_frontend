@@ -1,11 +1,6 @@
 import { ComponentProps } from 'react';
 
-import { STATUS_CODES } from '@constants';
-
-/**
- *  Type of status codes
- */
-export type StatusCode = (typeof STATUS_CODES)[keyof typeof STATUS_CODES];
+import { StatusCode } from '@types';
 
 /**
  * Config types for content of Error component specific to status code
@@ -27,7 +22,7 @@ export interface ErrorContent {
     description?: string;
 
     /**
-     * Text on go back button, does not render if not provided, renders as a link
+     * Text on go back button, does not render is not provided, renders as a link
      */
     buttonText?: string;
 
@@ -40,12 +35,7 @@ export interface ErrorContent {
 /**
  * Type of config that maps error content to error's status
  */
-export interface ErrorConfig {
-    /**
-     * Config based on status code
-     */
-    [key: number]: ErrorContent;
-}
+export type ErrorConfig = Partial<Record<StatusCode, ErrorContent>>;
 
 /**
  * Prop types for Error component

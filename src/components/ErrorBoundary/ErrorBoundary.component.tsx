@@ -3,8 +3,8 @@ import React, { ErrorInfo } from 'react';
 import { ErrorBoundaryProps } from './ErrorBoundary.types';
 
 /**
- * Custom logger for error loggin, service can be changed as required
- * @param error Error that occured
+ * Custom logger for error logging, service can be changed as required
+ * @param error Error that occurred
  * @param componentStack Captures which component contained the exception, and its ancestors.
  */
 const logErrorToMyService = (error: Error, componentStack?: string | null) => {

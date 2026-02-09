@@ -6,10 +6,9 @@ import { RouterProvider } from 'react-router-dom';
 
 import { CssBaseline, ThemeProvider } from '@mui/material';
 
+import { router } from '@router';
 import { store } from '@store';
 import { theme } from '@theme';
-
-import { router } from './Router';
 
 const rootElement = document.getElementById('root') as HTMLElement;
 

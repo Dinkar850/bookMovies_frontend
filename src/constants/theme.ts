@@ -50,7 +50,7 @@ export const BORDER_RADIUS = {
 } as const;
 
 /**
- * Defined border radius as per design
+ * Defined spacing constants as per design
  * @constant
  */
 export const SPACING = {

@@ -45,7 +45,7 @@ export declare module '@mui/material/Typography' {
 // Extend the declaration to add custom palette properties and include in theme/foundation/palette.ts
 export declare module '@mui/material/styles' {
     /**
-     * Exntends `background` property of palette
+     * Extends `background` property of palette
      */
     interface TypeBackground {
         dark: string;
