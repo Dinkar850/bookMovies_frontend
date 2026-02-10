@@ -1,27 +1,19 @@
-import {
-    alpha,
-    Container as MuiContainer,
-    ContainerProps as MuiContainerProps,
-    Stack as MuiStack,
-    styled,
-} from '@mui/material';
+import { makeStyles } from 'tss-react/mui';
 
-export const OuterContainer = styled(MuiStack)(({ theme: { palette } }) => ({
-    height: '100dvh',
+export const useRootLayoutStyles = makeStyles()(() => ({
+    innerContainer: {
+        display: 'flex',
+        minHeight: '100%',
+    },
 
-    backgroundImage: `
-        radial-gradient(circle at top center, ${alpha(palette.primary.dark, 0.2)}, transparent 65%)
-      `,
+    outerContainer: {
+        height: '100dvh',
+    },
+
+    contentWrapper: {
+        display: 'flex',
+        flex: 1,
+        overflowY: 'auto',
+        scrollbarGutter: 'stable',
+    },
 }));
-
-export const InnerContainer = styled(MuiContainer)<MuiContainerProps>(() => ({
-    display: 'flex',
-    minHeight: '100%',
-}));
-
-export const ContentWrapper = styled(MuiStack)({
-    display: 'flex',
-    flex: 1,
-    overflowY: 'auto',
-    scrollbarGutter: 'stable',
-});

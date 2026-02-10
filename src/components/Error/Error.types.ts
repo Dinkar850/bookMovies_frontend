@@ -3,6 +3,21 @@ import { ComponentProps } from 'react';
 import { StatusCode } from '@types';
 
 /**
+ * Configuration for button used for redirection to home
+ */
+export interface ButtonConfig {
+    /**
+     * Text on go back button, does not render is not provided, renders as a link
+     */
+    text?: string;
+
+    /**
+     * Path to which link navigates to, only needed when buttonText if provided
+     */
+    path?: string;
+}
+
+/**
  * Config types for content of Error component specific to status code
  */
 export interface ErrorContent {
@@ -14,22 +29,17 @@ export interface ErrorContent {
     /**
      * Title of error to be displayed
      */
-    title?: string;
+    title: string;
 
     /**
      * Description of error to be rendered after title
      */
-    description?: string;
+    description: string;
 
     /**
-     * Text on go back button, does not render is not provided, renders as a link
+     * Configuration for button used for redirection to home
      */
-    buttonText?: string;
-
-    /**
-     * Path to which link navigates to, only needed when buttonText if provided
-     */
-    path?: string;
+    buttonConfig?: ButtonConfig;
 }
 
 /**

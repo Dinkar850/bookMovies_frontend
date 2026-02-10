@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 
 import {
+    Box as MuiBox,
     Button as MuiButton,
     Stack as MuiStack,
     Typography as MuiTypography,
@@ -8,11 +9,7 @@ import {
 } from '@mui/material';
 
 import { errorConfig } from './Error.config';
-import {
-    ImageWrapper,
-    InnerContentWrapper,
-    MainContentWrapper,
-} from './Error.styles';
+import { useErrorStyles } from './Error.styles';
 import { ErrorComponentProps } from './Error.types';
 
 /**
@@ -23,53 +20,51 @@ export const Error = ({
     fullScreen = false,
 }: ErrorComponentProps) => {
     const { palette } = useTheme();
-    const { title, description, image, buttonText, path } =
-        errorConfig[statusCode];
+    const { title, description, image, buttonConfig } = errorConfig[statusCode];
+
+    const { classes } = useErrorStyles({ fullScreen });
 
     return (
-        <MainContentWrapper fullScreen={fullScreen}>
-            <InnerContentWrapper>
+        <MuiBox className={classes.mainContentWrapper}>
+            <MuiStack
+                className={classes.innerContentWrapper}
+                spacing={8}
+                alignItems="center"
+                justifyContent="center"
+            >
                 {image && (
-                    <ImageWrapper>
+                    <MuiBox className={classes.imageWrapper}>
                         <img src={image.src} alt={image.alt} />
-                    </ImageWrapper>
+                    </MuiBox>
                 )}
 
                 <MuiStack alignItems={'center'} spacing={10}>
                     <MuiStack alignItems={'center'} spacing={2}>
-                        {title && (
-                            <MuiTypography
-                                align="center"
-                                variant={'h1'}
-                                lines={2}
-                            >
-                                {title}
-                            </MuiTypography>
-                        )}
+                        <MuiTypography align="center" variant={'h1'} lines={2}>
+                            {title}
+                        </MuiTypography>
 
-                        {description && (
-                            <MuiTypography
-                                align="center"
-                                variant={'body1'}
-                                color={palette.text.secondary}
-                                lines={3}
-                            >
-                                {description}
-                            </MuiTypography>
-                        )}
+                        <MuiTypography
+                            align="center"
+                            variant={'body1'}
+                            color={palette.text.secondary}
+                            lines={3}
+                        >
+                            {description}
+                        </MuiTypography>
                     </MuiStack>
 
-                    {buttonText && path && (
+                    {buttonConfig && (
                         <MuiButton
                             variant="contained"
                             component={Link}
-                            to={path}
+                            to={buttonConfig.path}
                         >
-                            {buttonText}
+                            {buttonConfig.text}
                         </MuiButton>
                     )}
                 </MuiStack>
-            </InnerContentWrapper>
-        </MainContentWrapper>
+            </MuiStack>
+        </MuiBox>
     );
 };

@@ -1,9 +1,13 @@
-import Toolbar from '@mui/material/Toolbar';
+import { AppBar as MuiAppBar, Toolbar as MuiToolbar } from '@mui/material';
 
-import { StyledAppBar } from './Header.styles';
+import { useHeaderStyles } from './Header.styles';
 
-export const Header = () => (
-    <StyledAppBar position="static">
-        <Toolbar>Header</Toolbar>
-    </StyledAppBar>
-);
+export const Header = () => {
+    const { classes } = useHeaderStyles();
+
+    return (
+        <MuiAppBar className={classes.appBar} position="static">
+            <MuiToolbar>Header</MuiToolbar>
+        </MuiAppBar>
+    );
+};

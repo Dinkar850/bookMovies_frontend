@@ -37,7 +37,8 @@
         "react": "19.0.0",
         "react-dom": "19.0.0",
         "react-redux": "^9.2.0",
-        "react-router-dom": "^7.13.0"
+        "react-router-dom": "^7.13.0",
+        "tss-react": "^4.9.20"
     },
     "devDependencies": {
         "@babel/core": "^7.29.0",
