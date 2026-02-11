@@ -1,3 +1,5 @@
+import type { CSSObject } from 'tss-react';
+
 export declare module '@mui/material/styles/createMixins' {
     interface Mixins {
         /**
@@ -5,7 +7,7 @@ export declare module '@mui/material/styles/createMixins' {
          * @param lines - Number of Lines to clamp
          * @returns Returns Line clamp CSS properties
          */
-        lineClamp: (lines: number) => CSSProperties;
+        lineClamp: (lines: number) => CSSObject;
 
         /**
          * A shorthand flex container mixin.
@@ -16,11 +18,11 @@ export declare module '@mui/material/styles/createMixins' {
          * @returns A `CSSProperties` object with the configured flex styles
          */
         flexContainer: (
-            gap?: string,
-            alignItems?: string,
-            justifyContent?: string,
-            flexDirection?: 'row' | 'column',
-        ) => CSSProperties;
+            gap?: CSSProperties['gap'],
+            alignItems?: CSSProperties['alignItems'],
+            justifyContent?: CSSProperties['justifyContent'],
+            flexDirection?: CSSProperties['flexDirection'],
+        ) => CSSObject;
     }
 }
 

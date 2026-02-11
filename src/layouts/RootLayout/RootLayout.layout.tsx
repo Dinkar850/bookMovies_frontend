@@ -6,20 +6,14 @@ import { Error, ErrorBoundary } from '@components';
 import { STATUS_CODES } from '@constants';
 import { Footer, Header } from '@containers';
 
-import { useRootLayoutStyles } from './RootLayout.styles';
+import { useStyles } from './RootLayout.styles';
 
 export const RootLayout = () => {
-    const { classes } = useRootLayoutStyles();
+    const { classes } = useStyles();
 
     return (
         <MuiStack className={classes.outerContainer}>
-            <ErrorBoundary
-                fallback={
-                    <Error statusCode={STATUS_CODES.INTERNAL_SERVER_ERROR} />
-                }
-            >
-                <Header />
-            </ErrorBoundary>
+            <Header />
             <MuiStack className={classes.contentWrapper}>
                 <MuiContainer
                     className={classes.innerContainer}

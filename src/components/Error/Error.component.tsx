@@ -9,7 +9,7 @@ import {
 } from '@mui/material';
 
 import { errorConfig } from './Error.config';
-import { useErrorStyles } from './Error.styles';
+import { useStyles } from './Error.styles';
 import { ErrorComponentProps } from './Error.types';
 
 /**
@@ -22,7 +22,7 @@ export const Error = ({
     const { palette } = useTheme();
     const { title, description, image, buttonConfig } = errorConfig[statusCode];
 
-    const { classes } = useErrorStyles({ fullScreen });
+    const { classes } = useStyles({ fullScreen });
 
     return (
         <MuiBox className={classes.mainContentWrapper}>

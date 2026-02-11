@@ -1,9 +1,11 @@
+import type { CSSObject } from 'tss-react';
+
 import type {
     CSSProperties,
     MixinsOptions,
 } from '@mui/material/styles/createMixins';
 
-const lineClamp = (lines: number = 1): CSSProperties => ({
+const lineClamp = (lines: number = 1): CSSObject => ({
     display: '-webkit-box',
     overflow: 'hidden',
     textOverflow: 'ellipsis',
@@ -16,7 +18,7 @@ const flexContainer = (
     alignItems: CSSProperties['alignItems'] = 'stretch',
     justifyContent: CSSProperties['justifyContent'] = 'flex-start',
     flexDirection: CSSProperties['flexDirection'] = 'row',
-): CSSProperties => ({
+): CSSObject => ({
     display: 'flex',
     gap,
     flexDirection: flexDirection,

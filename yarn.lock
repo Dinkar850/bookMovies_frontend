@@ -23,7 +23,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/core@npm:^7.26.0, @babel/core@npm:^7.29.0":
+"@babel/core@npm:^7.26.0":
   version: 7.29.0
   resolution: "@babel/core@npm:7.29.0"
   dependencies:
@@ -1359,7 +1359,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/babel__core@npm:^7, @types/babel__core@npm:^7.20.5":
+"@types/babel__core@npm:^7.20.5":
   version: 7.20.5
   resolution: "@types/babel__core@npm:7.20.5"
   dependencies:
@@ -4415,13 +4415,11 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "react-mui-base-template@workspace:."
   dependencies:
-    "@babel/core": "npm:^7.29.0"
     "@emotion/react": "npm:11.14.0"
     "@emotion/styled": "npm:11.14.0"
     "@mui/icons-material": "npm:6.4.1"
     "@mui/material": "npm:6.4.1"
     "@reduxjs/toolkit": "npm:^2.11.2"
-    "@types/babel__core": "npm:^7"
     "@types/eslint-plugin-jsx-a11y": "npm:6"
     "@types/node": "npm:22.10.7"
     "@types/react": "npm:19.0.7"

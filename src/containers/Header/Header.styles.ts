@@ -2,7 +2,7 @@ import { makeStyles } from 'tss-react/mui';
 
 import { alpha } from '@mui/material';
 
-export const useHeaderStyles = makeStyles()(({ palette }) => ({
+export const useStyles = makeStyles()(({ palette }) => ({
     appBar: {
         backgroundColor: alpha(palette.background.default, 0.3),
         borderBottom: `2px solid ${alpha(palette.primary.light, 0.2)}`,

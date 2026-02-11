@@ -1,6 +1,6 @@
 import { makeStyles } from 'tss-react/mui';
 
-export const useRootLayoutStyles = makeStyles()(() => ({
+export const useStyles = makeStyles()(() => ({
     innerContainer: {
         display: 'flex',
         minHeight: '100%',

@@ -1,5 +1,7 @@
-import { styled, Toolbar as MuiToolbar } from '@mui/material';
+import { makeStyles } from 'tss-react/mui';
 
-export const FooterContainer = styled(MuiToolbar)(({ theme: { palette } }) => ({
-    backgroundColor: palette.background.dark,
+export const useStyles = makeStyles()(({ palette }) => ({
+    toolbar: {
+        backgroundColor: palette.background.dark,
+    },
 }));
