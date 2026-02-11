@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router-dom';
 
-import { Container, Stack } from '@mui/material';
+import { Box, Container } from '@mui/material';
 
 import { Error, ErrorBoundary } from '@components';
 import { STATUS_CODES } from '@constants';
@@ -12,14 +12,10 @@ export const RootLayout = () => {
     const { classes } = useStyles();
 
     return (
-        <Stack className={classes.outerContainer}>
+        <Box className={classes.outerContainer}>
             <Header />
-            <Stack className={classes.contentWrapper}>
-                <Container
-                    className={classes.innerContainer}
-                    maxWidth="xl"
-                    component="main"
-                >
+            <Box className={classes.contentWrapper}>
+                <Container maxWidth="xl" component="main">
                     <ErrorBoundary
                         fallback={
                             <Error
@@ -31,7 +27,7 @@ export const RootLayout = () => {
                     </ErrorBoundary>
                 </Container>
                 <Footer />
-            </Stack>
-        </Stack>
+            </Box>
+        </Box>
     );
 };

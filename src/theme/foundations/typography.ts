@@ -30,12 +30,12 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
     fontWeightMedium: 500,
 
     h1: {
-        fontSize: typographyUtil.pxToRem(FONT_SIZES['xl']),
+        fontSize: typographyUtil.pxToRem(FONT_SIZES['lg']),
         fontWeight: 700,
         lineHeight: 1.3,
 
-        [theme.breakpoints.up('md')]: {
-            fontSize: typographyUtil.pxToRem(FONT_SIZES['xxl']),
+        [theme.breakpoints.up('sm')]: {
+            fontSize: typographyUtil.pxToRem(FONT_SIZES['xl']),
         },
     },
 
@@ -46,32 +46,44 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
     },
 
     button: {
-        fontSize: typographyUtil.pxToRem(FONT_SIZES['sm']),
+        fontSize: typographyUtil.pxToRem(FONT_SIZES['xs']),
         fontWeight: 600,
         lineHeight: 1.5,
         textTransform: 'none',
+
+        [theme.breakpoints.up('sm')]: {
+            fontSize: typographyUtil.pxToRem(FONT_SIZES['sm']),
+        },
     },
 
     body1: {
-        fontSize: typographyUtil.pxToRem(FONT_SIZES['md']),
+        fontSize: typographyUtil.pxToRem(FONT_SIZES['xs']),
         fontWeight: 400,
         lineHeight: 1.5,
+
+        [theme.breakpoints.up('sm')]: {
+            fontSize: typographyUtil.pxToRem(FONT_SIZES['sm']),
+        },
     },
 
     body2: {
-        fontSize: typographyUtil.pxToRem(FONT_SIZES['sm']),
+        fontSize: typographyUtil.pxToRem(FONT_SIZES['xxs']),
         fontWeight: 400,
         lineHeight: 1.5,
+
+        [theme.breakpoints.up('sm')]: {
+            fontSize: typographyUtil.pxToRem(FONT_SIZES['xs']),
+        },
     },
 
     subtitle1: {
-        fontSize: typographyUtil.pxToRem(FONT_SIZES['md']),
+        fontSize: typographyUtil.pxToRem(FONT_SIZES['sm']),
         fontWeight: 600,
         lineHeight: 1.5,
     },
 
     subtitle2: {
-        fontSize: typographyUtil.pxToRem(FONT_SIZES['md']),
+        fontSize: typographyUtil.pxToRem(FONT_SIZES['sm']),
         fontWeight: 500,
         lineHeight: 1.5,
     },
@@ -83,7 +95,7 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
     },
 
     caption: {
-        fontSize: typographyUtil.pxToRem(FONT_SIZES['xs']),
+        fontSize: typographyUtil.pxToRem(FONT_SIZES['xxs']),
         fontWeight: 400,
         lineHeight: 1.5,
     },

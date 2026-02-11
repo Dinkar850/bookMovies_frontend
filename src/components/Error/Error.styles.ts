@@ -8,6 +8,7 @@ export const useStyles = makeStyles<Pick<ErrorComponentProps, 'fullScreen'>>()(
             display: 'flex',
             margin: 'auto',
             overflow: 'hidden',
+            height: 'calc(100dvh - 64px)',
             flex: 1,
             ...(fullScreen && { height: '100dvh' }),
         },

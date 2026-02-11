@@ -1,6 +1,6 @@
 const WHITE = '#FFFF';
-const GREEN = { 100: '#DEF7EC', 800: '#03543F' } as const;
-const BLUE = { 100: '#E1EFFE', 800: '#1E429F' } as const;
+const GREEN = { 100: '#41d495ff', 800: '#03543F' } as const;
+const BLUE = { 100: '#64a8f0ff', 800: '#1E429F' } as const;
 const RED = { 200: '#f55757ff', 800: '#9B1C1C' } as const;
 
 const INDIGO = {
@@ -32,7 +32,7 @@ const YELLOW = {
     200: '#feefb3',
     300: '#fde68a',
     400: '#fcd34d',
-    500: '#fbbf24',
+    500: '#fdc22cff',
     600: '#f5a214',
     700: '#d97706',
     800: '#b45309',
