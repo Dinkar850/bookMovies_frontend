@@ -1,9 +1,9 @@
-import { Toolbar as MuiToolbar } from '@mui/material';
+import { Toolbar } from '@mui/material';
 
 import { useStyles } from './Footer.styles';
 
 export const Footer = () => {
     const { classes } = useStyles();
 
-    return <MuiToolbar className={classes.toolbar}>Footer</MuiToolbar>;
+    return <Toolbar className={classes.toolbar}>Footer</Toolbar>;
 };

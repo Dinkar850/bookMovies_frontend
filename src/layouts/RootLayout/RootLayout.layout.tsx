@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router-dom';
 
-import { Container as MuiContainer, Stack as MuiStack } from '@mui/material';
+import { Container, Stack } from '@mui/material';
 
 import { Error, ErrorBoundary } from '@components';
 import { STATUS_CODES } from '@constants';
@@ -12,10 +12,10 @@ export const RootLayout = () => {
     const { classes } = useStyles();
 
     return (
-        <MuiStack className={classes.outerContainer}>
+        <Stack className={classes.outerContainer}>
             <Header />
-            <MuiStack className={classes.contentWrapper}>
-                <MuiContainer
+            <Stack className={classes.contentWrapper}>
+                <Container
                     className={classes.innerContainer}
                     maxWidth="xl"
                     component="main"
@@ -29,9 +29,9 @@ export const RootLayout = () => {
                     >
                         <Outlet />
                     </ErrorBoundary>
-                </MuiContainer>
+                </Container>
                 <Footer />
-            </MuiStack>
-        </MuiStack>
+            </Stack>
+        </Stack>
     );
 };

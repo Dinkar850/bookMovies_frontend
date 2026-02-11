@@ -1,12 +1,6 @@
 import { Link } from 'react-router-dom';
 
-import {
-    Box as MuiBox,
-    Button as MuiButton,
-    Stack as MuiStack,
-    Typography as MuiTypography,
-    useTheme,
-} from '@mui/material';
+import { Box, Button, Stack, Typography, useTheme } from '@mui/material';
 
 import { errorConfig } from './Error.config';
 import { useStyles } from './Error.styles';
@@ -25,46 +19,46 @@ export const Error = ({
     const { classes } = useStyles({ fullScreen });
 
     return (
-        <MuiBox className={classes.mainContentWrapper}>
-            <MuiStack
+        <Box className={classes.mainContentWrapper}>
+            <Stack
                 className={classes.innerContentWrapper}
                 spacing={8}
                 alignItems="center"
                 justifyContent="center"
             >
                 {image && (
-                    <MuiBox className={classes.imageWrapper}>
+                    <Box className={classes.imageWrapper}>
                         <img src={image.src} alt={image.alt} />
-                    </MuiBox>
+                    </Box>
                 )}
 
-                <MuiStack alignItems={'center'} spacing={10}>
-                    <MuiStack alignItems={'center'} spacing={2}>
-                        <MuiTypography align="center" variant={'h1'} lines={2}>
+                <Stack alignItems={'center'} spacing={10}>
+                    <Stack alignItems={'center'} spacing={2}>
+                        <Typography align="center" variant={'h1'} lines={2}>
                             {title}
-                        </MuiTypography>
+                        </Typography>
 
-                        <MuiTypography
+                        <Typography
                             align="center"
                             variant={'body1'}
                             color={palette.text.secondary}
                             lines={3}
                         >
                             {description}
-                        </MuiTypography>
-                    </MuiStack>
+                        </Typography>
+                    </Stack>
 
                     {buttonConfig && (
-                        <MuiButton
+                        <Button
                             variant="contained"
                             component={Link}
                             to={buttonConfig.path}
                         >
                             {buttonConfig.text}
-                        </MuiButton>
+                        </Button>
                     )}
-                </MuiStack>
-            </MuiStack>
-        </MuiBox>
+                </Stack>
+            </Stack>
+        </Box>
     );
 };

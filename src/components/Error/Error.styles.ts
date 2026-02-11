@@ -13,7 +13,6 @@ export const useStyles = makeStyles<Pick<ErrorComponentProps, 'fullScreen'>>()(
         },
 
         imageWrapper: {
-            maxHeight: pxToRem(480),
             maxWidth: pxToRem(768),
         },
 
