@@ -5,7 +5,7 @@
 export const ROUTES = {
     ROOT: '/',
     LOGIN: 'login',
-    REGISTER: 'signup',
+    SIGNUP: 'signup',
     MOVIES: 'movies',
     CINEMAS: 'cinemas',
     SLOTS: 'slots',
