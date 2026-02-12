@@ -2,17 +2,18 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 import { AuthState } from './auth.types';
 
-const initialState: AuthState = {};
+const initialState: AuthState = { accessToken: null, isAuthenticated: false };
 
 const authSlice = createSlice({
     name: 'auth',
     initialState,
     reducers: {
-        setToken: (state, action: PayloadAction<string>) => {
+        loginSuccess: (state, action: PayloadAction<string>) => {
             state.accessToken = action.payload;
+            state.isAuthenticated = true;
         },
     },
 });
 
-export const { setToken } = authSlice.actions;
+export const { loginSuccess } = authSlice.actions;
 export const authReducer = authSlice.reducer;

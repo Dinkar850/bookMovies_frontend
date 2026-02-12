@@ -5,5 +5,10 @@ export interface AuthState {
     /**
      * Current user's access token
      */
-    accessToken?: string;
+    accessToken: string | null;
+
+    /**
+     * Checks if used is authenticated
+     */
+    isAuthenticated: boolean;
 }

@@ -1,5 +1,6 @@
 import { BACKEND_ROUTES, HTTP_METHODS } from '@constants';
 import { baseApi } from '@services';
+import { loginSuccess } from '@slice';
 
 import { SignupForm, SignupResponse } from './Signup.types';
 
@@ -21,6 +22,12 @@ export const signupApi = baseApi.injectEndpoints({
                     phone_number: body.phoneNumber,
                 },
             }),
+            async onQueryStarted(_, { dispatch, queryFulfilled }) {
+                try {
+                    const { data } = await queryFulfilled;
+                    dispatch(loginSuccess(data.access));
+                } catch {}
+            },
         }),
     }),
 

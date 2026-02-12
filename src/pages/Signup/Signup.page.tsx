@@ -1,12 +1,10 @@
 import { UseFormSetError } from 'react-hook-form';
-import { useDispatch } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { Box, Divider, Stack, Typography } from '@mui/material';
 
 import { Form, GlassCard } from '@components';
 import { ROUTES } from '@constants';
-import { setToken } from '@slice';
 import { serverErrorHandler } from '@utils';
 
 import { useSignupMutation } from './Signup.api';
@@ -20,7 +18,6 @@ export const Signup = () => {
         theme: { palette },
     } = useStyles();
 
-    const dispatch = useDispatch();
     const navigate = useNavigate();
 
     const [signup] = useSignupMutation();
@@ -36,8 +33,7 @@ export const Signup = () => {
         setError: UseFormSetError<SignupForm>,
     ) => {
         try {
-            const res = await signup(data).unwrap();
-            dispatch(setToken(res.access));
+            await signup(data);
             void navigate(ROUTES.ROOT);
         } catch (err) {
             serverErrorHandler<SignupForm>(err, setError, signupKeyMap);
