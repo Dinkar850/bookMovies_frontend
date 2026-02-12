@@ -1,0 +1,3 @@
+export const VALIDATION_CONSTANTS = {
+    MIN_PASSWORD_LENGTH: 8,
+};

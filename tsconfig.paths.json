@@ -13,7 +13,9 @@
             "@types": ["types"],
             "@utils": ["utils"],
             "@store": ["store"],
-            "@router": ["router"]
+            "@router": ["router"],
+            "@services": ["services"],
+            "@slice": ["slice"]
         }
     }
 }

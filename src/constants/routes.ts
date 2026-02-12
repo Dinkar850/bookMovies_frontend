@@ -12,3 +12,12 @@ export const ROUTES = {
     PROFILE: 'user',
     SEAT_BOOKINGS: 'seat-layout',
 } as const;
+
+/**
+ * Includes all backend routes
+ * @constant
+ */
+export const BACKEND_ROUTES = {
+    SIGNUP: 'auth/register/',
+    LOGIN: 'auth/login/',
+} as const;

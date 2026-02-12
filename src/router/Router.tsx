@@ -3,7 +3,7 @@ import { createBrowserRouter } from 'react-router-dom';
 import { Error } from '@components';
 import { ROUTES, STATUS_CODES } from '@constants';
 import { RootLayout } from '@layouts';
-import { Home } from '@pages';
+import { Home, Login, Signup } from '@pages';
 
 export const router = createBrowserRouter([
     {
@@ -17,6 +17,14 @@ export const router = createBrowserRouter([
             {
                 element: <Home />,
                 index: true,
+            },
+            {
+                path: 'login',
+                element: <Login />,
+            },
+            {
+                path: 'signup',
+                element: <Signup />,
             },
             {
                 path: '*',

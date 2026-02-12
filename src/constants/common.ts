@@ -27,3 +27,14 @@ export const STATUS_CODES = {
     NOT_FOUND: 404,
     INTERNAL_SERVER_ERROR: 500,
 } as const;
+
+/**
+ * Http Methods
+ * @constant
+ */
+export const HTTP_METHODS = {
+    POST: 'POST',
+    GET: 'GET',
+    PATCH: 'PATCH',
+    DELETE: 'DELETE',
+} as const;
