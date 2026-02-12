@@ -2,16 +2,16 @@ import { makeStyles } from 'tss-react/mui';
 
 import { alpha } from '@mui/material';
 
-import loginBg from '@assets/images/signup-bg.png';
+import loginBg from '@assets/images/movie-roll-bg.webp';
 
 export const useStyles = makeStyles()(
     ({ palette, spacing, breakpoints, typography: { pxToRem } }) => ({
         outerContainer: {
             position: 'relative',
-            minHeight: 'calc(100dvh - 64px)',
+            minHeight: `calc(100dvh - ${pxToRem(64)})`,
             width: '100%',
             display: 'flex',
-            padding: spacing(10, 0),
+            padding: spacing(2, 0),
             alignItems: 'flex-start',
 
             '&::before': {
@@ -36,14 +36,14 @@ export const useStyles = makeStyles()(
             flexDirection: 'column',
             display: 'flex',
 
-            [breakpoints.up('sm')]: {
-                width: '70%',
-                flexDirection: 'row',
-                gap: 0,
-            },
-
             [breakpoints.up('xs')]: {
                 width: '80%',
+            },
+
+            [breakpoints.up('sm')]: {
+                width: '80%',
+                flexDirection: 'row',
+                gap: 0,
             },
         },
 
@@ -104,10 +104,14 @@ export const useStyles = makeStyles()(
 
         formWrapper: {
             flex: 1,
-            padding: spacing(20, 10),
+            padding: spacing(10, 5),
 
             [breakpoints.up('sm')]: {
-                padding: spacing(36, 20),
+                padding: spacing(36, 15),
+            },
+
+            [breakpoints.up('sm')]: {
+                padding: spacing(36, 15),
             },
         },
 

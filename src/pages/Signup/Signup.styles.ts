@@ -2,13 +2,13 @@ import { makeStyles } from 'tss-react/mui';
 
 import { alpha } from '@mui/material';
 
-import signUpBg from '@assets/images/login.png';
+import signUpBg from '@assets/images/camera-ticket-bg.webp';
 
 export const useStyles = makeStyles()(
     ({ palette, spacing, breakpoints, typography: { pxToRem } }) => ({
         outerContainer: {
             position: 'relative',
-            minHeight: 'calc(100dvh - 64px)',
+            minHeight: `calc(100dvh - ${pxToRem(64)})`,
             width: '100%',
             display: 'flex',
             alignItems: 'flex-start',
@@ -36,13 +36,17 @@ export const useStyles = makeStyles()(
             flexDirection: 'column',
             display: 'flex',
 
+            [breakpoints.up('xs')]: {
+                width: '80%',
+            },
+
             [breakpoints.up('sm')]: {
-                width: '75%',
+                width: '95%',
                 flexDirection: 'row',
                 gap: 0,
             },
 
-            [breakpoints.up('xs')]: {
+            [breakpoints.up('md')]: {
                 width: '80%',
             },
         },
