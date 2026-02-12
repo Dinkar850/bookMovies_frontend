@@ -1,6 +1,11 @@
 import { ReactNode } from 'react';
 
-import { FieldPath, FieldValues, UseFormSetError } from 'react-hook-form';
+import {
+    DefaultValues,
+    FieldPath,
+    FieldValues,
+    UseFormSetError,
+} from 'react-hook-form';
 import { AnyObjectSchema } from 'yup';
 
 /**
@@ -76,6 +81,11 @@ export interface FormConfig<T extends FieldValues> {
     validationSchema: AnyObjectSchema;
 
     /**
+     * Default values for each field for consistent controlled component behaviour
+     */
+    defaultValues: DefaultValues<T>;
+
+    /**
      * Label to be displayed on the submit button
      */
     submitLabel: string;
@@ -91,11 +101,11 @@ export interface FormProps<T extends FieldValues> {
     config: FormConfig<T>;
 
     /**
-     * Function that handles action on submission of the form
+     * Function that controls form submission
      *
-     * @param data Data returned by the form with each field
-     * @returns A promise to be resolved when submission happens
+     * @param data Data entered in the form
+     * @param setError Sets error per field or root, provided by react-hook-form
+     * @returns A promise resolved on form submission
      */
-
     onSubmit: (data: T, setError: UseFormSetError<T>) => void | Promise<void>;
 }

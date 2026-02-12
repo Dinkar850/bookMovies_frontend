@@ -22,9 +22,10 @@ export const Form = <T extends FieldValues>({
     config,
     onSubmit,
 }: FormProps<T>) => {
-    const { fields, validationSchema, submitLabel } = config;
+    const { fields, defaultValues, validationSchema, submitLabel } = config;
 
     const methods = useForm<T>({
+        defaultValues,
         resolver: yupResolver(validationSchema),
         mode: 'onSubmit',
         reValidateMode: 'onSubmit',
@@ -70,6 +71,9 @@ export const Form = <T extends FieldValues>({
                                 ? PasswordField
                                 : TextField;
 
+                        // ref keeps the default behaviour of auto field focus provided by react-hook-form for MUI Textfield
+                        const { ref, ...rest } = rhfField;
+
                         return (
                             <Stack spacing={0.5}>
                                 <Box component="label">
@@ -82,7 +86,8 @@ export const Form = <T extends FieldValues>({
                                     </Typography>
                                 </Box>
                                 <InputComponent
-                                    {...rhfField}
+                                    {...rest}
+                                    inputRef={ref}
                                     className={classes.textField}
                                     fullWidth={true}
                                     error={!!error}

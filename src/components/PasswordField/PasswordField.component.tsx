@@ -28,6 +28,7 @@ export const PasswordField = (props: TextFieldProps) => {
                                 label="Toggle password"
                                 color="inherit"
                                 onClick={() => setShowPassword((show) => !show)}
+                                onMouseDown={(e) => e.preventDefault()}
                             >
                                 {showPassword ? (
                                     <VisibilityOff />

@@ -37,4 +37,9 @@ export const loginConfig = {
     fields: loginFormFields,
     validationSchema: schema,
     submitLabel: 'Sign In',
+
+    defaultValues: {
+        email: '',
+        password: '',
+    },
 } satisfies FormConfig<LoginForm>;

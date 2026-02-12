@@ -84,4 +84,13 @@ export const signupConfig = {
     fields: signupFormFields,
     validationSchema: schema,
     submitLabel: 'Create Account',
+
+    defaultValues: {
+        email: '',
+        password: '',
+        firstName: '',
+        lastName: '',
+        phoneNumber: '',
+        confirmPassword: '',
+    },
 } satisfies FormConfig<SignupForm>;
