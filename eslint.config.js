@@ -47,7 +47,7 @@ export default tseslint.config(
             ...react.configs['jsx-runtime'].rules,
             ...jsxA11y.configs.recommended.rules,
             'react/react-in-jsx-scope': 'off',
-            'no-console': 'error',
+            'no-console': 'warn',
             'no-shadow': 'error',
             'react-refresh/only-export-components': [
                 'warn',
@@ -84,12 +84,31 @@ export default tseslint.config(
                 },
             ],
             'arrow-body-style': ['error', 'as-needed'],
+            'no-magic-numbers': [
+                'error',
+                {
+                    ignore: [0, 1, -1],
+                    ignoreArrayIndexes: true,
+                    enforceConst: true,
+                    ignoreEnums: true,
+                },
+            ],
+            'padding-line-between-statements': [
+                'error',
+                { blankLine: 'always', prev: '*', next: 'return' },
+            ],
         },
         /* Specify React version for eslint-plugin-react */
         settings: {
             react: {
                 version: 'detect',
             },
+        },
+    },
+    {
+        files: ['src/theme/**/*', '**/*.styles.{ts,tsx}'],
+        rules: {
+            'no-magic-numbers': 'off',
         },
     },
 );

@@ -1,14 +1,11 @@
+import type { CSSObject } from 'tss-react';
+
 import type {
     CSSProperties,
     MixinsOptions,
 } from '@mui/material/styles/createMixins';
 
-/**
- * Creates a CSS block for clamping text to a specified number of lines
- * @param lines - Number of Lines to clamp
- * @returns Returns Line clamp CSS properties
- */
-const lineClamp = (lines: number = 1): CSSProperties => ({
+const lineClamp = (lines: number = 1): CSSObject => ({
     display: '-webkit-box',
     overflow: 'hidden',
     textOverflow: 'ellipsis',
@@ -16,6 +13,20 @@ const lineClamp = (lines: number = 1): CSSProperties => ({
     WebkitLineClamp: lines,
 });
 
+const flexContainer = (
+    gap: CSSProperties['gap'] = '0px',
+    alignItems: CSSProperties['alignItems'] = 'stretch',
+    justifyContent: CSSProperties['justifyContent'] = 'flex-start',
+    flexDirection: CSSProperties['flexDirection'] = 'row',
+): CSSObject => ({
+    display: 'flex',
+    gap,
+    flexDirection: flexDirection,
+    alignItems,
+    justifyContent,
+});
+
 export const mixins: MixinsOptions = {
     lineClamp,
+    flexContainer,
 };
