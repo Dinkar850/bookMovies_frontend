@@ -7,7 +7,8 @@ export const store = configureStore({
         auth: authReducer,
         [baseApi.reducerPath]: baseApi.reducer,
     },
-    middleware: (gDM) => gDM().concat(baseApi.middleware),
+    middleware: (getDefaultMiddleware) =>
+        getDefaultMiddleware().concat(baseApi.middleware),
 });
 
 export type RootState = ReturnType<typeof store.getState>;
