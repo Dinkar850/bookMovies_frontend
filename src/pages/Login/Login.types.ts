@@ -12,18 +12,3 @@ export interface LoginForm {
      */
     password: string;
 }
-
-/**
- * Successful login response
- */
-export interface LoginResponse {
-    /**
-     * Access token for current user
-     */
-    access: string;
-
-    /**
-     * Message from the server
-     */
-    message: string;
-}

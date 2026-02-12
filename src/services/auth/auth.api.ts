@@ -1,16 +1,37 @@
 import { BACKEND_ROUTES, HTTP_METHODS } from '@constants';
+import { LoginForm } from '@pages';
+import { SignupForm } from '@pages';
 import { baseApi } from '@services';
 import { loginSuccess } from '@slice';
 
-import { SignupForm, SignupResponse } from './Signup.types';
+import { MessageTokenResponse } from './auth.types';
 
-export const signupApi = baseApi.injectEndpoints({
+export const authApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
         /**
-         * POST /auth/register/
-         * Creates a new user account
+         * POST /auth/login/
+         * Logs in user
          */
-        signup: builder.mutation<SignupResponse, SignupForm>({
+        login: builder.mutation<MessageTokenResponse, LoginForm>({
+            query: (body) => ({
+                url: BACKEND_ROUTES.LOGIN,
+                method: HTTP_METHODS.POST,
+                body,
+            }),
+
+            async onQueryStarted(_, { dispatch, queryFulfilled }) {
+                try {
+                    const { data } = await queryFulfilled;
+                    dispatch(loginSuccess(data.access));
+                } catch {}
+            },
+        }),
+
+        /**
+         * POST /auth/register/
+         * Registers new user
+         */
+        signup: builder.mutation<MessageTokenResponse, SignupForm>({
             query: (body) => ({
                 url: BACKEND_ROUTES.SIGNUP,
                 method: HTTP_METHODS.POST,
@@ -34,4 +55,4 @@ export const signupApi = baseApi.injectEndpoints({
     overrideExisting: false,
 });
 
-export const { useSignupMutation } = signupApi;
+export const { useLoginMutation, useSignupMutation } = authApi;

@@ -32,18 +32,3 @@ export interface SignupForm {
      */
     confirmPassword: string;
 }
-
-/**
- * Successful signup response
- */
-export interface SignupResponse {
-    /**
-     * Access token for current user
-     */
-    access: string;
-
-    /**
-     * Message from the server
-     */
-    message: string;
-}

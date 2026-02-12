@@ -12,6 +12,10 @@ const authSlice = createSlice({
             state.accessToken = action.payload;
             state.isAuthenticated = true;
         },
+        logout: (state) => {
+            state.accessToken = null;
+            state.isAuthenticated = false;
+        },
     },
 });
 

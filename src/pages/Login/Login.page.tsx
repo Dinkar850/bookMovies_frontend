@@ -5,9 +5,9 @@ import { Box, Stack, Typography } from '@mui/material';
 
 import { Form, GlassCard } from '@components';
 import { ROUTES } from '@constants';
+import { useLoginMutation } from '@services';
 import { serverErrorHandler } from '@utils';
 
-import { useLoginMutation } from './Login.api';
 import { loginConfig } from './Login.config';
 import { useStyles } from './Login.styles';
 import type { LoginForm } from './Login.types';

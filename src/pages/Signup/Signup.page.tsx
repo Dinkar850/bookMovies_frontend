@@ -5,9 +5,9 @@ import { Box, Divider, Stack, Typography } from '@mui/material';
 
 import { Form, GlassCard } from '@components';
 import { ROUTES } from '@constants';
+import { useSignupMutation } from '@services';
 import { serverErrorHandler } from '@utils';
 
-import { useSignupMutation } from './Signup.api';
 import { signupConfig, signupKeyMap } from './Signup.config';
 import { useStyles } from './Signup.styles';
 import type { SignupForm } from './Signup.types';
