@@ -33,7 +33,7 @@ export const Login = () => {
         setError: UseFormSetError<LoginForm>,
     ) => {
         try {
-            await login(data);
+            await login(data).unwrap();
             void navigate(ROUTES.ROOT);
         } catch (err) {
             serverErrorHandler<LoginForm>(err, setError);

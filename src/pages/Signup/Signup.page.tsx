@@ -33,7 +33,7 @@ export const Signup = () => {
         setError: UseFormSetError<SignupForm>,
     ) => {
         try {
-            await signup(data);
+            await signup(data).unwrap();
             void navigate(ROUTES.ROOT);
         } catch (err) {
             serverErrorHandler<SignupForm>(err, setError, signupKeyMap);
