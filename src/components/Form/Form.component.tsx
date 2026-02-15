@@ -27,8 +27,6 @@ export const Form = <T extends FieldValues>({
     const methods = useForm<T>({
         defaultValues,
         resolver: yupResolver(validationSchema),
-        mode: 'onSubmit',
-        reValidateMode: 'onSubmit',
     });
 
     const {
@@ -75,7 +73,7 @@ export const Form = <T extends FieldValues>({
                         const { ref, ...rest } = rhfField;
 
                         return (
-                            <Stack spacing={0.5}>
+                            <Stack>
                                 <Box component="label">
                                     <Typography
                                         lines={2}

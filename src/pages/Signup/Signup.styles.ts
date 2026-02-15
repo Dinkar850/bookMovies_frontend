@@ -25,7 +25,7 @@ export const useStyles = makeStyles()(
             },
 
             [breakpoints.up('xs')]: {
-                padding: spacing(10),
+                padding: spacing(3),
             },
         },
 
@@ -100,17 +100,17 @@ export const useStyles = makeStyles()(
             paddingBottom: spacing(12),
 
             [breakpoints.up('sm')]: {
-                padding: spacing(8),
+                padding: spacing(6),
             },
         },
 
         formWrapper: {
             flex: 1,
             width: '100%',
-            padding: spacing(6),
+            padding: spacing(5),
 
             [breakpoints.up('md')]: {
-                padding: spacing(10),
+                padding: spacing(5),
             },
         },
 

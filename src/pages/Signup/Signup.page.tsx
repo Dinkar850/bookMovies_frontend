@@ -64,7 +64,7 @@ export const Signup = () => {
                         </Typography>
                     </Stack>
                 </Box>
-                <Stack spacing={8} className={classes.formWrapper}>
+                <Stack spacing={4} className={classes.formWrapper}>
                     <Stack spacing={1}>
                         <Typography variant="h2" lines={1}>
                             Create account

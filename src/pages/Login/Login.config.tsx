@@ -4,15 +4,11 @@ import { Email } from '@mui/icons-material';
 
 import { FormConfig, FormField } from '@components';
 
-import { VALIDATION_CONSTANTS } from './Login.constants';
 import type { LoginForm } from './Login.types';
 
 const schema = yup.object({
     email: yup.string().email().required(),
-    password: yup
-        .string()
-        .min(VALIDATION_CONSTANTS.MIN_PASSWORD_LENGTH)
-        .required(),
+    password: yup.string().required(),
 });
 
 const loginFormFields = [
