@@ -25,10 +25,10 @@ export const useStyles = makeStyles()(({ breakpoints }) => ({
     },
 
     logoContainer: {
-        maxWidth: '100%',
+        maxWidth: '50%',
 
         [breakpoints.up('xs')]: {
-            maxWidth: '50%',
+            maxWidth: '20%',
         },
     },
 
