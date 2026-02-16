@@ -6,10 +6,10 @@ import { useGetUserQuery } from '@services';
  * @returns An object with isAuthenticated boolean value and loading state
  */
 export const useAuth = () => {
-    const { data, isLoading, isFetching } = useGetUserQuery();
+    const { data, isLoading } = useGetUserQuery();
 
     return {
         isAuthenticated: Boolean(data),
-        isAuthLoading: isLoading || isFetching,
+        isAuthLoading: isLoading,
     };
 };

@@ -63,11 +63,15 @@ const baseQueryWithReauth: BaseQueryFn<
                 );
 
                 if (refreshResult.data) {
-                    const access = (refreshResult.data as { access: string })
+                    const access = (refreshResult.data as { access?: string })
                         .access;
-                    api.dispatch(setToken(access));
 
-                    result = await baseQuery(args, api, extraOptions);
+                    if (access) {
+                        api.dispatch(setToken(access));
+                        result = await baseQuery(args, api, extraOptions);
+                    } else {
+                        api.dispatch(clearToken());
+                    }
                 } else {
                     api.dispatch(clearToken());
                 }

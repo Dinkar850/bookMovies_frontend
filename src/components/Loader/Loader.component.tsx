@@ -8,7 +8,7 @@ export const Loader = () => {
     const { classes } = useStyles();
 
     return (
-        <Box className={classes.root}>
+        <Box className={classes.root} role="status" aria-label="Loading">
             <Box className={classes.logoContainer}>
                 <img src={logo} alt="Loading" className={classes.logo} />
             </Box>
