@@ -20,5 +20,7 @@ export const ROUTES = {
 export const BACKEND_ROUTES = {
     SIGNUP: 'auth/register/',
     LOGIN: 'auth/login/',
+    LOGOUT: 'auth/logout/',
+    TOKEN_REFRESH: 'auth/token/refresh/',
     USER: 'user/',
 } as const;
