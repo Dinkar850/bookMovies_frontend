@@ -1,7 +1,7 @@
 import { BACKEND_ROUTES, HTTP_METHODS } from '@constants';
 import { LoginForm, SignupForm } from '@pages';
 import { baseApi } from '@services';
-import { loginSuccess } from '@slice';
+import { setToken } from '@slice';
 
 import { MessageTokenResponse } from './auth.types';
 
@@ -21,7 +21,7 @@ export const authApi = baseApi.injectEndpoints({
             async onQueryStarted(_, { dispatch, queryFulfilled }) {
                 try {
                     const { data } = await queryFulfilled;
-                    dispatch(loginSuccess(data.access));
+                    dispatch(setToken(data.access));
                 } catch {
                     // Error is surfaced via the mutation hook's error/isError state
                 }
@@ -47,7 +47,7 @@ export const authApi = baseApi.injectEndpoints({
             async onQueryStarted(_, { dispatch, queryFulfilled }) {
                 try {
                     const { data } = await queryFulfilled;
-                    dispatch(loginSuccess(data.access));
+                    dispatch(setToken(data.access));
                 } catch {
                     // Error is surfaced via the mutation hook's error/isError state
                 }
