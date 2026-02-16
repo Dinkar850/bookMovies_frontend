@@ -23,7 +23,7 @@ export const Login = () => {
     const [login] = useLoginMutation();
 
     /**
-     * Submit function for Signup form
+     * Submit function for Login form
      *
      * @param data Data entered in the form to be submitted
      * @param setError Sets error for react-hook-form (field or root specific)

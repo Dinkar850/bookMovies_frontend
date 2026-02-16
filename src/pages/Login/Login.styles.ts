@@ -41,9 +41,13 @@ export const useStyles = makeStyles()(
             },
 
             [breakpoints.up('sm')]: {
-                width: '80%',
+                width: '95%',
                 flexDirection: 'row',
                 gap: 0,
+            },
+
+            [breakpoints.up('md')]: {
+                width: '80%',
             },
         },
 
@@ -96,19 +100,11 @@ export const useStyles = makeStyles()(
             width: '100%',
             padding: spacing(8),
             paddingBottom: spacing(12),
-
-            [breakpoints.up('sm')]: {
-                padding: spacing(8),
-            },
         },
 
         formWrapper: {
             flex: 1,
             padding: spacing(10, 5),
-
-            [breakpoints.up('sm')]: {
-                padding: spacing(36, 15),
-            },
 
             [breakpoints.up('sm')]: {
                 padding: spacing(36, 15),

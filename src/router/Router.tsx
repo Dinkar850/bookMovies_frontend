@@ -19,11 +19,11 @@ export const router = createBrowserRouter([
                 index: true,
             },
             {
-                path: 'login',
+                path: ROUTES.LOGIN,
                 element: <Login />,
             },
             {
-                path: 'signup',
+                path: ROUTES.SIGNUP,
                 element: <Signup />,
             },
             {

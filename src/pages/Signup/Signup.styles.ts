@@ -108,10 +108,6 @@ export const useStyles = makeStyles()(
             flex: 1,
             width: '100%',
             padding: spacing(5),
-
-            [breakpoints.up('md')]: {
-                padding: spacing(5),
-            },
         },
 
         highlight: {

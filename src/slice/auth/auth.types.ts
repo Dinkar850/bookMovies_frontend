@@ -8,7 +8,7 @@ export interface AuthState {
     accessToken: string | null;
 
     /**
-     * Checks if used is authenticated
+     * Checks if user is authenticated
      */
     isAuthenticated: boolean;
 }

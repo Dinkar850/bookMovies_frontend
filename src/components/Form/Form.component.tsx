@@ -1,3 +1,5 @@
+import { useId } from 'react';
+
 import { Controller, FieldValues, useForm } from 'react-hook-form';
 
 import {
@@ -23,6 +25,7 @@ export const Form = <T extends FieldValues>({
     onSubmit,
 }: FormProps<T>) => {
     const { fields, defaultValues, validationSchema, submitLabel } = config;
+    const id = useId();
 
     const methods = useForm<T>({
         defaultValues,
@@ -74,7 +77,10 @@ export const Form = <T extends FieldValues>({
 
                         return (
                             <Stack>
-                                <Box component="label">
+                                <Box
+                                    component="label"
+                                    htmlFor={`${id}-${field.name}`}
+                                >
                                     <Typography
                                         lines={2}
                                         variant="caption"
@@ -85,9 +91,15 @@ export const Form = <T extends FieldValues>({
                                 </Box>
                                 <InputComponent
                                     {...rest}
+                                    id={`${id}-${field.name}`}
                                     inputRef={ref}
                                     className={classes.textField}
                                     fullWidth={true}
+                                    type={
+                                        field.type !== 'password'
+                                            ? field.type
+                                            : undefined
+                                    }
                                     error={!!error}
                                     helperText={
                                         error?.message ? error.message : ' '

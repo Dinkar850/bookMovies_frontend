@@ -19,5 +19,5 @@ const authSlice = createSlice({
     },
 });
 
-export const { loginSuccess } = authSlice.actions;
+export const { loginSuccess, logout } = authSlice.actions;
 export const authReducer = authSlice.reducer;

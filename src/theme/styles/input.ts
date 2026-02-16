@@ -7,6 +7,6 @@ export const inputStyles = {
         {
             transition: 'all 5000s ease-in-out 0s',
             WebkitTextFillColor: `${COLORS.TEXT.PRIMARY} !important`,
-            WebkitBoxShadow: '0 0 0 100px transparent inset',
+            WebkitBoxShadow: `0 0 0 100px ${COLORS.BACKGROUND.PRIMARY} inset`,
         },
 } satisfies CSSObject;

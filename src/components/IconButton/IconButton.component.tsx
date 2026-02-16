@@ -15,33 +15,21 @@ export const IconButton = ({
     onClick,
     iconColor,
     ...props
-}: IconButtonProps) => {
-    if (asLink && !to) {
-        throw new Error("IconButton: 'to' prop is required when asLink=true");
-    }
-
-    return (
-        <Box color={iconColor}>
-            {asLink ? (
-                <MuiIconButton
-                    component={Link}
-                    to={to}
-                    color="inherit"
-                    aria-label={label}
-                    {...props}
-                >
-                    {children}
-                </MuiIconButton>
-            ) : (
-                <MuiIconButton
-                    onClick={onClick}
-                    color="inherit"
-                    aria-label={label}
-                    {...props}
-                >
-                    {children}
-                </MuiIconButton>
-            )}
-        </Box>
-    );
-};
+}: IconButtonProps) => (
+    <Box color={iconColor}>
+        {asLink ? (
+            <MuiIconButton
+                component={Link}
+                to={to}
+                aria-label={label}
+                {...props}
+            >
+                {children}
+            </MuiIconButton>
+        ) : (
+            <MuiIconButton onClick={onClick} aria-label={label} {...props}>
+                {children}
+            </MuiIconButton>
+        )}
+    </Box>
+);

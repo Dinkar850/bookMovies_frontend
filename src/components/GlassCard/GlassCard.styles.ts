@@ -6,17 +6,13 @@ import { GlassCardProps } from './GlassCard.types';
 
 export const useStyles = makeStyles<GlassCardProps>()(
     (
-        { spacing, palette, typography: { pxToRem } },
-        { blurIntensity, borderRadius, applyShadow, applyBorder, padding },
+        { palette, typography: { pxToRem } },
+        { blurIntensity, borderRadius, applyShadow, applyBorder },
     ) => ({
         glassCard: {
             display: 'flex',
-            borderRadius: borderRadius ? pxToRem(borderRadius) : pxToRem(20),
-            padding: padding ? spacing(padding) : 0,
-
-            backdropFilter: blurIntensity
-                ? `blur(${blurIntensity}px)`
-                : `blur(14px)`,
+            borderRadius: pxToRem(borderRadius ?? 20),
+            backdropFilter: `blur(${blurIntensity ?? 14}px)`,
 
             ...(applyBorder && {
                 border: `${pxToRem(1)} solid ${alpha(palette.primary.light, 0.25)}`,

@@ -39,7 +39,10 @@ export const useStyles = makeStyles()(
             '&:hover': {
                 [`& .${outlinedInputClasses.notchedOutline}`]: {
                     borderColor: palette.text.secondary,
-                    backgroundColor: alpha(palette.background.paper, 0.2),
+                },
+
+                [`& .${outlinedInputClasses.root}`]: {
+                    backgroundColor: alpha(palette.background.paper, 0.3),
                 },
             },
         },

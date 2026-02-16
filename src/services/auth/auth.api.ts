@@ -1,6 +1,5 @@
 import { BACKEND_ROUTES, HTTP_METHODS } from '@constants';
-import { LoginForm } from '@pages';
-import { SignupForm } from '@pages';
+import { LoginForm, SignupForm } from '@pages';
 import { baseApi } from '@services';
 import { loginSuccess } from '@slice';
 
@@ -23,7 +22,9 @@ export const authApi = baseApi.injectEndpoints({
                 try {
                     const { data } = await queryFulfilled;
                     dispatch(loginSuccess(data.access));
-                } catch {}
+                } catch {
+                    // Error is surfaced via the mutation hook's error/isError state
+                }
             },
         }),
 
@@ -47,7 +48,9 @@ export const authApi = baseApi.injectEndpoints({
                 try {
                     const { data } = await queryFulfilled;
                     dispatch(loginSuccess(data.access));
-                } catch {}
+                } catch {
+                    // Error is surfaced via the mutation hook's error/isError state
+                }
             },
         }),
     }),

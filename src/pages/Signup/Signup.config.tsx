@@ -19,7 +19,11 @@ const schema = yup.object({
     email: yup.string().email().required(),
     phoneNumber: yup
         .string()
-        .min(VALIDATION_CONSTANTS.MIN_PHONE_NUMBER_LENGTH)
+        .max(
+            VALIDATION_CONSTANTS.MAX_PHONE_NUMBER_LENGTH,
+            'Phone number is too long',
+        )
+        .matches(/^\d+$/, 'Phone number must contain only digits')
         .required(),
     password: yup
         .string()

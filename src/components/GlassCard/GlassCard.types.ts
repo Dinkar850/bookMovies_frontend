@@ -28,11 +28,4 @@ export interface GlassCardProps extends BoxProps {
      * @default true
      */
     applyBorder?: boolean;
-
-    /**
-     * Inner spacing of the card
-     * Accepts number (theme spacing)
-     * @default 0
-     */
-    padding?: number;
 }

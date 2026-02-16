@@ -25,7 +25,7 @@ const loginFormFields = [
         label: 'Password',
         type: 'password',
         placeholderText: '********',
-        autocomplete: 'new-password',
+        autocomplete: 'current-password',
     },
 ] satisfies FormField<LoginForm>[];
 
