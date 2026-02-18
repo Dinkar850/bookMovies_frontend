@@ -47,7 +47,7 @@ export const Autocomplete = (props: AutocompleteProps) => {
         : options.slice(0, optionsPerList ?? totalOptions);
 
     /**
-     * Handles action when input string is changed, this is the default behaviour of overall autocomplete component.
+     * Handles action when input string is changed, this is the default behaviour of overall autocomplete component
      *
      * @param value Input string in the input field
      */
