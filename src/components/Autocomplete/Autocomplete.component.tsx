@@ -15,19 +15,21 @@ import type { AutocompleteProps } from './Autocomplete.types';
 /**
  * Autocomplete component that wraps up the MUI Autocomplete with key as main text and value as label.
  */
-export const Autocomplete = ({
-    options,
-    optionsPerList,
-    InputStartIcon,
-    InputEndIcon,
-    loadingText = 'Loading',
-    noOptionsText = 'No results found',
-    debounceTime = 0,
-    offset,
-    popperClassName,
-    inputPlaceholderText = 'Search',
-    ...props
-}: AutocompleteProps) => {
+export const Autocomplete = (props: AutocompleteProps) => {
+    const {
+        options,
+        optionsPerList,
+        InputStartIcon,
+        InputEndIcon,
+        loadingText = 'Loading',
+        noOptionsText = 'No results found',
+        debounceTime = 0,
+        offset,
+        popperClassName,
+        inputPlaceholderText = 'Search',
+        ...rest
+    } = props;
+
     const [inputValue, setInputValue] = useState<string>('');
     const trimmedInput = inputValue.trim();
     const debouncedInputValue = useDebounce(trimmedInput, debounceTime);
@@ -116,7 +118,7 @@ export const Autocomplete = ({
                     ],
                 },
             }}
-            {...props}
+            {...rest}
         />
     );
 };

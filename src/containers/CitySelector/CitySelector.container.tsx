@@ -94,7 +94,7 @@ export const CitySelector = ({
 
     return (
         <Modal open={openCityModal} className={classes.modal}>
-            <GlassCard>
+            <GlassCard applyBorder applyShadow>
                 <Autocomplete
                     options={citiesData}
                     onChange={handleChange}

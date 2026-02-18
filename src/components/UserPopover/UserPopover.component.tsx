@@ -33,7 +33,11 @@ export const UserPopover = ({
 
     return (
         <Popover {...props} className={classes.popover} transitionDuration={0}>
-            <GlassCard className={classes.popoverContainer}>
+            <GlassCard
+                className={classes.popoverContainer}
+                applyBorder
+                applyShadow
+            >
                 <Stack justifyContent="flex-start">
                     <Stack spacing={6} sx={{ px: 4, py: 6 }}>
                         <Box className={classes.avatarName}>
