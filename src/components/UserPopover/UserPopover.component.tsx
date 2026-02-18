@@ -25,7 +25,11 @@ export const UserPopover = ({
     onProfileClick,
     ...props
 }: UserPopoverProps) => {
-    const { classes, cx } = useStyles();
+    const {
+        classes,
+        cx,
+        theme: { palette },
+    } = useStyles();
 
     return (
         <Popover {...props} className={classes.popover} transitionDuration={0}>
@@ -33,17 +37,20 @@ export const UserPopover = ({
                 <Stack justifyContent="flex-start">
                     <Stack spacing={6} sx={{ px: 4, py: 6 }}>
                         <Box className={classes.avatarName}>
-                            <Box className={classes.avatarOuterRing}>
-                                <Box className={classes.avatarInnerRing}>
-                                    <Avatar size={48} src={user.profileImage} />
-                                </Box>
-                            </Box>
+                            <Avatar
+                                size={48}
+                                src={user.profileImage}
+                                outerRingColor={palette.secondary.main}
+                                outerRingWidth={2}
+                                innerRingColor={palette.background.paper}
+                                innerRingWidth={3}
+                            />
                             <Stack spacing={3}>
                                 <Typography variant="subtitle1" lines={2}>
                                     {user.firstName} {user.lastName}
                                 </Typography>
                                 <Chip
-                                    className={classes.memeberChip}
+                                    className={classes.memberChip}
                                     label="Member"
                                 />
                             </Stack>

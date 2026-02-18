@@ -14,9 +14,14 @@ import { ROUTES } from '@constants';
 import { BACKGROUND_TRANSITION_DELAY } from './Home.constants';
 import { useStyles } from './Home.styles';
 
+const backgrounds = [bg1, bg2, bg3, bg4, bg5];
+
 export const Home = () => {
-    const { classes, cx } = useStyles();
-    const backgrounds = [bg1, bg2, bg3, bg4, bg5];
+    const {
+        classes,
+        cx,
+        theme: { palette },
+    } = useStyles();
     const [bgIndex, setBgIndex] = useState(0);
 
     useEffect(() => {
@@ -25,7 +30,7 @@ export const Home = () => {
         }, BACKGROUND_TRANSITION_DELAY);
 
         return () => clearInterval(interval);
-    }, [backgrounds.length]);
+    }, []);
 
     return (
         <Stack className={classes.outerContainer}>
@@ -39,18 +44,66 @@ export const Home = () => {
                     width: '100%',
                 }}
             >
-                <Stack spacing={4} sx={{ p: 2 }}>
-                    <Typography variant="h1" align="center">
-                        Welcome to{' '}
-                        <span className={classes.heading}>BookMovies</span> -
-                        your Show Starts{' '}
-                        <span className={classes.here}>Here</span>
-                    </Typography>
-                    <Typography variant="body1" align="center">
-                        Book tickets instantly and experience movies the way
-                        they&apos;re meant to be watched, where every show feels
-                        special and every seat feels right!
-                    </Typography>
+                <Stack spacing={8} sx={{ p: 2 }}>
+                    <Stack spacing={4} sx={{ p: 2 }}>
+                        <Typography variant="h1" align="center">
+                            Welcome to{' '}
+                            <span className={classes.yellowGradient}>
+                                BookMovies
+                            </span>{' '}
+                            - your Show Starts{' '}
+                            <span className={classes.blueGradient}>Here</span>
+                        </Typography>
+                        <Typography variant="body1" align="center">
+                            Book tickets instantly and experience movies the way
+                            they&apos;re meant to be watched, where every show
+                            feels special and every seat feels right!
+                        </Typography>
+                    </Stack>
+                    <Box className={classes.statsContainer}>
+                        <Stack alignItems="center">
+                            <Typography
+                                variant="h2"
+                                className={classes.blueGradient}
+                            >
+                                50+
+                            </Typography>
+                            <Typography
+                                variant="caption"
+                                color={palette.text.secondary}
+                            >
+                                LOCATIONS
+                            </Typography>
+                        </Stack>
+                        <Stack alignItems="center">
+                            <Typography
+                                variant="h2"
+                                className={classes.blueGradient}
+                            >
+                                4K
+                            </Typography>
+                            <Typography
+                                variant="caption"
+                                color={palette.text.secondary}
+                            >
+                                SCREENS
+                            </Typography>
+                        </Stack>
+                        <Stack alignItems="center">
+                            <Typography
+                                variant="h2"
+                                className={classes.blueGradient}
+                            >
+                                10M+
+                            </Typography>
+                            <Typography
+                                variant="caption"
+                                color={palette.text.secondary}
+                            >
+                                HAPPY VIEWERS
+                            </Typography>
+                        </Stack>
+                    </Box>
                 </Stack>
                 <Box className={classes.buttonsContainer}>
                     <Button

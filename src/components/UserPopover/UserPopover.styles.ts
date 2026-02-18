@@ -101,37 +101,17 @@ export const useStyles = makeStyles()(
             },
         },
 
-        memeberChip: {
+        memberChip: {
             padding: spacing(1),
             backgroundColor: alpha(palette.secondary.dark, 0.3),
             color: palette.secondary.main,
-            border: `${pxToRem(1)}, solid, ${palette.secondary.main}`,
+            border: `${pxToRem(1)} solid ${palette.secondary.main}`,
             height: pxToRem(20),
             width: pxToRem(75),
 
             span: {
                 fontSize: pxToRem(10),
             },
-        },
-
-        avatarOuterRing: {
-            borderRadius: '50%',
-            background: palette.secondary.main,
-            padding: spacing(0.5),
-
-            '&:hover': {
-                boxShadow: `0 0 ${pxToRem(24)} ${alpha(palette.secondary.light, 0.5)}`,
-            },
-        },
-
-        avatarGlow: {
-            boxShadow: `0 0 ${pxToRem(24)} ${alpha(palette.secondary.light, 0.5)}`,
-        },
-
-        avatarInnerRing: {
-            borderRadius: '50%',
-            background: palette.background.paper,
-            padding: spacing(0.75),
         },
     }),
 );

@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -35,7 +35,6 @@ export const Header = () => {
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
     const [openCityModal, setOpenCityModal] = useState<boolean>(false);
 
-    const id = useId();
     const open = Boolean(anchorEl);
     const { user, isAuthenticated, isAuthLoading } = useAuth();
     const navigate = useNavigate();
@@ -82,7 +81,7 @@ export const Header = () => {
             handleCloseUserPopover();
         } catch (err) {
             if (isFetchBaseQueryError(err)) {
-                console.error(err.status, err.data);
+                console.error('Logout failed with status:', err.status);
             } else if (err instanceof Error) {
                 console.error(err.message);
             } else {
@@ -119,6 +118,8 @@ export const Header = () => {
                             <Button
                                 className={classes.locationSelector}
                                 onClick={handleSelectCity}
+                                disableRipple
+                                disableFocusRipple
                             >
                                 <Box className={classes.locationContainer}>
                                     <Box className={classes.locationIcon}>
@@ -153,26 +154,30 @@ export const Header = () => {
                         ) : isAuthenticated && user ? (
                             <>
                                 <IconButton
-                                    id={id}
                                     label="Toggle user popover"
                                     onClick={handleAttachUserPopover}
                                     disableRipple
                                 >
                                     <Box
                                         className={cx(
-                                            classes.avatarOuterRing,
+                                            classes.avatar,
                                             anchorEl && classes.avatarGlow,
                                         )}
                                     >
-                                        <Box
-                                            className={classes.avatarInnerRing}
-                                        >
-                                            <Avatar src={user.profileImage} />
-                                        </Box>
+                                        <Avatar
+                                            src={user.profileImage}
+                                            outerRingColor={
+                                                palette.secondary.main
+                                            }
+                                            outerRingWidth={2}
+                                            innerRingColor={
+                                                palette.background.paper
+                                            }
+                                            innerRingWidth={3}
+                                        />
                                     </Box>
                                 </IconButton>
                                 <UserPopover
-                                    id={id}
                                     open={open}
                                     onClose={handleCloseUserPopover}
                                     anchorEl={anchorEl}

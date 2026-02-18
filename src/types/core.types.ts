@@ -1,7 +1,7 @@
 /**
- * Response form of core objects
+ * Generic shape for core API objects that carry only an id and display name
  */
-export interface CoreResponse {
+export interface NamedEntity {
     /**
      * Id of object
      */

@@ -6,6 +6,7 @@ export const useStyles = makeStyles()(
     ({ typography: { pxToRem }, shadows }) => ({
         autocomplete: {
             width: '100%',
+            borderRadius: pxToRem(16),
         },
 
         autocompleteTextfield: {

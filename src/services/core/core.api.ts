@@ -1,13 +1,12 @@
-import { BACKEND_ROUTES, HTTP_METHODS } from '@constants';
+import { BACKEND_ROUTES } from '@constants';
 import { baseApi } from '@services';
-import { CoreResponse } from '@types';
+import { NamedEntity } from '@types';
 
 export const coreApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
-        getCities: builder.query<CoreResponse[], void>({
+        getCities: builder.query<NamedEntity[], void>({
             query: () => ({
                 url: BACKEND_ROUTES.CITIES,
-                method: HTTP_METHODS.GET,
             }),
             providesTags: ['City'],
         }),

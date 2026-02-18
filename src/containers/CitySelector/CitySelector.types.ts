@@ -15,7 +15,7 @@ export interface CitySelectorProps {
     setOpenCityModal: Dispatch<SetStateAction<boolean>>;
 
     /**
-     * Selected city object
+     * Selected city object's ID
      */
     selectedCityId: number | null;
 }

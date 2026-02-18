@@ -14,6 +14,7 @@ export const HTML_FONT_SIZE = 16;
 
 /**
  * Height of header, to be used for computing overall page height
+ * @constant
  */
 export const HEADER_HEIGHT = 75;
 

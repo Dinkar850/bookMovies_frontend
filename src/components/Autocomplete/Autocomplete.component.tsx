@@ -29,7 +29,8 @@ export const Autocomplete = ({
     ...props
 }: AutocompleteProps) => {
     const [inputValue, setInputValue] = useState<string>('');
-    const debouncedInputValue = useDebounce(inputValue, debounceTime);
+    const trimmedInput = inputValue.trim();
+    const debouncedInputValue = useDebounce(trimmedInput, debounceTime);
     const { classes } = useStyles();
     const totalOptions = options.length;
 
@@ -90,9 +91,14 @@ export const Autocomplete = ({
                                 </InputAdornment>
                             ),
                             endAdornment: (
-                                <InputAdornment position="end">
-                                    {InputEndIcon && <InputEndIcon />}
-                                </InputAdornment>
+                                <>
+                                    {params.InputProps.endAdornment}
+                                    {InputEndIcon && (
+                                        <InputAdornment position="end">
+                                            <InputEndIcon />
+                                        </InputAdornment>
+                                    )}
+                                </>
                             ),
                         },
                     }}

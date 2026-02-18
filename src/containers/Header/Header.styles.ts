@@ -78,10 +78,8 @@ export const useStyles = makeStyles()(
             display: 'flex',
         },
 
-        avatarOuterRing: {
+        avatar: {
             borderRadius: '50%',
-            background: palette.secondary.main,
-            padding: spacing(0.5),
 
             '&:hover': {
                 boxShadow: `0 0 ${pxToRem(24)} ${alpha(palette.secondary.light, 0.5)}`,
@@ -90,12 +88,6 @@ export const useStyles = makeStyles()(
 
         avatarGlow: {
             boxShadow: `0 0 ${pxToRem(24)} ${alpha(palette.secondary.light, 0.5)}`,
-        },
-
-        avatarInnerRing: {
-            borderRadius: '50%',
-            background: palette.background.paper,
-            padding: spacing(0.75),
         },
 
         loginButton: {

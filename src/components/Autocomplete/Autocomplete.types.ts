@@ -60,7 +60,7 @@ export interface AutocompleteProps
     noOptionsText?: string;
 
     /**
-     * Number of opions to be rendered in list if provided
+     * Number of options to be rendered in list if provided
      */
     optionsPerList?: number;
 

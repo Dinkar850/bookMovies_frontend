@@ -11,16 +11,16 @@ export const useStyles = makeStyles()(
         typography: { pxToRem },
     }) => ({
         outerContainer: {
-            height: 500,
+            height: pxToRem(600),
 
             [breakpoints.up('xs')]: {
-                height: 700,
+                height: pxToRem(700),
             },
         },
 
         innerContainer: {
             margin: 'auto',
-            gap: spacing(10),
+            gap: spacing(6),
             position: 'relative',
             overflow: 'hidden',
             backgroundSize: 'cover',
@@ -29,6 +29,7 @@ export const useStyles = makeStyles()(
             height: '100%',
             width: '100%',
 
+            // Background images
             '&::before': {
                 content: '""',
                 position: 'fixed',
@@ -41,6 +42,7 @@ export const useStyles = makeStyles()(
                 zIndex: -1,
             },
 
+            // Overlay
             '&::after': {
                 content: '""',
                 position: 'absolute',
@@ -49,23 +51,20 @@ export const useStyles = makeStyles()(
 
                 background: `linear-gradient(
                 180deg,
-                ${alpha(palette.common.black, 0.85)},
+                ${alpha(palette.common.black, 0.8)},
                 ${alpha(palette.background.dark, 0.9)},
-                ${alpha(palette.common.black, 0.85)}
+                ${alpha(palette.common.black, 0.8)}
                 )`,
             },
 
+            // All content
             '& > *': {
                 position: 'relative',
                 zIndex: 2,
             },
-
-            [breakpoints.up('xs')]: {
-                gap: spacing(15),
-            },
         },
 
-        heading: {
+        yellowGradient: {
             background: `linear-gradient(
                 90deg,
                 ${palette.secondary.light},
@@ -77,7 +76,7 @@ export const useStyles = makeStyles()(
             backgroundClip: 'text',
         },
 
-        here: {
+        blueGradient: {
             background: `linear-gradient(
                 90deg,
                 ${palette.primary.light},
@@ -91,6 +90,8 @@ export const useStyles = makeStyles()(
 
         buttonsContainer: {
             ...flexContainer(spacing(4), 'center', 'center'),
+            borderTop: `${pxToRem(1)} solid ${palette.grey[500]}`,
+            paddingTop: spacing(8),
 
             [breakpoints.up('xs')]: {
                 gap: spacing(5),
@@ -117,6 +118,14 @@ export const useStyles = makeStyles()(
         cinemasButton: {
             '&:hover': {
                 boxShadow: `0 ${pxToRem(1)} ${pxToRem(40)} ${alpha(palette.primary.light, 0.2)}`,
+            },
+        },
+
+        statsContainer: {
+            ...flexContainer(spacing(4), 'center', 'center'),
+
+            [breakpoints.up('sm')]: {
+                gap: spacing(8),
             },
         },
     }),
