@@ -19,13 +19,13 @@ export interface GlassCardProps extends BoxProps {
 
     /**
      * Whether to apply soft glow shadow
-     * @default true
+     * @default false
      */
     applyShadow?: boolean;
 
     /**
      * Whether to apply subtle border
-     * @default true
+     * @default false
      */
     applyBorder?: boolean;
 }

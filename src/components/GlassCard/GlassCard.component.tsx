@@ -4,24 +4,11 @@ import { useStyles } from './GlassCard.styles';
 import { GlassCardProps } from './GlassCard.types';
 
 /**
- * A reusable glassmorphism wrapper
+ * A reusable glassmorphism wrapper around MUI's Box component
  */
-export const GlassCard = ({
-    blurIntensity,
-    borderRadius,
-    applyShadow = true,
-    applyBorder = true,
-    padding,
-    className,
-    ...boxProps
-}: GlassCardProps) => {
-    const { classes, cx } = useStyles({
-        blurIntensity,
-        borderRadius,
-        applyShadow,
-        applyBorder,
-        padding,
-    });
+export const GlassCard = (props: GlassCardProps) => {
+    const { className, ...boxProps } = props;
+    const { classes, cx } = useStyles(props);
 
     return <Box {...boxProps} className={cx(classes.glassCard, className)} />;
 };

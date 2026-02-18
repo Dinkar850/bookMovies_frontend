@@ -39,3 +39,12 @@ export const HTTP_METHODS = {
     PATCH: 'PATCH',
     DELETE: 'DELETE',
 } as const;
+
+/**
+ * Form validation constants
+ * @constants
+ */
+export const FORM_VALIDATION_CONSTANTS = {
+    MIN_PASSWORD_LENGTH: 8,
+    PHONE_NUMBER_LENGTH: 10,
+} as const;

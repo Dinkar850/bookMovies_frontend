@@ -42,7 +42,12 @@ export const Login = () => {
 
     return (
         <Box className={classes.outerContainer}>
-            <GlassCard className={classes.innerContainer} blurIntensity={8}>
+            <GlassCard
+                className={classes.innerContainer}
+                blurIntensity={8}
+                applyBorder
+                applyShadow
+            >
                 <Box className={classes.imageWrapper}>
                     <Stack className={classes.mainTextContainer} spacing={8}>
                         <Stack>

@@ -1,39 +1,15 @@
-import * as yup from 'yup';
-
 import { Email, Person, Phone } from '@mui/icons-material';
 
 import { FormConfig, FormField } from '@components';
 
-import { VALIDATION_CONSTANTS } from './Signup.constants';
 import type { SignupForm } from './Signup.types';
+import { signupSchema } from './Signup.validations';
 
 export const signupKeyMap: Record<string, keyof SignupForm> = {
     first_name: 'firstName',
     last_name: 'lastName',
     phone_number: 'phoneNumber',
 };
-
-const schema = yup.object({
-    firstName: yup.string().required(),
-    lastName: yup.string().required(),
-    email: yup.string().email().required(),
-    phoneNumber: yup
-        .string()
-        .max(
-            VALIDATION_CONSTANTS.MAX_PHONE_NUMBER_LENGTH,
-            'Phone number is too long',
-        )
-        .matches(/^\d+$/, 'Phone number must contain only digits')
-        .required(),
-    password: yup
-        .string()
-        .min(VALIDATION_CONSTANTS.MIN_PASSWORD_LENGTH)
-        .required(),
-    confirmPassword: yup
-        .string()
-        .oneOf([yup.ref('password')], 'Passwords must match')
-        .required(),
-});
 
 const signupFormFields = [
     {
@@ -86,7 +62,7 @@ const signupFormFields = [
 
 export const signupConfig = {
     fields: signupFormFields,
-    validationSchema: schema,
+    validationSchema: signupSchema,
     submitLabel: 'Create Account',
 
     defaultValues: {

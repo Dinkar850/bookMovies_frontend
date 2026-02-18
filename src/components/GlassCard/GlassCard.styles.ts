@@ -12,15 +12,15 @@ export const useStyles = makeStyles<GlassCardProps>()(
         glassCard: {
             display: 'flex',
             borderRadius: pxToRem(borderRadius ?? 20),
-            backdropFilter: `blur(${blurIntensity ?? 14}px)`,
+            backdropFilter: `blur(${blurIntensity ?? 16}px)`,
 
-            ...(applyBorder && {
-                border: `${pxToRem(1)} solid ${alpha(palette.primary.light, 0.25)}`,
-            }),
+            border: applyBorder
+                ? `${pxToRem(1)} solid ${alpha(palette.primary.light, 0.25)}`
+                : 'none',
 
-            ...(applyShadow && {
-                boxShadow: `0 ${pxToRem(1)} ${pxToRem(80)} ${alpha(palette.primary.light, 0.25)}`,
-            }),
+            boxShadow: applyShadow
+                ? `0 ${pxToRem(1)} ${pxToRem(80)} ${alpha(palette.primary.light, 0.25)}`
+                : 'none',
         },
     }),
 );

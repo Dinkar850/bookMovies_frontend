@@ -42,7 +42,11 @@ export const Signup = () => {
 
     return (
         <Box className={classes.outerContainer}>
-            <GlassCard className={classes.innerContainer}>
+            <GlassCard
+                className={classes.innerContainer}
+                applyBorder
+                applyShadow
+            >
                 <Box className={classes.imageWrapper}>
                     <Stack className={classes.mainTextContainer} spacing={8}>
                         <Stack>

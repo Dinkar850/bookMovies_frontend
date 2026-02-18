@@ -1,5 +1,6 @@
 import { FieldValues, Path, UseFormSetError } from 'react-hook-form';
 
+import { SERVER_ERROR_MESSAGES } from '@constants';
 import { FetchBaseQueryError } from '@reduxjs/toolkit/query';
 
 /**
@@ -20,7 +21,7 @@ export const serverErrorHandler = <T extends FieldValues>(
     if (!isFetchBaseQueryError(err)) {
         setError('root', {
             type: 'server',
-            message: 'Something went wrong. Please try again.',
+            message: SERVER_ERROR_MESSAGES.SOMETHING_WENT_WRONG,
         });
 
         return;
@@ -32,7 +33,7 @@ export const serverErrorHandler = <T extends FieldValues>(
     if (typeof response !== 'object' || response === null) {
         setError('root', {
             type: 'server',
-            message: 'Something went wrong. Please try again.',
+            message: SERVER_ERROR_MESSAGES.SOMETHING_WENT_WRONG,
         });
 
         return;
@@ -75,7 +76,7 @@ export const serverErrorHandler = <T extends FieldValues>(
     // Fallback
     setError('root', {
         type: 'server',
-        message: 'Something went wrong. Please try again.',
+        message: SERVER_ERROR_MESSAGES.SOMETHING_WENT_WRONG,
     });
 
     return;
