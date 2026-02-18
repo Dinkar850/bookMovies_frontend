@@ -1,10 +1,11 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { baseApi } from '@services';
-import { authReducer } from '@slice';
+import { authReducer, cityReducer } from '@slice';
 
 export const store = configureStore({
     reducer: {
         auth: authReducer,
+        city: cityReducer,
         [baseApi.reducerPath]: baseApi.reducer,
     },
     middleware: (getDefaultMiddleware) =>

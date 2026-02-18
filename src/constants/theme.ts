@@ -13,6 +13,11 @@ export const SCALING_FACTOR = 4;
 export const HTML_FONT_SIZE = 16;
 
 /**
+ * Height of header, to be used for computing overall page height
+ */
+export const HEADER_HEIGHT = 75;
+
+/**
  * Defined font sizes as per design
  * @constant
  */

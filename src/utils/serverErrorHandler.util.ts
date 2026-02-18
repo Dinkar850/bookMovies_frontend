@@ -9,7 +9,9 @@ import { FetchBaseQueryError } from '@reduxjs/toolkit/query';
  * @param error Error sent by RTK api response
  * @returns A boolean value that checks error is of type `FetchBaseQueryError`
  */
-const isFetchBaseQueryError = (error: unknown): error is FetchBaseQueryError =>
+export const isFetchBaseQueryError = (
+    error: unknown,
+): error is FetchBaseQueryError =>
     typeof error === 'object' && error !== null && 'status' in error;
 
 export const serverErrorHandler = <T extends FieldValues>(

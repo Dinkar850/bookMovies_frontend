@@ -58,7 +58,7 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
     },
 
     button: {
-        fontSize: typographyUtil.pxToRem(FONT_SIZES['xxs']),
+        fontSize: typographyUtil.pxToRem(FONT_SIZES['xs']),
         fontWeight: 700,
         lineHeight: 1.5,
         textTransform: 'none',
@@ -93,15 +93,19 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
     },
 
     subtitle1: {
-        fontSize: typographyUtil.pxToRem(FONT_SIZES['sm']),
-        fontWeight: 600,
+        fontSize: typographyUtil.pxToRem(FONT_SIZES['md']),
+        fontWeight: 700,
         lineHeight: 1.5,
     },
 
     subtitle2: {
-        fontSize: typographyUtil.pxToRem(FONT_SIZES['sm']),
-        fontWeight: 500,
+        fontSize: typographyUtil.pxToRem(FONT_SIZES['xxs']),
+        fontWeight: 400,
         lineHeight: 1.5,
+
+        [theme.breakpoints.up('xs')]: {
+            fontSize: typographyUtil.pxToRem(FONT_SIZES['xs']),
+        },
     },
 
     overline: {
@@ -112,7 +116,7 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
 
     caption: {
         fontSize: typographyUtil.pxToRem(FONT_SIZES['xxs']),
-        fontWeight: 600,
+        fontWeight: 700,
         lineHeight: 1.5,
     },
 });

@@ -1,6 +1,8 @@
 import { keyframes } from 'tss-react';
 import { makeStyles } from 'tss-react/mui';
 
+import { HEADER_HEIGHT } from '@constants';
+
 const logoFade = keyframes`
   0% {
     opacity: 0.2;
@@ -21,7 +23,7 @@ export const useStyles = makeStyles()(({ breakpoints }) => ({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        height: 'calc(100dvh - 64px)',
+        height: `calc(100dvh - ${HEADER_HEIGHT}px)`,
     },
 
     logoContainer: {

@@ -3,16 +3,17 @@ import { makeStyles } from 'tss-react/mui';
 import { alpha } from '@mui/material';
 
 import signUpBg from '@assets/images/camera-ticket-bg.webp';
+import { HEADER_HEIGHT } from '@constants';
 
 export const useStyles = makeStyles()(
     ({ palette, spacing, breakpoints, typography: { pxToRem } }) => ({
         outerContainer: {
             position: 'relative',
-            minHeight: `calc(100dvh - ${pxToRem(64)})`,
+            minHeight: `calc(100dvh - ${pxToRem(HEADER_HEIGHT)})`,
             width: '100%',
             display: 'flex',
             alignItems: 'flex-start',
-            padding: spacing(10, 0),
+            padding: spacing(4, 0),
 
             '&::before': {
                 content: '""',

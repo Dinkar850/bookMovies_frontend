@@ -1,0 +1,1 @@
+export const BACKGROUND_TRANSITION_DELAY = 5000;

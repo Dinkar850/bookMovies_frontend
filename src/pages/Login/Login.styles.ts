@@ -3,12 +3,13 @@ import { makeStyles } from 'tss-react/mui';
 import { alpha } from '@mui/material';
 
 import loginBg from '@assets/images/movie-roll-bg.webp';
+import { HEADER_HEIGHT } from '@constants';
 
 export const useStyles = makeStyles()(
     ({ palette, spacing, breakpoints, typography: { pxToRem } }) => ({
         outerContainer: {
             position: 'relative',
-            minHeight: `calc(100dvh - ${pxToRem(64)})`,
+            minHeight: `calc(100dvh - ${pxToRem(HEADER_HEIGHT)})`,
             width: '100%',
             display: 'flex',
             padding: spacing(2, 0),
