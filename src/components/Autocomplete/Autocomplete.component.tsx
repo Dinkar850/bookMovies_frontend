@@ -33,14 +33,6 @@ export const Autocomplete = ({
     const { classes } = useStyles();
     const totalOptions = options.length;
 
-    // const filteredOptions = debouncedInputValue
-    //     ? options.filter((option) =>
-    //           option.value
-    //               .toLowerCase()
-    //               .includes(debouncedInputValue.toLowerCase()),
-    //       )
-    //     : options;
-
     const filteredOptions = debouncedInputValue
         ? options
               .filter((option) =>
@@ -50,9 +42,6 @@ export const Autocomplete = ({
               )
               .slice(0, optionsPerList ?? totalOptions)
         : options.slice(0, optionsPerList ?? totalOptions);
-
-    // const [searchData, setSearchData] = useState<AutocompleteOption[] | []>([]);
-    // const [open, setOpen] = useState(false);
 
     /**
      * Handles action when input string is changed, this is the default behaviour of overall autocomplete component.
