@@ -63,11 +63,7 @@ export const useStyles = makeStyles()(
                         ${palette.background.dark},
                         ${palette.primary.light},
                         ${palette.background.dark}
-                    )`,
-
-            backgroundRepeat: 'no-repeat',
-            backgroundSize: `100% ${pxToRem(3)}`,
-            backgroundPosition: 'bottom',
+                    ) bottom / 100% ${pxToRem(3)} no-repeat`,
 
             '&::before': {
                 content: '""',

@@ -26,6 +26,7 @@ export const CURRENCY = {
 export const STATUS_CODES = {
     NOT_FOUND: 404,
     INTERNAL_SERVER_ERROR: 500,
+    UNAUTHORIZED: 401,
 } as const;
 
 /**
@@ -37,4 +38,13 @@ export const HTTP_METHODS = {
     GET: 'GET',
     PATCH: 'PATCH',
     DELETE: 'DELETE',
+} as const;
+
+/**
+ * Form validation constants
+ * @constants
+ */
+export const FORM_VALIDATION_CONSTANTS = {
+    MIN_PASSWORD_LENGTH: 8,
+    PHONE_NUMBER_LENGTH: 10,
 } as const;

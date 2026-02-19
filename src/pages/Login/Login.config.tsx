@@ -1,15 +1,11 @@
-import * as yup from 'yup';
+// import * as yup from 'yup';
 
 import { Email } from '@mui/icons-material';
 
 import { FormConfig, FormField } from '@components';
 
 import type { LoginForm } from './Login.types';
-
-const schema = yup.object({
-    email: yup.string().email().required(),
-    password: yup.string().required(),
-});
+import { loginSchema } from './Login.validations';
 
 const loginFormFields = [
     {
@@ -31,7 +27,7 @@ const loginFormFields = [
 
 export const loginConfig = {
     fields: loginFormFields,
-    validationSchema: schema,
+    validationSchema: loginSchema,
     submitLabel: 'Sign In',
 
     defaultValues: {

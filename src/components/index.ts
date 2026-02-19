@@ -4,3 +4,4 @@ export * from './Form';
 export * from './PasswordField';
 export * from './IconButton';
 export * from './GlassCard';
+export * from './Loader';

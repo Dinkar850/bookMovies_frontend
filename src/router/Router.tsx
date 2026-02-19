@@ -5,6 +5,8 @@ import { ROUTES, STATUS_CODES } from '@constants';
 import { RootLayout } from '@layouts';
 import { Home, Login, Signup } from '@pages';
 
+import { PublicOnlyRoute } from './PublicOnlyRoute';
+
 export const router = createBrowserRouter([
     {
         path: ROUTES.ROOT,
@@ -15,16 +17,21 @@ export const router = createBrowserRouter([
 
         children: [
             {
+                element: <PublicOnlyRoute />,
+                children: [
+                    {
+                        path: ROUTES.LOGIN,
+                        element: <Login />,
+                    },
+                    {
+                        path: ROUTES.SIGNUP,
+                        element: <Signup />,
+                    },
+                ],
+            },
+            {
                 element: <Home />,
                 index: true,
-            },
-            {
-                path: ROUTES.LOGIN,
-                element: <Login />,
-            },
-            {
-                path: ROUTES.SIGNUP,
-                element: <Signup />,
             },
             {
                 path: '*',

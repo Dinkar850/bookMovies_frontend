@@ -53,7 +53,7 @@ export const Form = <T extends FieldValues>({
             }}
             sx={{ width: '100%' }}
         >
-            <Box sx={{ height: 16 }}>
+            <Box sx={{ height: 16, pb: 6 }}>
                 {errors.root?.message && (
                     <Typography color="error" variant="caption">
                         {errors.root.message}

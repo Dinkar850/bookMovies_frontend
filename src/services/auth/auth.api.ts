@@ -1,7 +1,7 @@
 import { BACKEND_ROUTES, HTTP_METHODS } from '@constants';
 import { LoginForm, SignupForm } from '@pages';
 import { baseApi } from '@services';
-import { setToken } from '@slice';
+import { clearToken, setToken } from '@slice';
 
 import { MessageTokenResponse } from './auth.types';
 
@@ -53,9 +53,30 @@ export const authApi = baseApi.injectEndpoints({
                 }
             },
         }),
+
+        /**
+         * POST /auth/logout/
+         * Logs out user
+         */
+        logout: builder.mutation<void, void>({
+            query: () => ({
+                url: BACKEND_ROUTES.LOGOUT,
+                method: HTTP_METHODS.POST,
+            }),
+
+            async onQueryStarted(_, { dispatch, queryFulfilled }) {
+                try {
+                    await queryFulfilled;
+                } finally {
+                    dispatch(clearToken());
+                    dispatch(baseApi.util.resetApiState());
+                }
+            },
+        }),
     }),
 
     overrideExisting: false,
 });
 
-export const { useLoginMutation, useSignupMutation } = authApi;
+export const { useLoginMutation, useSignupMutation, useLogoutMutation } =
+    authApi;

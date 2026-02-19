@@ -1,6 +1,6 @@
 import { ComponentProps } from 'react';
 
-import { StatusCode } from '@types';
+import { STATUS_CODES } from '@constants';
 
 /**
  * Configuration for button used for redirection to home
@@ -43,9 +43,16 @@ export interface ErrorContent {
 }
 
 /**
+ * Type for each error code for which a config is present
+ */
+export type ErrorCodes =
+    | typeof STATUS_CODES.INTERNAL_SERVER_ERROR
+    | typeof STATUS_CODES.NOT_FOUND;
+
+/**
  * Type of config that maps error content to error's status
  */
-export type ErrorConfig = Partial<Record<StatusCode, ErrorContent>>;
+export type ErrorConfig = Partial<Record<ErrorCodes, ErrorContent>>;
 
 /**
  * Prop types for Error component
@@ -54,7 +61,7 @@ export interface ErrorComponentProps {
     /**
      * Status code of error
      */
-    statusCode: StatusCode;
+    statusCode: ErrorCodes;
 
     /**
      * Decides whether or not to render the component in the whole page

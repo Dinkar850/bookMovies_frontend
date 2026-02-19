@@ -25,7 +25,7 @@ export const useStyles = makeStyles()(
             },
 
             [breakpoints.up('xs')]: {
-                padding: spacing(3),
+                padding: spacing(2),
             },
         },
 
@@ -62,10 +62,7 @@ export const useStyles = makeStyles()(
                         ${palette.background.dark},
                         ${palette.primary.light},
                         ${palette.background.dark}
-                    )`,
-            backgroundRepeat: 'no-repeat',
-            backgroundSize: `100% ${pxToRem(3)}`,
-            backgroundPosition: 'bottom',
+                    ) bottom / 100% ${pxToRem(3)} no-repeat`,
 
             '&::before': {
                 content: '""',
@@ -108,6 +105,10 @@ export const useStyles = makeStyles()(
             flex: 1,
             width: '100%',
             padding: spacing(5),
+
+            [breakpoints.up('lg')]: {
+                padding: spacing(5, 18),
+            },
         },
 
         highlight: {
