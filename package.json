@@ -31,14 +31,17 @@
     "dependencies": {
         "@emotion/react": "11.14.0",
         "@emotion/styled": "11.14.0",
+        "@hookform/resolvers": "^5.2.2",
         "@mui/icons-material": "6.4.1",
         "@mui/material": "6.4.1",
         "@reduxjs/toolkit": "^2.11.2",
         "react": "19.0.0",
         "react-dom": "19.0.0",
+        "react-hook-form": "^7.71.1",
         "react-redux": "^9.2.0",
         "react-router-dom": "^7.13.0",
-        "tss-react": "^4.9.20"
+        "tss-react": "^4.9.20",
+        "yup": "^1.7.1"
     },
     "devDependencies": {
         "@types/eslint-plugin-jsx-a11y": "6",

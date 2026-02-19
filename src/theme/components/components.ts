@@ -1,4 +1,9 @@
-import { fontStyles, imageStyles, scrollbarStyles } from 'theme/styles';
+import {
+    fontStyles,
+    imageStyles,
+    inputStyles,
+    scrollbarStyles,
+} from 'theme/styles';
 
 import type { Components, Theme } from '@mui/material/styles';
 
@@ -10,6 +15,7 @@ export const components: Components<Theme> = {
             ...fontStyles,
             ...imageStyles,
             ...scrollbarStyles,
+            ...inputStyles,
         },
     },
     MuiButton,
@@ -24,6 +30,20 @@ export const components: Components<Theme> = {
     MuiStack: {
         defaultProps: {
             useFlexGap: true, // enables usage of flex gap property instead of margin for spacing prop used inside Stack
+        },
+    },
+    MuiInputAdornment: {
+        styleOverrides: {
+            root: ({ theme }) => ({
+                color: theme.palette.primary.light,
+            }),
+        },
+    },
+    MuiIconButton: {
+        styleOverrides: {
+            root: ({ theme }) => ({
+                color: theme.palette.primary.light,
+            }),
         },
     },
 };
