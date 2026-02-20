@@ -86,7 +86,11 @@ export const UserPopover = ({
                             >
                                 {!user.profileImage && user.firstName[0]}
                             </Avatar>
-                            <Stack spacing={3} sx={{ minWidth: 0 }}>
+                            <Stack
+                                spacing={3}
+                                sx={{ minWidth: 0 }}
+                                alignItems="flex-start"
+                            >
                                 <Typography variant="subtitle1" lines={2}>
                                     {user.firstName} {user.lastName}
                                 </Typography>

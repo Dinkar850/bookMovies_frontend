@@ -107,7 +107,6 @@ export const useStyles = makeStyles()(
             color: palette.secondary.main,
             border: `${pxToRem(1)} solid ${palette.secondary.main}`,
             height: pxToRem(20),
-            width: pxToRem(75),
 
             span: {
                 fontSize: pxToRem(10),
