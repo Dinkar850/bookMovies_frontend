@@ -30,7 +30,7 @@ export const Autocomplete = (props: AutocompleteProps) => {
         ...rest
     } = props;
 
-    const [inputValue, setInputValue] = useState<string>('');
+    const [inputValue, setInputValue] = useState('');
     const trimmedInput = inputValue.trim();
     const debouncedInputValue = useDebounce(trimmedInput, debounceTime);
     const { classes } = useStyles();

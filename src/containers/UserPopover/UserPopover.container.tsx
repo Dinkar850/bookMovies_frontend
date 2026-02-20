@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 import {
     LogoutOutlined,
     MailOutline,
@@ -15,14 +17,16 @@ import {
 } from '@mui/material';
 
 import { Avatar, GlassCard } from '@components';
+import { ROUTES } from '@constants';
+import { useAuth } from '@hooks';
+import { useLogoutMutation } from '@services';
+import { isFetchBaseQueryError } from '@utils';
 
 import { useStyles } from './UserPopover.styles';
 import { UserPopoverProps } from './UserPopover.types';
 
 export const UserPopover = ({
-    user,
-    onLogout,
-    onProfileClick,
+    onCloseUserPopover,
     ...props
 }: UserPopoverProps) => {
     const {
@@ -31,8 +35,37 @@ export const UserPopover = ({
         theme: { palette },
     } = useStyles();
 
+    const [logout] = useLogoutMutation();
+    const { user } = useAuth();
+
+    // Avatar on header ensures that user is authenticated and loaded before accessing this user popover through clicking Avatar, and so has been loosely handled
+    if (!user) return;
+
+    /**
+     * Handles logout functionality and error logging
+     */
+    const handleLogout = async () => {
+        try {
+            await logout().unwrap();
+            onCloseUserPopover();
+        } catch (err) {
+            if (isFetchBaseQueryError(err)) {
+                console.error('Logout failed with status:', err.status);
+            } else if (err instanceof Error) {
+                console.error(err.message);
+            } else {
+                console.error('Unknown error during logout', err);
+            }
+        }
+    };
+
     return (
-        <Popover {...props} className={classes.popover} transitionDuration={0}>
+        <Popover
+            {...props}
+            onClose={onCloseUserPopover}
+            className={classes.popover}
+            transitionDuration={0}
+        >
             <GlassCard
                 className={classes.popoverContainer}
                 applyBorder
@@ -43,13 +76,17 @@ export const UserPopover = ({
                         <Box className={classes.avatarName}>
                             <Avatar
                                 size={48}
-                                src={user.profileImage}
+                                src={user.profileImage ?? undefined}
                                 outerRingColor={palette.secondary.main}
                                 outerRingWidth={2}
                                 innerRingColor={palette.background.paper}
                                 innerRingWidth={3}
-                            />
-                            <Stack spacing={3}>
+                                backgroundColor="transparent"
+                                textColor={palette.secondary.main}
+                            >
+                                {!user.profileImage && user.firstName[0]}
+                            </Avatar>
+                            <Stack spacing={3} sx={{ minWidth: 0 }}>
                                 <Typography variant="subtitle1" lines={2}>
                                     {user.firstName} {user.lastName}
                                 </Typography>
@@ -93,9 +130,11 @@ export const UserPopover = ({
                     >
                         <Button
                             variant="text"
+                            component={Link}
+                            to={ROUTES.PROFILE}
                             startIcon={<PersonOutline />}
                             className={classes.popoverButtons}
-                            onClick={onProfileClick}
+                            onClick={onCloseUserPopover}
                         >
                             View Profile
                         </Button>
@@ -106,7 +145,7 @@ export const UserPopover = ({
                                 classes.popoverButtons,
                                 classes.logoutButton,
                             )}
-                            onClick={onLogout}
+                            onClick={() => void handleLogout()}
                         >
                             Log out
                         </Button>

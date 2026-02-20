@@ -6,6 +6,5 @@ export * from './IconButton';
 export * from './GlassCard';
 export * from './Loader';
 export * from './Avatar';
-export * from './UserPopover';
 export * from './Autocomplete';
 export * from './Logo';

@@ -7,8 +7,26 @@ import { AvatarProps } from './Avatar.types';
  * Avatar component that wraps MUI Avatar with custom styles.
  */
 export const Avatar = (props: AvatarProps) => {
-    const { className, ...avatarProps } = props;
-    const { classes, cx } = useStyles(props);
+    const {
+        className,
+        backgroundColor,
+        size,
+        outerRingColor,
+        innerRingColor,
+        outerRingWidth,
+        innerRingWidth,
+        textColor,
+        ...avatarProps
+    } = props;
+    const { classes, cx } = useStyles({
+        backgroundColor,
+        size,
+        outerRingColor,
+        innerRingColor,
+        outerRingWidth,
+        innerRingWidth,
+        textColor,
+    });
 
     return (
         <Box className={classes.avatarOuterRing}>

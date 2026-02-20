@@ -5,8 +5,8 @@ import { LogoProps } from './Logo.types';
 /**
  * Logo component renders the logo's image inside a Box with optional dimensions.
  */
-export const Logo = ({ height, width, src, alt, ...props }: LogoProps) => (
+export const Logo = ({ height, width, alt, ...props }: LogoProps) => (
     <Box height={height} width={width}>
-        <img src={src} alt={alt} {...props} />
+        <img alt={alt} {...props} />
     </Box>
 );

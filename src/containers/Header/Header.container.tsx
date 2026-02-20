@@ -14,13 +14,12 @@ import {
 } from '@mui/material';
 
 import logoImg from '@assets/images/logo.webp';
-import { Avatar, IconButton, Logo, UserPopover } from '@components';
+import { Avatar, IconButton, Logo } from '@components';
 import { ROUTES } from '@constants';
-import { CitySelector } from '@containers';
+import { CitySelector, UserPopover } from '@containers';
 import { useAuth } from '@hooks';
-import { useGetCitiesQuery, useLogoutMutation } from '@services';
+import { useGetCitiesQuery } from '@services';
 import { RootState } from '@store';
-import { isFetchBaseQueryError } from '@utils';
 
 import { USER_POPOVER_VERTICAL_OFFSET } from './Header.constants';
 import { useStyles } from './Header.styles';
@@ -33,12 +32,11 @@ export const Header = () => {
     } = useStyles();
 
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-    const [openCityModal, setOpenCityModal] = useState<boolean>(false);
+    const [openCityModal, setOpenCityModal] = useState(false);
 
     const open = Boolean(anchorEl);
     const { user, isAuthenticated, isAuthLoading } = useAuth();
     const navigate = useNavigate();
-    const [logout] = useLogoutMutation();
     const location = useLocation();
     const { data: cities } = useGetCitiesQuery();
 
@@ -62,32 +60,6 @@ export const Header = () => {
      */
     const handleCloseUserPopover = () => {
         setAnchorEl(null);
-    };
-
-    /**
-     * Navigates to profile route
-     */
-    const handleProfileClick = () => {
-        handleCloseUserPopover();
-        void navigate(ROUTES.PROFILE);
-    };
-
-    /**
-     * Handles logout functionality and error logging
-     */
-    const handleLogout = async () => {
-        try {
-            await logout().unwrap();
-            handleCloseUserPopover();
-        } catch (err) {
-            if (isFetchBaseQueryError(err)) {
-                console.error('Logout failed with status:', err.status);
-            } else if (err instanceof Error) {
-                console.error(err.message);
-            } else {
-                console.error('Unknown error during logout', err);
-            }
-        }
     };
 
     /**
@@ -165,7 +137,7 @@ export const Header = () => {
                                         )}
                                     >
                                         <Avatar
-                                            src={user.profileImage}
+                                            src={user.profileImage ?? undefined}
                                             outerRingColor={
                                                 palette.secondary.main
                                             }
@@ -174,16 +146,18 @@ export const Header = () => {
                                                 palette.background.paper
                                             }
                                             innerRingWidth={3}
-                                        />
+                                            backgroundColor="transparent"
+                                            textColor={palette.secondary.main}
+                                        >
+                                            {!user.profileImage &&
+                                                user.firstName[0]}
+                                        </Avatar>
                                     </Box>
                                 </IconButton>
                                 <UserPopover
                                     open={open}
-                                    onClose={handleCloseUserPopover}
+                                    onCloseUserPopover={handleCloseUserPopover}
                                     anchorEl={anchorEl}
-                                    user={user}
-                                    onLogout={() => void handleLogout()}
-                                    onProfileClick={handleProfileClick}
                                     anchorOrigin={{
                                         vertical: USER_POPOVER_VERTICAL_OFFSET,
                                         horizontal: 'left',

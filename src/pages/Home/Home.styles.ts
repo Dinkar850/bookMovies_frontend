@@ -2,6 +2,8 @@ import { makeStyles } from 'tss-react/mui';
 
 import { alpha } from '@mui/material';
 
+import { HEADER_HEIGHT } from '@constants';
+
 export const useStyles = makeStyles()(
     ({
         spacing,
@@ -11,11 +13,7 @@ export const useStyles = makeStyles()(
         typography: { pxToRem },
     }) => ({
         outerContainer: {
-            height: pxToRem(600),
-
-            [breakpoints.up('xs')]: {
-                height: pxToRem(700),
-            },
+            height: `calc(100dvh - ${HEADER_HEIGHT}px)`,
         },
 
         innerContainer: {

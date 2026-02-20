@@ -10,7 +10,13 @@ import {
 import { OPTIONS_PER_LIST } from './CitySelector.constants';
 
 export const useStyles = makeStyles()(
-    ({ typography: { pxToRem }, breakpoints, palette, spacing }) => ({
+    ({
+        typography: { pxToRem },
+        breakpoints,
+        palette,
+        spacing,
+        mixins: { flexContainer },
+    }) => ({
         modal: {
             width: '90%',
             margin: `${pxToRem(6)} auto`,
@@ -58,9 +64,7 @@ export const useStyles = makeStyles()(
         },
 
         optionContent: {
-            display: 'flex',
-            alignItems: 'center',
-            gap: spacing(3),
+            ...flexContainer(spacing(3), 'center'),
             pointerEvents: 'none',
         },
 

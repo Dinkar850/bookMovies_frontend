@@ -45,6 +45,9 @@ export const authApi = baseApi.injectEndpoints({
                     phone_number: body.phoneNumber,
                 },
             }),
+
+            invalidatesTags: ['User'],
+
             async onQueryStarted(_, { dispatch, queryFulfilled }) {
                 try {
                     const { data } = await queryFulfilled;

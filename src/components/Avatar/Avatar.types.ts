@@ -28,4 +28,14 @@ export interface AvatarProps extends MuiAvatarProps {
      * Inner ring thickness in px
      */
     innerRingWidth?: number;
+
+    /**
+     * Custom background color
+     */
+    backgroundColor?: string;
+
+    /**
+     * Custom text color
+     */
+    textColor?: string;
 }

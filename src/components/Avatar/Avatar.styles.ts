@@ -11,9 +11,19 @@ export const useStyles = makeStyles<AvatarProps>()(
             innerRingColor,
             outerRingWidth,
             innerRingWidth,
+            backgroundColor,
+            textColor,
         },
     ) => ({
         avatar: {
+            ...(backgroundColor && {
+                backgroundColor,
+            }),
+
+            ...(textColor && {
+                color: textColor,
+            }),
+
             ...(size && {
                 height: pxToRem(size),
                 width: pxToRem(size),

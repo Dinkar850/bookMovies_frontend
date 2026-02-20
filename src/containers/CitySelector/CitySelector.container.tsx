@@ -3,7 +3,7 @@ import { HTMLAttributes } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { LocationOnOutlined } from '@mui/icons-material';
-import { Box, Modal, Stack, Typography } from '@mui/material';
+import { Box, Modal, Typography } from '@mui/material';
 
 import {
     Autocomplete,
@@ -61,17 +61,12 @@ export const CitySelector = ({
                 {...rest}
                 className={classes.optionItem}
             >
-                <Stack
-                    flexDirection="row"
-                    alignItems="center"
-                    spacing={3}
-                    className={classes.optionContent}
-                >
+                <Box className={classes.optionContent}>
                     <LocationOnOutlined />
                     <Typography variant="body1" lines={1}>
                         {option.value}
                     </Typography>
-                </Stack>
+                </Box>
             </Box>
         );
     };
