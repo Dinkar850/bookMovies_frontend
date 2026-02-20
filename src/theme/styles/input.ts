@@ -9,4 +9,12 @@ export const inputStyles = {
             WebkitTextFillColor: `${COLORS.TEXT.PRIMARY} !important`,
             WebkitBoxShadow: `0 0 0 100px ${COLORS.BACKGROUND.PRIMARY} inset`,
         },
+
+    ['input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button']:
+        {
+            WebkitAppearance: 'none',
+            MozAppearance: 'none',
+            appearance: 'none',
+            margin: 0,
+        },
 } satisfies CSSObject;

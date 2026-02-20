@@ -10,7 +10,7 @@ export const useStyles = makeStyles()(
         spacing,
     }) => ({
         avatarName: {
-            ...flexContainer(spacing(8), 'center', 'flex-start'),
+            ...flexContainer(spacing(6), 'center', 'flex-start'),
         },
 
         infoRow: {
