@@ -17,6 +17,7 @@ export const authApi = baseApi.injectEndpoints({
                 method: HTTP_METHODS.POST,
                 body,
             }),
+            invalidatesTags: ['User'],
 
             async onQueryStarted(_, { dispatch, queryFulfilled }) {
                 try {
@@ -44,6 +45,9 @@ export const authApi = baseApi.injectEndpoints({
                     phone_number: body.phoneNumber,
                 },
             }),
+
+            invalidatesTags: ['User'],
+
             async onQueryStarted(_, { dispatch, queryFulfilled }) {
                 try {
                     const { data } = await queryFulfilled;
@@ -63,6 +67,7 @@ export const authApi = baseApi.injectEndpoints({
                 url: BACKEND_ROUTES.LOGOUT,
                 method: HTTP_METHODS.POST,
             }),
+            invalidatesTags: ['User'],
 
             async onQueryStarted(_, { dispatch, queryFulfilled }) {
                 try {

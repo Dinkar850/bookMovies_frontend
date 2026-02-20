@@ -9,6 +9,7 @@ export const useAuth = () => {
     const { data, isLoading } = useGetUserQuery();
 
     return {
+        user: data,
         isAuthenticated: Boolean(data),
         isAuthLoading: isLoading,
     };

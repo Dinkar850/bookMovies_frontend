@@ -15,7 +15,7 @@ export const RootLayout = () => {
         <Box className={classes.outerContainer}>
             <Header />
             <Box className={classes.contentWrapper}>
-                <Container maxWidth="xl" component="main">
+                <Container maxWidth="xl" component="main" disableGutters>
                     <ErrorBoundary
                         fallback={
                             <Error

@@ -33,6 +33,7 @@ export const palette: PaletteOptions = {
     error: {
         main: COLORS.ERROR.MAIN,
         contrastText: COLORS.ERROR.TEXT,
+        light: COLORS.ERROR.LIGHT,
     },
 
     info: {

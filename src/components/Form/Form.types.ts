@@ -11,7 +11,7 @@ import { AnyObjectSchema } from 'yup';
 /**
  * Defines the type of input field being included
  */
-export type FieldType = 'text' | 'email' | 'password';
+export type FieldType = 'text' | 'email' | 'password' | 'number';
 
 /**
  * Defines the type of autocomplete tokens used by browser for recognising auto generated fields

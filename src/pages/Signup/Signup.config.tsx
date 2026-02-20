@@ -39,7 +39,7 @@ const signupFormFields = [
     {
         name: 'phoneNumber',
         label: 'Phone Number',
-        type: 'text',
+        type: 'number',
         placeholderText: '9999999999',
         startIcon: <Phone />,
         autocomplete: 'tel-national',

@@ -18,9 +18,9 @@ export const useStyles = makeStyles<GlassCardProps>()(
                 ? `${pxToRem(1)} solid ${alpha(palette.primary.light, 0.25)}`
                 : 'none',
 
-            boxShadow: applyShadow
-                ? `0 ${pxToRem(1)} ${pxToRem(80)} ${alpha(palette.primary.light, 0.25)}`
-                : 'none',
+            ...(applyShadow && {
+                boxShadow: `0 ${pxToRem(1)} ${pxToRem(40)} ${alpha(palette.primary.light, 0.2)}`,
+            }),
         },
     }),
 );

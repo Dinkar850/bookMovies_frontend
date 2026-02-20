@@ -1,5 +1,7 @@
 import { makeStyles } from 'tss-react/mui';
 
+import { HEADER_HEIGHT } from '@constants';
+
 import { ErrorComponentProps } from './Error.types';
 
 export const useStyles = makeStyles<Pick<ErrorComponentProps, 'fullScreen'>>()(
@@ -8,7 +10,7 @@ export const useStyles = makeStyles<Pick<ErrorComponentProps, 'fullScreen'>>()(
             display: 'flex',
             margin: 'auto',
             overflow: 'hidden',
-            height: 'calc(100dvh - 64px)',
+            height: `calc(100dvh - ${HEADER_HEIGHT}px)`,
             flex: 1,
             ...(fullScreen && { height: '100dvh' }),
         },

@@ -60,6 +60,8 @@ export const MuiButton: Components<Theme>['MuiButton'] = {
             props: { variant: 'outlined' },
             style: ({ theme }) => ({
                 ...commonButtonStyles(theme),
+                color: theme.palette.primary.light,
+                border: `1px solid ${theme.palette.primary.light}`,
 
                 '&:hover': {
                     color: theme.palette.primary.light,
@@ -71,9 +73,9 @@ export const MuiButton: Components<Theme>['MuiButton'] = {
             props: { variant: 'text' },
             style: ({ theme }) => ({
                 ...commonButtonStyles(theme),
+                color: theme.palette.primary.light,
 
                 '&:hover': {
-                    color: theme.palette.primary.light,
                     background: 'none',
                 },
             }),

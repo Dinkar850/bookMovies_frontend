@@ -5,3 +5,6 @@ export * from './PasswordField';
 export * from './IconButton';
 export * from './GlassCard';
 export * from './Loader';
+export * from './Avatar';
+export * from './Autocomplete';
+export * from './Logo';

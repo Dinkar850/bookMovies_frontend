@@ -1,7 +1,8 @@
 import { BACKEND_ROUTES } from '@constants';
 import { baseApi } from '@services';
+import { User } from '@types';
 
-import { BackendUser, User } from './user.types';
+import { BackendUser } from './user.types';
 
 export const userApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
