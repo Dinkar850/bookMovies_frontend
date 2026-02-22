@@ -1,3 +1,5 @@
+import { Dayjs } from 'dayjs';
+
 import {
     DatePicker as MuiDatePicker,
     DatePickerProps,
@@ -8,7 +10,7 @@ import { useStyles } from './DatePicker.styles';
 /**
  * A themed date picker wrapper on MUI's DatePicker component
  */
-export const DatePicker = (props: DatePickerProps) => {
+export const DatePicker = (props: DatePickerProps<Dayjs>) => {
     const { classes } = useStyles();
 
     return (

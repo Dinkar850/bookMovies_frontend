@@ -2,7 +2,7 @@ import { makeStyles } from 'tss-react/mui';
 
 import { alpha } from '@mui/material';
 
-import cinemaSeats from '@assets/images/cinema-seats.jpg';
+import cinemaSeats from '@assets/images/cinema-seats.webp';
 
 export const useStyles = makeStyles()(
     ({
