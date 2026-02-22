@@ -1,7 +1,7 @@
 import { FORM_VALIDATION_CONSTANTS } from './common';
 
 /**
- * Constants for form error messages
+ * Form error messages
  * @constant
  */
 export const FORM_ERROR_MESSAGES = {
@@ -26,3 +26,27 @@ export const FORM_ERROR_MESSAGES = {
 export const SERVER_ERROR_MESSAGES = {
     SOMETHING_WENT_WRONG: 'Something went wrong. Please try again.',
 } as const;
+
+/**
+ * Movie error messages
+ * @constant
+ */
+export const MOVIE_ERROR_MESSAGES = {
+    NO_MOVIES_FOUND: 'No movies found',
+    NO_MOVIE_FOR_CITY_SEARCH_FILTERS:
+        'No movies found for the selected city, searched movie or combination of filters. Try changing either to view content.',
+    NO_MOVIE_FOR_CITY:
+        'No movies found for the selected city. Try selecting a different city to view content.',
+};
+
+/**
+ * Cinema error messages
+ * @constant
+ */
+export const CINEMA_ERROR_MESSAGES = {
+    NO_CINEMAS_FOUND: 'No cinemas found',
+    NO_CINEMA_FOR_CITY_SEARCH:
+        'No cinemas found for the selected city or searched cinema. Try changing either to view content.',
+    NO_CINEMA_FOR_CITY:
+        'No cinemas found for the selected city. Try selecting a different city to view content.',
+};

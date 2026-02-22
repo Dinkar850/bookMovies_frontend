@@ -57,6 +57,20 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
         },
     },
 
+    h3: {
+        fontSize: typographyUtil.pxToRem(FONT_SIZES['sm']),
+        fontWeight: 700,
+        lineHeight: 1.5,
+
+        [theme.breakpoints.up('xs')]: {
+            fontSize: typographyUtil.pxToRem(FONT_SIZES['md']),
+        },
+
+        [theme.breakpoints.up('md')]: {
+            fontSize: typographyUtil.pxToRem(FONT_SIZES['lg']),
+        },
+    },
+
     button: {
         fontSize: typographyUtil.pxToRem(FONT_SIZES['xs']),
         fontWeight: 700,
@@ -93,9 +107,13 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
     },
 
     subtitle1: {
-        fontSize: typographyUtil.pxToRem(FONT_SIZES['md']),
+        fontSize: typographyUtil.pxToRem(FONT_SIZES['sm']),
         fontWeight: 700,
         lineHeight: 1.5,
+
+        [theme.breakpoints.up('sm')]: {
+            fontSize: typographyUtil.pxToRem(FONT_SIZES['md']),
+        },
     },
 
     subtitle2: {

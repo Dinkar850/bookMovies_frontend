@@ -10,8 +10,23 @@ export const coreApi = baseApi.injectEndpoints({
             }),
             providesTags: ['City'],
         }),
+
+        getGenres: builder.query<NamedEntity[], void>({
+            query: () => ({
+                url: BACKEND_ROUTES.GENRES,
+            }),
+            providesTags: ['Genre'],
+        }),
+
+        getLanguages: builder.query<NamedEntity[], void>({
+            query: () => ({
+                url: BACKEND_ROUTES.LANGUAGES,
+            }),
+            providesTags: ['Language'],
+        }),
     }),
     overrideExisting: false,
 });
 
-export const { useGetCitiesQuery } = coreApi;
+export const { useGetCitiesQuery, useGetGenresQuery, useGetLanguagesQuery } =
+    coreApi;

@@ -19,6 +19,7 @@ export const RootLayout = () => {
                     <ErrorBoundary
                         fallback={
                             <Error
+                                variant="page"
                                 statusCode={STATUS_CODES.INTERNAL_SERVER_ERROR}
                             />
                         }

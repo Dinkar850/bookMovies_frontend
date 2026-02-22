@@ -14,7 +14,7 @@ export const isFetchBaseQueryError = (
 ): error is FetchBaseQueryError =>
     typeof error === 'object' && error !== null && 'status' in error;
 
-export const serverErrorHandler = <T extends FieldValues>(
+export const formErrorHandler = <T extends FieldValues>(
     err: unknown,
     setError: UseFormSetError<T>,
     keyMap?: Record<string, Path<T>>,

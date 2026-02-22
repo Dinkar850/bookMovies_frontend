@@ -6,7 +6,7 @@ import { Box, Divider, Stack, Typography } from '@mui/material';
 import { Form, GlassCard } from '@components';
 import { ROUTES } from '@constants';
 import { useSignupMutation } from '@services';
-import { serverErrorHandler } from '@utils';
+import { formErrorHandler } from '@utils';
 
 import { signupConfig, signupKeyMap } from './Signup.config';
 import { useStyles } from './Signup.styles';
@@ -36,7 +36,7 @@ export const Signup = () => {
             await signup(data).unwrap();
             void navigate(ROUTES.ROOT);
         } catch (err) {
-            serverErrorHandler<SignupForm>(err, setError, signupKeyMap);
+            formErrorHandler<SignupForm>(err, setError, signupKeyMap);
         }
     };
 

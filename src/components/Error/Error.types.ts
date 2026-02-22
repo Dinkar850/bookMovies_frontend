@@ -1,71 +1,168 @@
-import { ComponentProps } from 'react';
+import { ComponentProps, ReactNode } from 'react';
 
 import { STATUS_CODES } from '@constants';
 
 /**
- * Configuration for button used for redirection to home
+ * Configuration for an action button shown in error UI
  */
 export interface ButtonConfig {
     /**
-     * Text on go back button, does not render is not provided, renders as a link
+     * Button label text
      */
-    text?: string;
+    text: string;
 
     /**
-     * Path to which link navigates to, only needed when buttonText if provided
+     * Navigation path for the button
      */
-    path?: string;
+    path: string;
 }
 
 /**
- * Config types for content of Error component specific to status code
- */
-export interface ErrorContent {
-    /**
-     * Props for image related to error, takes image props
-     */
-    image?: ComponentProps<'img'>;
-
-    /**
-     * Title of error to be displayed
-     */
-    title: string;
-
-    /**
-     * Description of error to be rendered after title
-     */
-    description: string;
-
-    /**
-     * Configuration for button used for redirection to home
-     */
-    buttonConfig?: ButtonConfig;
-}
-
-/**
- * Type for each error code for which a config is present
+ * Supported HTTP error status codes
  */
 export type ErrorCodes =
     | typeof STATUS_CODES.INTERNAL_SERVER_ERROR
     | typeof STATUS_CODES.NOT_FOUND;
 
 /**
- * Type of config that maps error content to error's status
+ * Base content shared between page and inline errors
  */
-export type ErrorConfig = Partial<Record<ErrorCodes, ErrorContent>>;
+export interface ErrorBaseContent {
+    /**
+     * Main error title
+     */
+    title: string;
+
+    /**
+     * Error description message
+     */
+    description: string;
+
+    /**
+     * Optional CTA button configuration
+     */
+    buttonConfig?: ButtonConfig;
+}
 
 /**
- * Prop types for Error component
+ * Content configuration for full error pages
  */
-export interface ErrorComponentProps {
+export interface ErrorPageContent extends ErrorBaseContent {
     /**
-     * Status code of error
+     * Optional image props for page error illustration
+     */
+    image?: ComponentProps<'img'>;
+}
+
+/**
+ * Content configuration for inline error blocks
+ */
+export interface ErrorInlineContent extends ErrorBaseContent {
+    /**
+     * Optional custom media element like icon or loader
+     */
+    media?: ReactNode;
+}
+
+/**
+ * Mapping of error codes to page and inline configurations
+ */
+export type ErrorConfig = Record<
+    ErrorCodes,
+    {
+        /**
+         * Full page error configuration
+         */
+        page: ErrorPageContent;
+
+        /**
+         * Inline error configuration
+         */
+        inline: ErrorInlineContent;
+    }
+>;
+
+/**
+ * Props for rendering error as a full page
+ */
+export interface ErrorPageProps {
+    /**
+     * Render variant set to page
+     */
+    variant: 'page';
+
+    /**
+     * HTTP status code for the error
      */
     statusCode: ErrorCodes;
 
     /**
-     * Decides whether or not to render the component in the whole page
-     * @default false
+     * Whether to occupy full viewport
      */
     fullScreen?: boolean;
+
+    /**
+     * Override default page content partially
+     */
+    customContent?: Partial<ErrorPageContent>;
 }
+
+/**
+ * Props for rendering error inline within layouts
+ */
+export interface ErrorInlineProps {
+    /**
+     * Render variant set to inline
+     */
+    variant: 'inline';
+
+    /**
+     * HTTP status code for the error
+     */
+    statusCode: ErrorCodes;
+
+    /**
+     * Whether to occupy full viewport
+     */
+    fullScreen?: boolean;
+
+    /**
+     * Center the inline error content
+     */
+    positionCenter?: boolean;
+
+    /**
+     * Opacity level for inline error
+     */
+    opacity?: number;
+
+    /**
+     * Override default inline content partially
+     */
+    customContent?: Partial<ErrorInlineContent>;
+}
+
+/**
+ * Style related props shared across error variants
+ */
+export interface ErrorStyleProps {
+    /**
+     * Whether container spans full viewport
+     */
+    fullScreen?: boolean;
+
+    /**
+     * Whether content is centered
+     */
+    positionCenter?: boolean;
+
+    /**
+     * Opacity level applied to error container
+     */
+    opacity?: number;
+}
+
+/**
+ * Union type for all error component props
+ */
+export type ErrorComponentProps = ErrorPageProps | ErrorInlineProps;

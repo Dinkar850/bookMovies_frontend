@@ -95,5 +95,5 @@ export const baseApi = createApi({
     reducerPath: 'api',
     baseQuery: baseQueryWithReauth,
     endpoints: () => ({}),
-    tagTypes: ['User', 'City'],
+    tagTypes: ['User', 'City', 'Movie', 'Cinema', 'Genre', 'Language'],
 });

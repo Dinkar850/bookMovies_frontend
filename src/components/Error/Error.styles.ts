@@ -2,11 +2,14 @@ import { makeStyles } from 'tss-react/mui';
 
 import { HEADER_HEIGHT } from '@constants';
 
-import { ErrorComponentProps } from './Error.types';
+import { ErrorStyleProps } from './Error.types';
 
-export const useStyles = makeStyles<Pick<ErrorComponentProps, 'fullScreen'>>()(
-    ({ typography: { pxToRem }, spacing }, { fullScreen }) => ({
-        mainContentWrapper: {
+export const useStyles = makeStyles<ErrorStyleProps>()(
+    (
+        { typography: { pxToRem }, spacing },
+        { fullScreen, positionCenter, opacity },
+    ) => ({
+        pagePrimaryWrapper: {
             display: 'flex',
             margin: 'auto',
             overflow: 'hidden',
@@ -15,14 +18,28 @@ export const useStyles = makeStyles<Pick<ErrorComponentProps, 'fullScreen'>>()(
             ...(fullScreen && { height: '100dvh' }),
         },
 
-        imageWrapper: {
+        pageImageWrapper: {
             maxWidth: pxToRem(768),
         },
 
-        innerContentWrapper: {
+        pageSecondaryWrapper: {
             margin: 'auto',
             padding: spacing(1),
             overflow: 'hidden',
+        },
+
+        inlinePrimaryWrapper: {
+            justifyContent: positionCenter ? 'center' : 'flex-start',
+            alignItems: 'center',
+            height: '100%',
+            opacity: opacity ?? 0.8,
+        },
+
+        inlineSecondaryWrapper: {
+            padding: spacing(4),
+            justifyContent: positionCenter ? 'center' : 'flex-start',
+            alignItems: 'center',
+            height: '100%',
         },
     }),
 );

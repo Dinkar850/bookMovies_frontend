@@ -15,7 +15,7 @@ import {
 
 import logoImg from '@assets/images/logo.webp';
 import { Avatar, IconButton, Logo } from '@components';
-import { ROUTES } from '@constants';
+import { ROUTES, SERVER_ERROR_MESSAGES } from '@constants';
 import { CitySelector, UserPopover } from '@containers';
 import { useAuth } from '@hooks';
 import { useGetCitiesQuery } from '@services';
@@ -38,7 +38,7 @@ export const Header = () => {
     const { user, isAuthenticated, isAuthLoading } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
-    const { data: cities } = useGetCitiesQuery();
+    const { data: cities, isError } = useGetCitiesQuery();
 
     const selectedCityId = useSelector(
         (state: RootState) => state.city.selectedCityId,
@@ -72,6 +72,10 @@ export const Header = () => {
     useEffect(() => {
         setOpenCityModal(!citySelected);
     }, [location.pathname, citySelected]);
+
+    if (isError) {
+        throw new Error(SERVER_ERROR_MESSAGES.SOMETHING_WENT_WRONG);
+    }
 
     return (
         <AppBar className={classes.appBar} position="static">

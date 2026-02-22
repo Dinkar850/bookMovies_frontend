@@ -12,8 +12,17 @@ export const useStyles = makeStyles()(
         mixins: { flexContainer },
         typography: { pxToRem },
     }) => ({
+        mainContainer: {
+            gap: spacing(24),
+
+            [breakpoints.up('sm')]: {
+                gap: spacing(36),
+            },
+        },
+
         outerContainer: {
-            height: `calc(100dvh - ${HEADER_HEIGHT}px)`,
+            height: `calc(100dvh - ${pxToRem(HEADER_HEIGHT)})`,
+            boxShadow: `0 ${pxToRem(4)} ${pxToRem(52)} ${alpha(palette.primary.light, 0.4)}`,
         },
 
         innerContainer: {

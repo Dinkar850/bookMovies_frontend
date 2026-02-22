@@ -1,8 +1,6 @@
-import {
-    AutocompleteProps as MuiAutocompleteProps,
-    SvgIconTypeMap,
-} from '@mui/material';
-import { OverridableComponent } from '@mui/material/OverridableComponent';
+import { ReactNode } from 'react';
+
+import { AutocompleteProps as MuiAutocompleteProps } from '@mui/material';
 
 /**
  * Represents a single option in the CustomAutocomplete component
@@ -25,9 +23,9 @@ export interface AutocompleteOption {
  *
  * Extends MUI's AutocompleteProps but overrides `options` and `renderInput`.
  */
-export interface AutocompleteProps
+export interface AutocompleteProps<Freesolo extends boolean = false>
     extends Omit<
-        MuiAutocompleteProps<AutocompleteOption, false, false, false>,
+        MuiAutocompleteProps<AutocompleteOption, false, false, Freesolo>,
         'options' | 'renderInput' | 'onSelect'
     > {
     /**
@@ -60,29 +58,18 @@ export interface AutocompleteProps
     noOptionsText?: string;
 
     /**
-     * Number of options to be rendered in list if provided
-     */
-    optionsPerList?: number;
-
-    /**
-     * Time in milliseconds to debounce input changes before filtering options.
-     * @default 0
-     */
-    debounceTime?: number;
-
-    /**
      * Placeholder text for the input field.
      * @default 'Search'
      */
     inputPlaceholderText?: string;
 
     /**
-     * Optional icon component to render at the start of the input field.
+     * Optional react element to be rendered at the start of autocomplete text field
      */
-    InputStartIcon?: OverridableComponent<SvgIconTypeMap<unknown, 'svg'>>;
+    inputStartElement?: ReactNode;
 
     /**
-     * Optional icon component to render at the end of the input field.
+     * Optional react element to be rendered at the end of autocomplete text field
      */
-    InputEndIcon?: OverridableComponent<SvgIconTypeMap<unknown, 'svg'>>;
+    inputEndElement?: ReactNode;
 }

@@ -5,7 +5,7 @@
  * - Displays the full year as a 4-digit number.
  */
 export const DATE_FORMATTER_OPTIONS = {
-    day: '2-digit',
+    day: 'numeric',
     month: 'short',
     year: 'numeric',
 } satisfies Intl.DateTimeFormatOptions;

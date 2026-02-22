@@ -1,4 +1,4 @@
-import { HTMLAttributes } from 'react';
+import { HTMLAttributes, useState } from 'react';
 
 import { useDispatch } from 'react-redux';
 
@@ -14,10 +14,7 @@ import {
 import { useGetCitiesQuery } from '@services';
 import { setCity } from '@slice';
 
-import {
-    OPTIONS_LIST_OFFSET,
-    OPTIONS_PER_LIST,
-} from './CitySelector.constants';
+import { OPTIONS_LIST_OFFSET } from './CitySelector.constants';
 import { useStyles } from './CitySelector.styles';
 import { CitySelectorProps } from './CitySelector.types';
 
@@ -29,6 +26,8 @@ export const CitySelector = ({
     const { data: cities, isLoading } = useGetCitiesQuery();
     const { classes } = useStyles();
     const dispatch = useDispatch();
+
+    const [inputValue, setInputValue] = useState('');
 
     const citiesData: AutocompleteOption[] = cities
         ? autocompleteOptionMapper(
@@ -42,11 +41,15 @@ export const CitySelector = ({
         citiesData.find((option) => option.key === selectedCityId) ?? null;
 
     /**
-     * Renders each list item UI in autocomplete list
+     * Custom renderer for autocomplete option items
+     * Adds icon and applies custom styling
      *
-     * @param liProps Props auto generated and saved by autocomplete component for each option
-     * @param option Each option in autocomplete list
-     * @returns List item rendered in autocomplete list
+     * @param liProps
+     * HTML attributes passed by MUI for the list item
+     * Includes event handlers refs and key
+     *
+     * @param option
+     * Autocomplete option containing key and display value
      */
     const handleRenderOption = (
         liProps: HTMLAttributes<HTMLLIElement> & { key: string },
@@ -72,11 +75,15 @@ export const CitySelector = ({
     };
 
     /**
-     * Responds to option selection in autocomplete list
+     * Handles city selection from autocomplete
+     * Updates global city state and closes modal
      *
-     * @param _ Event triggering autocomplete option selection
-     * @param value Value in each autocomplete option
-     * @returns Void if value is null or undefined
+     * @param _
+     * React synthetic event emitted by autocomplete
+     * Not used in implementation
+     *
+     * @param value
+     * Selected autocomplete option or null when cleared
      */
     const handleChange = (
         _: React.SyntheticEvent,
@@ -91,22 +98,33 @@ export const CitySelector = ({
         <Modal open={openCityModal} className={classes.modal}>
             <GlassCard applyBorder applyShadow>
                 <Autocomplete
+                    open
                     options={citiesData}
-                    onChange={handleChange}
+                    inputValue={inputValue}
+                    onInputChange={(_, value) => setInputValue(value)}
                     value={selectedOption}
+                    onChange={handleChange}
                     loading={isLoading}
-                    debounceTime={300}
                     loadingText="Loading cities..."
                     renderOption={handleRenderOption}
                     inputPlaceholderText="Search City"
-                    className={classes.autocompleteRoot}
                     popperClassName={classes.autocompletePopper}
                     offset={OPTIONS_LIST_OFFSET}
-                    optionsPerList={OPTIONS_PER_LIST}
                     onClose={(_, reason) => {
                         if (reason === 'selectOption') {
                             setOpenCityModal(false);
                         }
+                    }}
+                    filterOptions={(options, state) => {
+                        const normalized = state.inputValue
+                            .trim()
+                            .toLowerCase();
+
+                        if (!normalized) return options;
+
+                        return options.filter((city) =>
+                            city.value.toLowerCase().includes(normalized),
+                        );
                     }}
                 />
             </GlassCard>

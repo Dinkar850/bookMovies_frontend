@@ -22,12 +22,18 @@ export const IconButton = ({
                 component={Link}
                 to={to}
                 aria-label={label}
+                color="inherit"
                 {...props}
             >
                 {children}
             </MuiIconButton>
         ) : (
-            <MuiIconButton onClick={onClick} aria-label={label} {...props}>
+            <MuiIconButton
+                onClick={onClick}
+                aria-label={label}
+                color="inherit"
+                {...props}
+            >
                 {children}
             </MuiIconButton>
         )}
