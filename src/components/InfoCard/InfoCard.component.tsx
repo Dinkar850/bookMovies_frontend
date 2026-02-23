@@ -1,4 +1,4 @@
-import { Skeleton, Stack, Typography, useTheme } from '@mui/material';
+import { Box, Skeleton, Stack, Typography, useTheme } from '@mui/material';
 
 import { Card, Chip } from '@components';
 import { capitalizeFirstLetter } from '@utils';
@@ -83,7 +83,7 @@ export const InfoCard = (props: InfoCardProps) => {
                                 )}
                             </Stack>
                         </Stack>
-                        <Stack direction="row" spacing={2} flexWrap="wrap">
+                        <Box className={classes.chipsContainer}>
                             {(chipArray ?? [])
                                 .slice()
                                 .sort((a, b) => a.localeCompare(b))
@@ -99,7 +99,7 @@ export const InfoCard = (props: InfoCardProps) => {
                                         label={capitalizeFirstLetter(entity)}
                                     />
                                 ))}
-                        </Stack>
+                        </Box>
                     </Stack>
                 </>
             }

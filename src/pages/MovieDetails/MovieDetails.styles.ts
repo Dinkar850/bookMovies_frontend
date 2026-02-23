@@ -35,6 +35,14 @@ export const useStyles = makeStyles<{ img?: string | null }>()(
             },
         },
 
+        detailsContainer: {
+            ...flexContainer(spacing(3), 'center'),
+        },
+
+        detail: {
+            ...flexContainer(spacing(1), 'center'),
+        },
+
         movieBanner: {
             ...flexContainer(spacing(4), 'center', undefined, 'column'),
             position: 'relative',

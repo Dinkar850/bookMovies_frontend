@@ -6,6 +6,7 @@ export const useStyles = makeStyles()(
     ({
         palette,
         breakpoints,
+        spacing,
         mixins: { flexContainer },
         typography: { pxToRem },
     }) => ({
@@ -24,6 +25,11 @@ export const useStyles = makeStyles()(
             '&:hover': {
                 boxShadow: `0 ${pxToRem(1)} ${pxToRem(48)} ${alpha(palette.primary.light, 0.4)}`,
             },
+        },
+
+        chipsContainer: {
+            ...flexContainer(spacing(2)),
+            flexWrap: 'wrap',
         },
 
         cardMedia: {

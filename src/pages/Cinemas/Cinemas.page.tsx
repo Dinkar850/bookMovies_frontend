@@ -209,7 +209,7 @@ export const Cinemas = () => {
                               ))
                             : cinemas.map((cinema) => (
                                   <Link
-                                      to={`/${ROUTES.SLOTS}`}
+                                      to={`/${ROUTES.CINEMAS}/${cinema.id}/${ROUTES.SLOTS}`}
                                       className={classes.noDecoration}
                                       key={cinema.id}
                                   >

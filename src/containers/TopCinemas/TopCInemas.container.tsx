@@ -90,7 +90,7 @@ export const TopCinemas = (props: StackProps) => {
                               ))
                             : cinemas.map((cinema) => (
                                   <Link
-                                      to={ROUTES.CINEMAS}
+                                      to={`/${ROUTES.CINEMAS}/${cinema.id}/${ROUTES.SLOTS}`}
                                       className={classes.noDecoration}
                                       key={cinema.id}
                                   >

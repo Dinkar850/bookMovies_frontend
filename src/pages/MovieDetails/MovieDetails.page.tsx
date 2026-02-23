@@ -56,31 +56,23 @@ export const MovieDetails = () => {
                             {movie.name}
                         </Typography>
 
-                        <Stack direction="row" alignItems="center" spacing={3}>
-                            <Stack
-                                direction="row"
-                                alignItems="center"
-                                spacing={1}
-                            >
+                        <Box className={classes.detailsContainer}>
+                            <Box className={classes.detail}>
                                 <AccessTime className={classes.icons} />
                                 <Typography color={palette.text.primary}>
                                     {timeFormatter(movie.duration)}
                                 </Typography>
-                            </Stack>
+                            </Box>
 
                             <Box className={classes.dot} />
 
-                            <Stack
-                                direction="row"
-                                alignItems="center"
-                                spacing={1}
-                            >
+                            <Box className={classes.detail}>
                                 <CalendarMonth className={classes.icons} />
                                 <Typography color={palette.text.primary}>
                                     {dateFormatter(movie.releaseDate)}
                                 </Typography>
-                            </Stack>
-                        </Stack>
+                            </Box>
+                        </Box>
 
                         <Typography
                             variant="subtitle1"
@@ -111,7 +103,11 @@ export const MovieDetails = () => {
                         </Box>
                     </Stack>
 
-                    <Button variant="glow" component={Link} to={ROUTES.SLOTS}>
+                    <Button
+                        variant="glow"
+                        component={Link}
+                        to={`/${ROUTES.MOVIES}/${movie.slug}/${ROUTES.SLOTS}`}
+                    >
                         Book Tickets
                     </Button>
                 </Stack>
