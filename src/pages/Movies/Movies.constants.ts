@@ -15,3 +15,9 @@ export const MOVIE_OPTIONS_LIST_OFFSET = 8;
  * @constant
  */
 export const DEBOUNCE_TIME = 400;
+
+/**
+ * Number of movies to show in the skeleton
+ * @constant
+ */
+export const MOVIE_SKELETONS_COUNT = 20;

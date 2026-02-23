@@ -19,19 +19,22 @@ export const filtersSeriazlier = (
     const filters: SelectedFilters = {};
 
     sections.forEach((section) => {
-        const raw = searchParams.get(section.queryParamName);
-        if (!raw) return;
+        const params = searchParams.get(section.queryParamName);
+        if (!params) return;
 
-        const rawValues =
+        const paramValues =
             section.valueType === 'single'
-                ? [raw]
-                : raw.split(',').filter(Boolean);
+                ? [params]
+                : params.split(',').filter(Boolean);
 
-        const parsedValues = rawValues
+        const parsedValues = paramValues
             .map(section.serializeValue)
             .filter(
                 (v): v is number | string =>
-                    v !== null && v !== undefined && v !== '',
+                    v !== null &&
+                    v !== undefined &&
+                    v !== '' &&
+                    !(typeof v === 'number' && Number.isNaN(v)),
             );
 
         if (parsedValues.length) {

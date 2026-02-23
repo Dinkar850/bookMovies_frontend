@@ -55,6 +55,10 @@ export const useStyles = makeStyles()(
             },
         },
 
+        skeletonItem: {
+            height: pxToRem(200),
+        },
+
         yellowGradient: {
             background: `linear-gradient(
                 90deg,

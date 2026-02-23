@@ -1,4 +1,4 @@
-import { Stack, Typography, useTheme } from '@mui/material';
+import { Skeleton, Stack, Typography, useTheme } from '@mui/material';
 
 import { Card, Chip } from '@components';
 import { capitalizeFirstLetter } from '@utils';
@@ -8,14 +8,29 @@ import { InfoCardProps } from './InfoCard.types';
 
 /**
  * Component that renders a card with custom provided information, a chip array and a card media
+ * Renders a skeleton when `isLoading` is true
  */
 export const InfoCard = (props: InfoCardProps) => {
-    const { className, title, subtitle, description, chipArray, cardMedia } =
-        props;
+    const {
+        className,
+        title,
+        subtitle,
+        description,
+        chipArray,
+        cardMedia,
+        isLoading,
+    } = props;
     const { palette } = useTheme();
     const { classes, cx } = useStyles();
 
-    return (
+    return isLoading ? (
+        <Skeleton
+            variant="rectangular"
+            sx={{ borderRadius: 2 }}
+            animation="wave"
+            className={className}
+        />
+    ) : (
         <Card
             className={cx(classes.card, className)}
             applyShadow

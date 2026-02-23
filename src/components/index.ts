@@ -14,4 +14,3 @@ export * from './InfoCard';
 export * from './Grid';
 export * from './Filter';
 export * from './DatePicker';
-export * from './GridSkeleton';

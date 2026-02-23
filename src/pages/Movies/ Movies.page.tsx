@@ -7,9 +7,6 @@ import { Error as ErrorIcon, FilterAlt, SearchOff } from '@mui/icons-material';
 import {
     Box,
     CircularProgress,
-    Drawer,
-    Stack,
-    Toolbar,
     Typography,
     useMediaQuery,
 } from '@mui/material';
@@ -22,7 +19,6 @@ import {
     Error as ErrorComponent,
     Filter,
     Grid,
-    GridSkeleton,
     IconButton,
     InfoCard,
     Loader,
@@ -35,6 +31,7 @@ import {
     STATUS_CODES,
 } from '@constants';
 import { useDebounce, useIntersectionObserver } from '@hooks';
+import { ContentLayout } from '@layouts';
 import {
     useGetCitiesQuery,
     useGetGenresQuery,
@@ -49,7 +46,7 @@ import { createMoviesFilterConfig } from './Movies.config';
 import {
     DEBOUNCE_TIME,
     MOVIE_OPTIONS_LIST_OFFSET,
-    MOVIE_OPTIONS_PER_LIST,
+    MOVIE_SKELETONS_COUNT,
 } from './Movies.constants';
 import { useStyles } from './Movies.styles';
 
@@ -123,16 +120,18 @@ export const Movies = () => {
 
     // Enables debouncing on search for setting in url params and setting search param key
     useEffect(() => {
-        const next = new URLSearchParams(searchParams);
+        setSearchParams((prev) => {
+            const params = new URLSearchParams(prev);
 
-        if (debouncedSearch) {
-            next.set(SEARCH_PARAM_KEY, debouncedSearch);
-        } else {
-            next.delete(SEARCH_PARAM_KEY);
-        }
+            if (debouncedSearch) {
+                params.set(SEARCH_PARAM_KEY, debouncedSearch);
+            } else {
+                params.delete(SEARCH_PARAM_KEY);
+            }
 
-        setSearchParams(next, { replace: true });
-    }, [debouncedSearch]);
+            return params;
+        });
+    }, [debouncedSearch, setSearchParams]);
 
     // Obtains the ref returned by the intersection observer hook to be attached to the senitel element
     const observerRef = useIntersectionObserver({
@@ -192,154 +191,156 @@ export const Movies = () => {
         (isMoviesError || isGenresError || isLanguagesError) && !isFetching;
 
     return (
-        <Stack className={classes.outerContainer}>
-            <Typography variant="h1" className={classes.movieHeading} lines={2}>
-                Movies in{' '}
-                <span className={classes.yellowGradient}>
-                    {cities?.find((c) => c.id === cityId)?.name}
-                </span>
-            </Typography>
-
-            <Toolbar className={classes.toolbar} disableGutters>
-                {isDesktop && (
-                    <Typography
-                        variant="h3"
-                        sx={{ width: 360 }}
-                        className={classes.filterHeading}
-                    >
-                        Filters
-                    </Typography>
-                )}
-                <Autocomplete
-                    freeSolo
-                    className={classes.autocompleteRoot}
-                    options={movieOptions}
-                    filterOptions={(options) =>
-                        movieOptions.length === 0 ? [] : options
-                    }
-                    inputValue={inputValue}
-                    loading={isFetching}
-                    renderOption={handleRenderOption}
-                    offset={MOVIE_OPTIONS_LIST_OFFSET}
-                    popperClassName={classes.autocompletePopper}
-                    inputPlaceholderText="Search movies"
-                    onInputChange={(_, value) => setInputValue(value)}
-                    {...(!isDesktop && {
-                        inputEndElement: (
-                            <IconButton
-                                onClick={() => setMobileOpen(true)}
-                                label="Toggle Drawer"
-                                size="large"
-                                iconColor={palette.secondary.main}
-                            >
-                                <FilterAlt fontSize="inherit" />
-                            </IconButton>
-                        ),
-                    })}
-                />
-            </Toolbar>
-
-            <Box sx={{ display: 'flex', flex: 1 }}>
-                <Drawer
-                    className={classes.drawer}
-                    variant={isDesktop ? 'permanent' : 'temporary'}
-                    open={isDesktop || mobileOpen}
-                    onClose={() => setMobileOpen(false)}
+        <ContentLayout
+            header={
+                <Typography
+                    variant="h1"
+                    className={classes.movieHeading}
+                    lines={2}
                 >
-                    <Filter
-                        sections={filterSections}
-                        selected={selectedFilters}
-                        renderCloseIcon={!isDesktop}
-                        displayFilterTitle={!isDesktop}
-                        resetKey={cityId}
-                        onClose={() => setMobileOpen(false)}
-                        onChange={(next) => {
-                            setSearchParams(
-                                filtersDeserializer(next, filterSections),
-                            );
+                    Movies in{' '}
+                    <span className={classes.yellowGradient}>
+                        {cities?.find((c) => c.id === cityId)?.name}
+                    </span>
+                </Typography>
+            }
+            toolbar={
+                <>
+                    {isDesktop && (
+                        <Typography
+                            variant="h3"
+                            sx={{ width: 360 }}
+                            className={classes.filterHeading}
+                        >
+                            Filters
+                        </Typography>
+                    )}
+                    <Autocomplete
+                        freeSolo
+                        className={classes.autocompleteRoot}
+                        options={movieOptions}
+                        filterOptions={(options) =>
+                            movieOptions.length === 0 ? [] : options
+                        }
+                        inputValue={inputValue}
+                        loading={isFetching}
+                        renderOption={handleRenderOption}
+                        offset={MOVIE_OPTIONS_LIST_OFFSET}
+                        popperClassName={classes.autocompletePopper}
+                        inputPlaceholderText="Search movies"
+                        onInputChange={(_, value) => setInputValue(value)}
+                        {...(!isDesktop && {
+                            inputEndElement: (
+                                <IconButton
+                                    onClick={() => setMobileOpen(true)}
+                                    label="Toggle Drawer"
+                                    size="large"
+                                    iconColor={palette.secondary.main}
+                                >
+                                    <FilterAlt fontSize="inherit" />
+                                </IconButton>
+                            ),
+                        })}
+                    />
+                </>
+            }
+            drawer={
+                <Filter
+                    sections={filterSections}
+                    selected={selectedFilters}
+                    renderMobile={!isDesktop}
+                    displayFilterTitle={!isDesktop}
+                    resetKey={cityId}
+                    onChange={(next) => {
+                        setSearchParams(
+                            filtersDeserializer(next, filterSections),
+                        );
+                    }}
+                />
+            }
+            mobileOpen={mobileOpen}
+            setMobileOpen={setMobileOpen}
+        >
+            <Box className={classes.cardsContainer}>
+                {isServerError ? (
+                    <ErrorComponent
+                        variant="inline"
+                        statusCode={STATUS_CODES.INTERNAL_SERVER_ERROR}
+                        customContent={{
+                            media: (
+                                <ErrorIcon
+                                    sx={{ height: 72, width: 72 }}
+                                    color="secondary"
+                                />
+                            ),
                         }}
                     />
-                </Drawer>
+                ) : isEmpty && !isFetching ? (
+                    <ErrorComponent
+                        variant="inline"
+                        statusCode={STATUS_CODES.NOT_FOUND}
+                        opacity={0.6}
+                        customContent={{
+                            media: (
+                                <SearchOff
+                                    sx={{ height: 72, width: 72 }}
+                                    color="secondary"
+                                />
+                            ),
+                            title: MOVIE_ERROR_MESSAGES.NO_MOVIES_FOUND,
+                            description:
+                                MOVIE_ERROR_MESSAGES.NO_MOVIE_FOR_CITY_SEARCH_FILTERS,
+                        }}
+                    />
+                ) : (
+                    <Grid
+                        gap={4}
+                        minWidth={150}
+                        widths={{ xs: 200, sm: 232 }}
+                        gaps={{ sm: 10 }}
+                    >
+                        {isFetching && !movies.length
+                            ? Array.from({
+                                  length: MOVIE_SKELETONS_COUNT,
+                              }).map((_, index) => (
+                                  <InfoCard
+                                      key={index}
+                                      isLoading
+                                      className={classes.skeletonItem}
+                                  />
+                              ))
+                            : movies.map((movie) => (
+                                  <Link
+                                      key={movie.id}
+                                      to={`/${ROUTES.MOVIES}/${movie.slug}`}
+                                      className={classes.noDecoration}
+                                  >
+                                      <InfoCard
+                                          className={classes.card}
+                                          cardMedia={{
+                                              image:
+                                                  movie.coverImage ??
+                                                  placeholderImage,
+                                              title: movie.name,
+                                          }}
+                                          subtitle={movie.name}
+                                          chipArray={movie.genres}
+                                      />
+                                  </Link>
+                              ))}
+                    </Grid>
+                )}
 
-                <Box className={classes.cardsContainer}>
-                    {isFetching && !movies.length ? (
-                        <GridSkeleton
-                            items={MOVIE_OPTIONS_PER_LIST}
-                            gap={4}
-                            minWidth={150}
-                            widths={{ xs: 200, sm: 232 }}
-                            gaps={{ sm: 10 }}
-                            itemHeight={320}
-                        />
-                    ) : isServerError ? (
-                        <ErrorComponent
-                            variant="inline"
-                            statusCode={STATUS_CODES.INTERNAL_SERVER_ERROR}
-                            customContent={{
-                                media: (
-                                    <ErrorIcon
-                                        sx={{ height: 72, width: 72 }}
-                                        color="secondary"
-                                    />
-                                ),
-                            }}
-                        />
-                    ) : movies.length ? (
-                        <Grid
-                            gap={4}
-                            minWidth={150}
-                            widths={{ xs: 200, sm: 232 }}
-                            gaps={{ sm: 10 }}
-                        >
-                            {movies.map((movie) => (
-                                <Link
-                                    key={movie.id}
-                                    to={`/${ROUTES.MOVIES}/${movie.slug}`}
-                                    className={classes.noDecoration}
-                                >
-                                    <InfoCard
-                                        className={classes.card}
-                                        cardMedia={{
-                                            image:
-                                                movie.coverImage ??
-                                                placeholderImage,
-                                            title: movie.name,
-                                        }}
-                                        subtitle={movie.name}
-                                        chipArray={movie.genres}
-                                    />
-                                </Link>
-                            ))}
-                        </Grid>
-                    ) : isEmpty ? (
-                        <ErrorComponent
-                            variant="inline"
-                            statusCode={STATUS_CODES.NOT_FOUND}
-                            opacity={0.6}
-                            customContent={{
-                                media: (
-                                    <SearchOff
-                                        sx={{ height: 72, width: 72 }}
-                                        color="secondary"
-                                    />
-                                ),
-                                title: MOVIE_ERROR_MESSAGES.NO_MOVIES_FOUND,
-                                description:
-                                    MOVIE_ERROR_MESSAGES.NO_MOVIE_FOR_CITY_SEARCH_FILTERS,
-                            }}
-                        />
-                    ) : null}
-                    {/* Sentinel */}
-                    <div ref={observerRef} />
+                {/* Sentinel */}
+                <div ref={observerRef} />
 
-                    {isFetching && (
-                        <CircularProgress
-                            color="secondary"
-                            sx={{ margin: '0 auto', display: 'flex' }}
-                        />
-                    )}
-                </Box>
+                {isFetching && movies.length > 0 && (
+                    <CircularProgress
+                        color="secondary"
+                        sx={{ margin: '0 auto', display: 'flex' }}
+                    />
+                )}
             </Box>
-        </Stack>
+        </ContentLayout>
     );
 };

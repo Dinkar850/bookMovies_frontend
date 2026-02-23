@@ -4,12 +4,7 @@ import { Link } from 'react-router-dom';
 import { Error as ErrorIcon, SearchOff } from '@mui/icons-material';
 import { Box, Stack, StackProps, Typography } from '@mui/material';
 
-import {
-    Error as ErrorComponent,
-    Grid,
-    GridSkeleton,
-    InfoCard,
-} from '@components';
+import { Error as ErrorComponent, Grid, InfoCard } from '@components';
 import { CINEMA_ERROR_MESSAGES, ROUTES, STATUS_CODES } from '@constants';
 import { useGetCinemasQuery } from '@services';
 import { RootState } from '@store';
@@ -45,16 +40,8 @@ export const TopCinemas = (props: StackProps) => {
                         See all cinemas &rarr;
                     </Link>
                 </Box>
-                {isFetching && !cinemas.length ? (
-                    <GridSkeleton
-                        items={MAX_CINEMAS}
-                        gap={4}
-                        minWidth={150}
-                        widths={{ xs: 200, sm: 232 }}
-                        gaps={{ sm: 10 }}
-                        itemHeight={320}
-                    />
-                ) : isServerError ? (
+
+                {isServerError ? (
                     <ErrorComponent
                         variant="inline"
                         statusCode={STATUS_CODES.INTERNAL_SERVER_ERROR}
@@ -67,29 +54,7 @@ export const TopCinemas = (props: StackProps) => {
                             ),
                         }}
                     />
-                ) : cinemas.length ? (
-                    <Grid
-                        gap={4}
-                        minWidth={150}
-                        widths={{ xs: 200, sm: 232 }}
-                        gaps={{ sm: 10 }}
-                    >
-                        {cinemas.map((cinema) => (
-                            <Link
-                                to={ROUTES.CINEMAS}
-                                className={classes.noDecoration}
-                                key={cinema.id}
-                            >
-                                <InfoCard
-                                    className={classes.card}
-                                    title={cinema.name}
-                                    description={cinema.address}
-                                    chipArray={[cinema.city]}
-                                />
-                            </Link>
-                        ))}
-                    </Grid>
-                ) : isEmpty ? (
+                ) : isEmpty && !isFetching ? (
                     <ErrorComponent
                         variant="inline"
                         statusCode={STATUS_CODES.NOT_FOUND}
@@ -106,7 +71,39 @@ export const TopCinemas = (props: StackProps) => {
                                 CINEMA_ERROR_MESSAGES.NO_CINEMA_FOR_CITY,
                         }}
                     />
-                ) : null}
+                ) : (
+                    <Grid
+                        gap={4}
+                        minWidth={150}
+                        widths={{ xs: 200, sm: 232 }}
+                        gaps={{ sm: 10 }}
+                    >
+                        {isFetching && !cinemas.length
+                            ? Array.from({
+                                  length: MAX_CINEMAS,
+                              }).map((_, index) => (
+                                  <InfoCard
+                                      key={index}
+                                      isLoading
+                                      className={classes.skeletonItem}
+                                  />
+                              ))
+                            : cinemas.map((cinema) => (
+                                  <Link
+                                      to={ROUTES.CINEMAS}
+                                      className={classes.noDecoration}
+                                      key={cinema.id}
+                                  >
+                                      <InfoCard
+                                          className={classes.card}
+                                          title={cinema.name}
+                                          description={cinema.address}
+                                          chipArray={[cinema.city]}
+                                      />
+                                  </Link>
+                              ))}
+                    </Grid>
+                )}
             </Stack>
         </Stack>
     );

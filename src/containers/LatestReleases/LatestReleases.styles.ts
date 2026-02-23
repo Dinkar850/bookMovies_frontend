@@ -15,6 +15,10 @@ export const useStyles = makeStyles()(
             textDecoration: 'none',
         },
 
+        skeletonItem: {
+            height: pxToRem(320),
+        },
+
         yellowLink: {
             color: palette.secondary.main,
             textDecoration: 'none',

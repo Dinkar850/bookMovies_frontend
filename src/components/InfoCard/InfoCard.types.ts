@@ -33,4 +33,9 @@ export interface InfoCardProps {
      * Media configuration for the card image
      */
     cardMedia?: CardMediaProps;
+
+    /**
+     * Renders a skeleton when passed true
+     */
+    isLoading?: boolean;
 }

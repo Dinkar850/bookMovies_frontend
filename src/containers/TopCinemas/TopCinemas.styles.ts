@@ -29,6 +29,10 @@ export const useStyles = makeStyles()(
             },
         },
 
+        skeletonItem: {
+            height: pxToRem(200),
+        },
+
         card: {
             backdropFilter: `blur(8px)`,
         },

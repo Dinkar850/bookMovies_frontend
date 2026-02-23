@@ -2,14 +2,10 @@ import { useState } from 'react';
 
 import dayjs, { Dayjs } from 'dayjs';
 
-import {
-    CloseOutlined,
-    KeyboardArrowDown,
-    KeyboardArrowUp,
-} from '@mui/icons-material';
+import { KeyboardArrowDown, KeyboardArrowUp } from '@mui/icons-material';
 import { Box, Button, Chip, Collapse, Stack, Typography } from '@mui/material';
 
-import { DatePicker, IconButton } from '@components';
+import { DatePicker } from '@components';
 import { capitalizeFirstLetter } from '@utils';
 
 import { useStyles } from './Filter.styles';
@@ -19,20 +15,14 @@ import { FilterProps } from './Filter.types';
  * Custom filter component that renders date and chip filters as provided in ui with heading, clearable icon in mobile and tab views
  */
 export const Filter = (props: FilterProps) => {
-    const {
-        sections,
-        selected,
-        onChange,
-        displayFilterTitle,
-        renderCloseIcon,
-        onClose,
-    } = props;
+    const { sections, selected, onChange, displayFilterTitle, renderMobile } =
+        props;
 
     const {
         classes,
         cx,
         theme: { palette },
-    } = useStyles({ renderCloseIcon });
+    } = useStyles({ renderMobile });
 
     const [openSections, setOpenSections] = useState<Record<string, boolean>>(
         {},
@@ -59,17 +49,6 @@ export const Filter = (props: FilterProps) => {
 
     return (
         <Stack spacing={6} sx={{ p: 4 }}>
-            {renderCloseIcon && onClose && (
-                <IconButton
-                    onClick={onClose}
-                    label="Close Filter"
-                    className={classes.closeIcon}
-                    iconColor={palette.secondary.main}
-                >
-                    <CloseOutlined />
-                </IconButton>
-            )}
-
             <Box className={classes.header}>
                 <Typography variant="h2">
                     {displayFilterTitle ? 'Filters' : ' '}

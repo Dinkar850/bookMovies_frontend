@@ -82,12 +82,7 @@ export interface FilterProps {
     /**
      * Whether to render a close icon on the filter component
      */
-    renderCloseIcon?: boolean;
-
-    /**
-     * Function to be performed on clicking close icon if present
-     */
-    onClose?: () => void;
+    renderMobile?: boolean;
 
     /**
      * Optional external reset trigger such as city change

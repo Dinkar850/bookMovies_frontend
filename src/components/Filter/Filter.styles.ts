@@ -4,7 +4,7 @@ import { alpha } from '@mui/material';
 
 import { FilterProps } from './Filter.types';
 
-export const useStyles = makeStyles<Pick<FilterProps, 'renderCloseIcon'>>()(
+export const useStyles = makeStyles<Pick<FilterProps, 'renderMobile'>>()(
     (
         {
             spacing,
@@ -12,7 +12,7 @@ export const useStyles = makeStyles<Pick<FilterProps, 'renderCloseIcon'>>()(
             typography: { pxToRem },
             mixins: { flexContainer },
         },
-        { renderCloseIcon },
+        { renderMobile },
     ) => ({
         mainContainer: {
             padding: spacing(4),
@@ -27,7 +27,7 @@ export const useStyles = makeStyles<Pick<FilterProps, 'renderCloseIcon'>>()(
 
         header: {
             ...flexContainer(undefined, 'center', 'space-between'),
-            padding: spacing(renderCloseIcon ? 8 : 4, 4),
+            padding: spacing(renderMobile ? 8 : 4, 4),
         },
 
         collapseButton: {

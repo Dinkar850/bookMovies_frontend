@@ -5,12 +5,7 @@ import { Error as ErrorIcon, SearchOff } from '@mui/icons-material';
 import { Box, Stack, Typography } from '@mui/material';
 
 import placeholderImage from '@assets/images/placeholder.webp';
-import {
-    Error as ErrorComponent,
-    Grid,
-    GridSkeleton,
-    InfoCard,
-} from '@components';
+import { Error as ErrorComponent, Grid, InfoCard } from '@components';
 import { MOVIE_ERROR_MESSAGES, ROUTES, STATUS_CODES } from '@constants';
 import { useGetMoviesQuery } from '@services';
 import { RootState } from '@store';
@@ -46,16 +41,8 @@ export const LatestReleases = () => {
                         See all movies &rarr;
                     </Link>
                 </Box>
-                {isFetching && !movies.length ? (
-                    <GridSkeleton
-                        items={MAX_MOVIES}
-                        gap={4}
-                        minWidth={150}
-                        widths={{ xs: 200, sm: 232 }}
-                        gaps={{ sm: 10 }}
-                        itemHeight={320}
-                    />
-                ) : isServerError ? (
+
+                {isServerError ? (
                     <ErrorComponent
                         variant="inline"
                         statusCode={STATUS_CODES.INTERNAL_SERVER_ERROR}
@@ -68,34 +55,7 @@ export const LatestReleases = () => {
                             ),
                         }}
                     />
-                ) : movies.length ? (
-                    <Grid
-                        gap={4}
-                        minWidth={150}
-                        widths={{ xs: 200, sm: 232 }}
-                        gaps={{ sm: 10 }}
-                    >
-                        {movies.map((movie) => (
-                            <Link
-                                to={`/${ROUTES.MOVIES}/${movie.slug}`}
-                                className={classes.noDecoration}
-                                key={movie.id}
-                            >
-                                <InfoCard
-                                    className={classes.card}
-                                    cardMedia={{
-                                        image:
-                                            movie.coverImage ??
-                                            placeholderImage,
-                                        title: movie.name,
-                                    }}
-                                    subtitle={movie.name}
-                                    chipArray={movie.genres}
-                                />
-                            </Link>
-                        ))}
-                    </Grid>
-                ) : isEmpty ? (
+                ) : isEmpty && !isFetching ? (
                     <ErrorComponent
                         variant="inline"
                         statusCode={STATUS_CODES.NOT_FOUND}
@@ -111,7 +71,44 @@ export const LatestReleases = () => {
                             description: MOVIE_ERROR_MESSAGES.NO_MOVIE_FOR_CITY,
                         }}
                     />
-                ) : null}
+                ) : (
+                    <Grid
+                        gap={4}
+                        minWidth={150}
+                        widths={{ xs: 200, sm: 232 }}
+                        gaps={{ sm: 10 }}
+                    >
+                        {isFetching && !movies.length
+                            ? Array.from({
+                                  length: MAX_MOVIES,
+                              }).map((_, index) => (
+                                  <InfoCard
+                                      key={index}
+                                      isLoading
+                                      className={classes.skeletonItem}
+                                  />
+                              ))
+                            : movies.map((movie) => (
+                                  <Link
+                                      to={`/${ROUTES.MOVIES}/${movie.slug}`}
+                                      className={classes.noDecoration}
+                                      key={movie.id}
+                                  >
+                                      <InfoCard
+                                          className={classes.card}
+                                          cardMedia={{
+                                              image:
+                                                  movie.coverImage ??
+                                                  placeholderImage,
+                                              title: movie.name,
+                                          }}
+                                          subtitle={movie.name}
+                                          chipArray={movie.genres}
+                                      />
+                                  </Link>
+                              ))}
+                    </Grid>
+                )}
             </Stack>
         </Stack>
     );

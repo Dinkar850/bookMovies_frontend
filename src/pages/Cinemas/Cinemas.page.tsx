@@ -4,13 +4,7 @@ import { useSelector } from 'react-redux';
 import { Link, useSearchParams } from 'react-router-dom';
 
 import { Error as ErrorIcon, SearchOff } from '@mui/icons-material';
-import {
-    Box,
-    CircularProgress,
-    Stack,
-    Toolbar,
-    Typography,
-} from '@mui/material';
+import { Box, CircularProgress, Typography } from '@mui/material';
 
 import {
     Autocomplete,
@@ -18,7 +12,6 @@ import {
     autocompleteOptionMapper,
     Error as ErrorComponent,
     Grid,
-    GridSkeleton,
     InfoCard,
 } from '@components';
 import {
@@ -28,13 +21,14 @@ import {
     STATUS_CODES,
 } from '@constants';
 import { useDebounce, useIntersectionObserver } from '@hooks';
+import { ContentLayout } from '@layouts';
 import { useGetCinemasQuery, useGetCitiesQuery } from '@services';
 import { RootState } from '@store';
 import { CinemaList } from '@types';
 
 import {
     CINEMA_OPTIONS_LIST_OFFSET,
-    CINEMA_OPTIONS_PER_LIST,
+    CINEMA_SKELETONS_COUNT,
     DEBOUNCE_TIME,
 } from './Cinemas.constants';
 import { useStyles } from './Cinemas.styles';
@@ -138,19 +132,16 @@ export const Cinemas = () => {
         !isFetching && data !== undefined && data.cinemas.length === 0;
 
     return (
-        <Stack
-            className={classes.outerContainer}
-            justifyContent="stretch"
-            alignItems="stretch"
-        >
-            <Typography variant="h1" className={classes.cinemaHeading}>
-                Cinemas in{' '}
-                <span className={classes.yellowGradient}>
-                    {cities?.find((c) => c.id === cityId)?.name}
-                </span>
-            </Typography>
-
-            <Toolbar className={classes.toolbar} disableGutters>
+        <ContentLayout
+            header={
+                <Typography variant="h1" className={classes.cinemaHeading}>
+                    Cinemas in{' '}
+                    <span className={classes.yellowGradient}>
+                        {cities?.find((c) => c.id === cityId)?.name}
+                    </span>
+                </Typography>
+            }
+            toolbar={
                 <Autocomplete
                     freeSolo
                     className={classes.autocompleteRoot}
@@ -166,84 +157,83 @@ export const Cinemas = () => {
                     inputPlaceholderText="Search cinemas"
                     onInputChange={(_, value) => setInputValue(value)}
                 />
-            </Toolbar>
+            }
+        >
+            <Box className={classes.cardsContainer}>
+                {isServerError ? (
+                    <ErrorComponent
+                        variant="inline"
+                        statusCode={STATUS_CODES.INTERNAL_SERVER_ERROR}
+                        customContent={{
+                            media: (
+                                <ErrorIcon
+                                    sx={{ height: 72, width: 72 }}
+                                    color="secondary"
+                                />
+                            ),
+                        }}
+                    />
+                ) : isEmpty && !isFetching ? (
+                    <ErrorComponent
+                        variant="inline"
+                        statusCode={STATUS_CODES.NOT_FOUND}
+                        opacity={0.6}
+                        customContent={{
+                            media: (
+                                <SearchOff
+                                    sx={{ height: 72, width: 72 }}
+                                    color="secondary"
+                                />
+                            ),
+                            title: CINEMA_ERROR_MESSAGES.NO_CINEMAS_FOUND,
+                            description:
+                                CINEMA_ERROR_MESSAGES.NO_CINEMA_FOR_CITY_SEARCH,
+                        }}
+                    />
+                ) : (
+                    <Grid
+                        gap={4}
+                        minWidth={150}
+                        widths={{ xs: 200, sm: 232 }}
+                        gaps={{ sm: 10 }}
+                    >
+                        {isFetching && !cinemas.length
+                            ? Array.from({
+                                  length: CINEMA_SKELETONS_COUNT,
+                              }).map((_, index) => (
+                                  <InfoCard
+                                      key={index}
+                                      isLoading
+                                      className={classes.skeletonItem}
+                                  />
+                              ))
+                            : cinemas.map((cinema) => (
+                                  <Link
+                                      to={`/${ROUTES.SLOTS}`}
+                                      className={classes.noDecoration}
+                                      key={cinema.id}
+                                  >
+                                      <InfoCard
+                                          className={classes.card}
+                                          title={cinema.name}
+                                          description={cinema.address}
+                                          chipArray={[cinema.city]}
+                                      />
+                                  </Link>
+                              ))}
+                    </Grid>
+                )}
 
-            <Box sx={{ display: 'flex', flex: 1 }}>
-                <Box className={classes.cardsContainer}>
-                    {isFetching && !cinemas.length ? (
-                        <GridSkeleton
-                            items={CINEMA_OPTIONS_PER_LIST}
-                            gap={4}
-                            minWidth={150}
-                            widths={{ xs: 200, sm: 232 }}
-                            gaps={{ sm: 10 }}
-                            itemHeight={280}
-                        />
-                    ) : isServerError ? (
-                        <ErrorComponent
-                            variant="inline"
-                            statusCode={STATUS_CODES.INTERNAL_SERVER_ERROR}
-                            customContent={{
-                                media: (
-                                    <ErrorIcon
-                                        sx={{ height: 72, width: 72 }}
-                                        color="secondary"
-                                    />
-                                ),
-                            }}
-                        />
-                    ) : cinemas.length ? (
-                        <Grid
-                            gap={4}
-                            minWidth={150}
-                            widths={{ xs: 200, sm: 232 }}
-                            gaps={{ sm: 10 }}
-                        >
-                            {cinemas.map((cinema) => (
-                                <Link
-                                    to={`/${ROUTES.SLOTS}`}
-                                    className={classes.noDecoration}
-                                    key={cinema.id}
-                                >
-                                    <InfoCard
-                                        className={classes.card}
-                                        title={cinema.name}
-                                        description={cinema.address}
-                                        chipArray={[cinema.city]}
-                                    />
-                                </Link>
-                            ))}
-                        </Grid>
-                    ) : isEmpty ? (
-                        <ErrorComponent
-                            variant="inline"
-                            statusCode={STATUS_CODES.NOT_FOUND}
-                            opacity={0.6}
-                            customContent={{
-                                media: (
-                                    <SearchOff
-                                        sx={{ height: 72, width: 72 }}
-                                        color="secondary"
-                                    />
-                                ),
-                                title: CINEMA_ERROR_MESSAGES.NO_CINEMAS_FOUND,
-                                description:
-                                    CINEMA_ERROR_MESSAGES.NO_CINEMA_FOR_CITY_SEARCH,
-                            }}
-                        />
-                    ) : null}
+                {/* Sentinel */}
+                <div ref={observerRef} />
 
-                    {/* Sentinel */}
-                    <div ref={observerRef} />
-
-                    {isFetching && (
-                        <CircularProgress
-                            color="secondary"
-                            sx={{ margin: '0 auto', display: 'flex' }}
-                        />
-                    )}
-                </Box>
+                {isFetching && cinemas.length > 0 && (
+                    <CircularProgress
+                        color="secondary"
+                        sx={{ margin: '0 auto', display: 'flex' }}
+                    />
+                )}
             </Box>
-        </Stack>
+        </ContentLayout>
     );
 };
