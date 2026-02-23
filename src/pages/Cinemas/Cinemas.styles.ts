@@ -2,31 +2,10 @@ import { makeStyles } from 'tss-react/mui';
 
 import { alpha, autocompleteClasses } from '@mui/material';
 
-import { HEADER_HEIGHT } from '@constants';
-
 import { CINEMA_OPTIONS_PER_LIST } from './Cinemas.constants';
 
 export const useStyles = makeStyles()(
     ({ spacing, palette, breakpoints, typography: { pxToRem } }) => ({
-        outerContainer: {
-            minHeight: `calc(100dvh - ${pxToRem(HEADER_HEIGHT)})`,
-            display: 'flex',
-            flexDirection: 'column',
-        },
-
-        toolbar: {
-            backgroundColor: 'transparent',
-            position: 'relative',
-            padding: spacing(1, 2),
-            borderTop: `${pxToRem(2)} solid ${alpha(palette.primary.light, 0.25)}`,
-            borderBottom: `${pxToRem(2)} solid ${alpha(palette.primary.light, 0.25)}`,
-            boxShadow: ` -${pxToRem(4)} 0 ${pxToRem(40)} ${alpha(palette.primary.light, 0.2)}`,
-
-            [breakpoints.up('sm')]: {
-                padding: spacing(1, 6),
-            },
-        },
-
         autocompleteRoot: {
             padding: spacing(2),
             flex: 1,
