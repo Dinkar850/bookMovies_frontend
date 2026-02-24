@@ -11,7 +11,6 @@ export const ContentLayout = (props: ContentLayoutProps) => {
         props;
     const {
         classes,
-        cx,
         theme: { breakpoints, palette },
     } = useStyles();
     const isDesktop = useMediaQuery(breakpoints.up('sm'));
