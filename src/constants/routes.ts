@@ -1,5 +1,5 @@
 /**
- * Includes all routes.
+ * Includes all routes
  * @constant
  */
 export const ROUTES = {
@@ -24,4 +24,14 @@ export const BACKEND_ROUTES = {
     TOKEN_REFRESH: 'auth/token/refresh/',
     CITIES: 'cities/',
     USER: 'user/',
+    MOVIES: 'movies',
+    CINEMAS: 'cinemas',
+    GENRES: 'genres/',
+    LANGUAGES: 'languages/',
 } as const;
+
+/**
+ * Param key for search on each url
+ * @constant
+ */
+export const SEARCH_PARAM_KEY = 'search';

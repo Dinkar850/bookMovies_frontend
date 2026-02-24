@@ -38,7 +38,6 @@ export const FONT_SIZES = {
  * @constant
  */
 export const BREAKPOINTS = {
-    xxs: 0,
     xs: 768,
     sm: 1024,
     md: 1280,

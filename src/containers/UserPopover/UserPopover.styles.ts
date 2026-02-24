@@ -102,7 +102,6 @@ export const useStyles = makeStyles()(
         },
 
         memberChip: {
-            padding: spacing(1),
             backgroundColor: alpha(palette.secondary.dark, 0.3),
             color: palette.secondary.main,
             border: `${pxToRem(1)} solid ${palette.secondary.main}`,

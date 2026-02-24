@@ -10,7 +10,7 @@ export const useAuth = () => {
 
     return {
         user: data,
-        isAuthenticated: Boolean(data),
+        isAuthenticated: !!data,
         isAuthLoading: isLoading,
     };
 };

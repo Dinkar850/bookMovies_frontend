@@ -1,11 +1,6 @@
 import { makeStyles } from 'tss-react/mui';
 
-import {
-    alpha,
-    autocompleteClasses,
-    modalClasses,
-    outlinedInputClasses,
-} from '@mui/material';
+import { alpha, autocompleteClasses, modalClasses } from '@mui/material';
 
 import { OPTIONS_PER_LIST } from './CitySelector.constants';
 
@@ -15,14 +10,16 @@ export const useStyles = makeStyles()(
         breakpoints,
         palette,
         spacing,
+        zIndex: { modal },
         mixins: { flexContainer },
     }) => ({
         modal: {
             width: '90%',
             margin: `${pxToRem(6)} auto`,
+            zIndex: modal + 1,
 
             [`& .${modalClasses.backdrop}`]: {
-                backgroundColor: alpha(palette.common.black, 0.65),
+                backgroundColor: alpha(palette.common.black, 0.8),
             },
 
             [breakpoints.up('xs')]: {
@@ -37,7 +34,7 @@ export const useStyles = makeStyles()(
         optionItem: {
             borderBottom: `${pxToRem(1)} solid ${alpha(palette.divider, 0.5)}`,
             cursor: 'pointer',
-            padding: spacing(4),
+            padding: spacing(4.5),
 
             svg: {
                 color: palette.secondary.main,
@@ -69,65 +66,11 @@ export const useStyles = makeStyles()(
         },
 
         autocompletePopper: {
-            [`& .${autocompleteClasses.paper}`]: {
-                borderRadius: pxToRem(20),
-                overflow: 'visible',
-
-                backgroundColor: alpha(palette.background.dark, 0.7),
-                backdropFilter: `blur(14px)`,
-                border: `${pxToRem(1)} solid ${alpha(palette.primary.light, 0.25)}`,
-
-                backgroundImage: `linear-gradient(
-                            to top,
-                            ${alpha(palette.background.paper, 0.08)} 0%,
-                            ${alpha(palette.primary.light, 0.06)} 20%,
-                            transparent 45%
-                        )`,
-            },
+            zIndex: modal + 2,
 
             [`& .${autocompleteClasses.listbox}`]: {
-                padding: 0,
                 maxHeight: pxToRem(OPTIONS_PER_LIST * 61),
-                overflow: 'visible',
-                borderRadius: pxToRem(20),
-                boxShadow: `0 ${pxToRem(1)} ${pxToRem(40)} ${alpha(palette.primary.light, 0.3)}`,
-            },
-        },
-
-        autocompleteRoot: {
-            width: '100%',
-
-            [`& .${outlinedInputClasses.root}`]: {
-                boxShadow: 'none',
-                borderRadius: pxToRem(16),
-
-                [`& .${outlinedInputClasses.notchedOutline}`]: {
-                    borderColor: palette.primary.light,
-                },
-
-                '& svg': {
-                    color: palette.primary.light,
-                },
-
-                '&:hover': {
-                    [`& .${outlinedInputClasses.notchedOutline}`]: {
-                        borderColor: palette.secondary.main,
-                    },
-
-                    '& svg': {
-                        color: palette.secondary.main,
-                    },
-                },
-
-                [`&.${outlinedInputClasses.focused}`]: {
-                    [`& .${outlinedInputClasses.notchedOutline}`]: {
-                        borderColor: palette.secondary.main,
-                    },
-
-                    '& svg': {
-                        color: palette.secondary.main,
-                    },
-                },
+                overflowY: 'auto',
             },
         },
     }),

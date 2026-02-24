@@ -9,14 +9,13 @@ import {
 import {
     Box,
     Button,
-    Chip,
     Divider,
     Popover,
     Stack,
     Typography,
 } from '@mui/material';
 
-import { Avatar, GlassCard } from '@components';
+import { Avatar, Chip, GlassCard } from '@components';
 import { ROUTES } from '@constants';
 import { useAuth } from '@hooks';
 import { useLogoutMutation } from '@services';
@@ -95,7 +94,11 @@ export const UserPopover = ({
                                     {user.firstName} {user.lastName}
                                 </Typography>
                                 <Chip
-                                    className={classes.memberChip}
+                                    backgroundColor={palette.secondary.dark}
+                                    textColor={palette.secondary.main}
+                                    height={20}
+                                    applyBorder
+                                    fontSize={10}
                                     label="Member"
                                 />
                             </Stack>

@@ -1,12 +1,12 @@
 import { UseFormSetError } from 'react-hook-form';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 import { Box, Stack, Typography } from '@mui/material';
 
 import { Form, GlassCard } from '@components';
 import { ROUTES } from '@constants';
 import { useLoginMutation } from '@services';
-import { serverErrorHandler } from '@utils';
+import { formErrorHandler } from '@utils';
 
 import { loginConfig } from './Login.config';
 import { useStyles } from './Login.styles';
@@ -17,8 +17,6 @@ export const Login = () => {
         classes,
         theme: { palette },
     } = useStyles();
-
-    const navigate = useNavigate();
 
     const [login] = useLoginMutation();
 
@@ -34,9 +32,8 @@ export const Login = () => {
     ) => {
         try {
             await login(data).unwrap();
-            void navigate(ROUTES.ROOT);
         } catch (err) {
-            serverErrorHandler<LoginForm>(err, setError);
+            formErrorHandler<LoginForm>(err, setError);
         }
     };
 

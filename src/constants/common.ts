@@ -3,7 +3,7 @@
  * @constant
  */
 export const LOCALE = {
-    DEFAULT: 'en-US',
+    DEFAULT: 'en-IN',
     IN: 'en-IN',
     US: 'en-US',
     UK: 'en-GB',
