@@ -23,7 +23,7 @@ export const useStyles = makeStyles()(
 
         header: {
             ...flexContainer(undefined, 'center', 'space-between'),
-            padding: spacing(10, 0),
+            padding: spacing(10, 0, 4, 0),
 
             [breakpoints.up('sm')]: {
                 padding: spacing(4),

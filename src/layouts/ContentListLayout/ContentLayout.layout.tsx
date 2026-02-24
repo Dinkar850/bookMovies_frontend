@@ -36,7 +36,7 @@ export const ContentLayout = (props: ContentLayoutProps) => {
                                 : undefined
                         }
                     >
-                        {mobileOpen && setMobileOpen && (
+                        {!isDesktop && mobileOpen && setMobileOpen && (
                             <IconButton
                                 onClick={() => setMobileOpen(false)}
                                 label="Close Filter"

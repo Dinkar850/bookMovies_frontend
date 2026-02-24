@@ -3,7 +3,16 @@ import { createBrowserRouter } from 'react-router-dom';
 import { Error } from '@components';
 import { ROUTES, STATUS_CODES } from '@constants';
 import { RootLayout } from '@layouts';
-import { Cinemas, Home, Login, MovieDetails, Movies, Signup } from '@pages';
+import {
+    Cinemas,
+    CinemaSlots,
+    Home,
+    Login,
+    MovieDetails,
+    Movies,
+    MovieSlots,
+    Signup,
+} from '@pages';
 
 import { PublicOnlyRoute } from './PublicOnlyRoute';
 
@@ -46,8 +55,16 @@ export const router = createBrowserRouter([
                 element: <MovieDetails />,
             },
             {
-                element: <Cinemas />,
+                path: `${ROUTES.MOVIES}/:slug/${ROUTES.SLOTS}`,
+                element: <MovieSlots />,
+            },
+            {
                 path: ROUTES.CINEMAS,
+                element: <Cinemas />,
+            },
+            {
+                path: `${ROUTES.CINEMAS}/:id/${ROUTES.SLOTS}`,
+                element: <CinemaSlots />,
             },
             {
                 path: '*',

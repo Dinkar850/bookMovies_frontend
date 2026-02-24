@@ -24,6 +24,11 @@ export interface CinemaList {
 }
 
 /**
+ * Types for Cinemas specifically in slots, currently same as CinemaList
+ */
+export type CinemaInSlots = CinemaList;
+
+/**
  * Paginated cinemas structure used by UI
  */
 export interface PaginatedCinemas {

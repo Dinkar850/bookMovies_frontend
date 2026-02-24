@@ -7,7 +7,11 @@ import placeholder from '@assets/images/placeholder.webp';
 import { Chip, Loader } from '@components';
 import { ROUTES, SERVER_ERROR_MESSAGES } from '@constants';
 import { useGetMovieBySlugQuery } from '@services';
-import { capitalizeFirstLetter, dateFormatter, timeFormatter } from '@utils';
+import {
+    capitalizeFirstLetter,
+    dateFormatter,
+    durationFormatter,
+} from '@utils';
 
 import { useStyles } from './MovieDetails.styles';
 
@@ -60,7 +64,7 @@ export const MovieDetails = () => {
                             <Box className={classes.detail}>
                                 <AccessTime className={classes.icons} />
                                 <Typography color={palette.text.primary}>
-                                    {timeFormatter(movie.duration)}
+                                    {durationFormatter(movie.duration)}
                                 </Typography>
                             </Box>
 

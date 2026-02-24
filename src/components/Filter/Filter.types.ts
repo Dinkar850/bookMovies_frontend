@@ -35,9 +35,20 @@ export interface FilterSection {
     valueType: 'single' | 'multiple';
 
     /**
+     * Whether section should be collapsable
+     * @default true
+     */
+    showCollapsable?: boolean;
+
+    /**
      * List of selectable items used only for chips UI
      */
     items?: FilterItem[];
+
+    /**
+     * Whether or not to disable past dates (less than current date)
+     */
+    disablePastDates?: true;
 
     /**
      * Converts raw string value into serializable form
@@ -83,4 +94,9 @@ export interface FilterProps {
      * Optional external reset trigger such as city change
      */
     resetKey?: number | null;
+
+    /**
+     * Whether or not whole filter component is clearable
+     */
+    isClearable?: boolean;
 }

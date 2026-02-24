@@ -1,7 +1,7 @@
 /**
- * Lightweight movie representation used in listings
+ * Base types for each movie
  */
-export interface MovieList {
+export interface BaseMovie {
     /**
      * Unique movie identifier
      */
@@ -16,7 +16,12 @@ export interface MovieList {
      * URL friendly movie identifier
      */
     slug: string;
+}
 
+/**
+ * Lightweight movie representation used in listings
+ */
+export interface MovieList extends BaseMovie {
     /**
      * List of genre names
      */
@@ -26,6 +31,21 @@ export interface MovieList {
      * Cover image URL in frontend friendly format
      */
     coverImage: string | null;
+}
+
+/**
+ * Types used for movie response in each slot
+ */
+export interface MovieInSlots extends BaseMovie {
+    /**
+     * Available audio languages
+     */
+    languages: string[];
+
+    /**
+     * Movie duration
+     */
+    duration: string;
 }
 
 /**

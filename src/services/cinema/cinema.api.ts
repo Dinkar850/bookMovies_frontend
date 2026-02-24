@@ -3,6 +3,7 @@ import { baseApi } from '@services';
 import { PaginatedCinemas } from '@types';
 
 import {
+    CinemaListApiItem,
     CinemaQueryParamTypes,
     PaginatedCinemaApiResponse,
 } from './cinema.types';
@@ -34,8 +35,16 @@ export const cinemaApi = baseApi.injectEndpoints({
 
             providesTags: ['Cinema'],
         }),
+
+        getCinemaById: builder.query<CinemaListApiItem, number>({
+            query: (id) => ({
+                url: `${BACKEND_ROUTES.CINEMAS}/${id}/`,
+            }),
+
+            providesTags: ['Cinema'],
+        }),
     }),
     overrideExisting: false,
 });
 
-export const { useGetCinemasQuery } = cinemaApi;
+export const { useGetCinemasQuery, useGetCinemaByIdQuery } = cinemaApi;
