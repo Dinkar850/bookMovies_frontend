@@ -107,6 +107,7 @@ export const useStyles = makeStyles()(
 
         slotItemsContainer: {
             ...flexContainer(spacing(4)),
+            flexWrap: 'wrap',
         },
     }),
 );

@@ -135,6 +135,7 @@ export const useStyles = makeStyles<{ img?: string | null }>()(
 
         slotItemsContainer: {
             ...flexContainer(spacing(4)),
+            flexWrap: 'wrap',
         },
     }),
 );
