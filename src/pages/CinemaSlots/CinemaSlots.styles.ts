@@ -8,20 +8,6 @@ export const useStyles = makeStyles()(
         typography: { pxToRem },
         mixins: { flexContainer },
     }) => ({
-        slotsHeading: {
-            padding: spacing(4),
-            paddingBottom: spacing(6),
-            paddingLeft: spacing(6),
-
-            [breakpoints.up('xs')]: {
-                padding: spacing(8, 6),
-            },
-
-            [breakpoints.up('md')]: {
-                padding: spacing(10, 6),
-            },
-        },
-
         header: {
             padding: spacing(4),
             position: 'relative',

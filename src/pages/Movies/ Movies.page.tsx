@@ -250,7 +250,6 @@ export const Movies = () => {
                     selected={selectedFilters}
                     title={!isDesktop ? 'Filters' : ' '}
                     resetKey={cityId}
-                    filterClasses={classes.filterContainer}
                     onChange={(next) => {
                         setSearchParams(
                             filtersDeserializer(next, filterSections),

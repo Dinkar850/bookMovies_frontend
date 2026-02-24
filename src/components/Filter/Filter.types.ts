@@ -99,9 +99,4 @@ export interface FilterProps {
      * Whether or not whole filter component is clearable
      */
     isClearable?: boolean;
-
-    /**
-     * Custom filter classes
-     */
-    filterClasses?: string;
 }

@@ -13,8 +13,7 @@ import { useStyles } from './Filter.styles';
 import { FilterProps } from './Filter.types';
 
 export const Filter = (props: FilterProps) => {
-    const { sections, selected, onChange, isClearable, filterClasses, title } =
-        props;
+    const { sections, selected, onChange, isClearable, title } = props;
 
     const {
         classes,
@@ -38,7 +37,7 @@ export const Filter = (props: FilterProps) => {
     };
 
     return (
-        <Stack spacing={6} className={filterClasses}>
+        <Stack spacing={6} sx={{ p: 4 }}>
             {(title || isClearable) && (
                 <Box className={classes.header}>
                     {title && <Typography variant="h2">{title}</Typography>}
