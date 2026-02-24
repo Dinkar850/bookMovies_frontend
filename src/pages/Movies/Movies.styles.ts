@@ -87,6 +87,10 @@ export const useStyles = makeStyles()(
             alignItems: 'center',
         },
 
+        filterContainer: {
+            padding: spacing(4),
+        },
+
         optionItem: {
             borderBottom: `${pxToRem(1)} solid ${alpha(palette.divider, 0.5)}`,
             cursor: 'pointer',

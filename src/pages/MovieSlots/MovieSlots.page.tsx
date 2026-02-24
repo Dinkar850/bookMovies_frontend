@@ -214,9 +214,7 @@ export const MovieSlots = () => {
                     <Filter
                         sections={slotsFilterSections}
                         selected={selectedFilters}
-                        renderMobile={false}
                         isClearable={false}
-                        displayFilterTitle={false}
                         resetKey={cityId}
                         onChange={(next) => {
                             setSearchParams(
