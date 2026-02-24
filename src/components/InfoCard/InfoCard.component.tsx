@@ -42,66 +42,85 @@ export const InfoCard = (props: InfoCardProps) => {
                 }
             }
             cardContent={
-                <>
-                    <Stack
-                        sx={{ minWidth: 0, height: '100%' }}
-                        justifyContent="space-between"
-                        spacing={2}
-                    >
+                (title || description || chipArray || subtitle) && (
+                    <>
                         <Stack
+                            sx={{ minWidth: 0, height: '100%' }}
+                            justifyContent="space-between"
                             spacing={2}
-                            alignItems="flex-start"
-                            sx={{ minWidth: 0, width: '100%' }}
                         >
-                            {title && (
-                                <Typography
-                                    variant="h3"
-                                    lines={2}
-                                    sx={{ width: '100%' }}
+                            {(title || subtitle || description) && (
+                                <Stack
+                                    spacing={2}
+                                    alignItems="flex-start"
+                                    sx={{ minWidth: 0, width: '100%' }}
                                 >
-                                    {title}
-                                </Typography>
+                                    {title && (
+                                        <Typography
+                                            variant="h3"
+                                            lines={2}
+                                            sx={{ width: '100%' }}
+                                        >
+                                            {title}
+                                        </Typography>
+                                    )}
+                                    {(subtitle || description) && (
+                                        <Stack
+                                            spacing={4}
+                                            sx={{ minWidth: 0, width: '100%' }}
+                                        >
+                                            {subtitle && (
+                                                <Typography
+                                                    lines={2}
+                                                    id="subtitle"
+                                                >
+                                                    {subtitle}
+                                                </Typography>
+                                            )}
+                                            {description && (
+                                                <Typography
+                                                    variant="body2"
+                                                    id="description"
+                                                    lines={3}
+                                                    color={
+                                                        palette.text.secondary
+                                                    }
+                                                >
+                                                    {description}
+                                                </Typography>
+                                            )}
+                                        </Stack>
+                                    )}
+                                </Stack>
                             )}
-                            <Stack
-                                spacing={4}
-                                sx={{ minWidth: 0, width: '100%' }}
-                            >
-                                {subtitle && (
-                                    <Typography lines={2} id="subtitle">
-                                        {subtitle}
-                                    </Typography>
-                                )}
-                                {description && (
-                                    <Typography
-                                        variant="body2"
-                                        id="description"
-                                        lines={3}
-                                        color={palette.text.secondary}
-                                    >
-                                        {description}
-                                    </Typography>
-                                )}
-                            </Stack>
+                            {chipArray && (
+                                <Box className={classes.chipsContainer}>
+                                    {(chipArray ?? [])
+                                        .slice()
+                                        .sort((a, b) => a.localeCompare(b))
+                                        .map((entity) => (
+                                            <Chip
+                                                key={entity}
+                                                backgroundColor={
+                                                    palette.secondary.dark
+                                                }
+                                                textColor={
+                                                    palette.secondary.main
+                                                }
+                                                height={20}
+                                                applyBorder
+                                                paddingHorizontal={5}
+                                                fontSize={12}
+                                                label={capitalizeFirstLetter(
+                                                    entity,
+                                                )}
+                                            />
+                                        ))}
+                                </Box>
+                            )}
                         </Stack>
-                        <Box className={classes.chipsContainer}>
-                            {(chipArray ?? [])
-                                .slice()
-                                .sort((a, b) => a.localeCompare(b))
-                                .map((entity) => (
-                                    <Chip
-                                        key={entity}
-                                        backgroundColor={palette.secondary.dark}
-                                        textColor={palette.secondary.main}
-                                        height={20}
-                                        applyBorder
-                                        paddingHorizontal={5}
-                                        fontSize={12}
-                                        label={capitalizeFirstLetter(entity)}
-                                    />
-                                ))}
-                        </Box>
-                    </Stack>
-                </>
+                    </>
+                )
             }
         />
     );

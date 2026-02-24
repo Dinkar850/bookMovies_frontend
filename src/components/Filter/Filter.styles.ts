@@ -2,18 +2,14 @@ import { makeStyles } from 'tss-react/mui';
 
 import { alpha } from '@mui/material';
 
-import { FilterProps } from './Filter.types';
-
-export const useStyles = makeStyles<Pick<FilterProps, 'renderMobile'>>()(
-    (
-        {
-            spacing,
-            palette,
-            typography: { pxToRem },
-            mixins: { flexContainer },
-        },
-        { renderMobile },
-    ) => ({
+export const useStyles = makeStyles()(
+    ({
+        spacing,
+        palette,
+        breakpoints,
+        typography: { pxToRem },
+        mixins: { flexContainer },
+    }) => ({
         mainContainer: {
             padding: spacing(4),
             position: 'relative',
@@ -27,7 +23,11 @@ export const useStyles = makeStyles<Pick<FilterProps, 'renderMobile'>>()(
 
         header: {
             ...flexContainer(undefined, 'center', 'space-between'),
-            padding: spacing(renderMobile ? 8 : 4, 4),
+            padding: spacing(10, 0),
+
+            [breakpoints.up('xs')]: {
+                padding: spacing(4),
+            },
         },
 
         collapseButton: {

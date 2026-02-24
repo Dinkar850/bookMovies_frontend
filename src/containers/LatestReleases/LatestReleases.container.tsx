@@ -90,7 +90,7 @@ export const LatestReleases = () => {
                               ))
                             : movies.map((movie) => (
                                   <Link
-                                      to={`/${ROUTES.MOVIES}/${movie.slug}`}
+                                      to={`${ROUTES.MOVIES}/${movie.slug}`}
                                       className={classes.noDecoration}
                                       key={movie.id}
                                   >

@@ -75,14 +75,9 @@ export interface FilterProps {
     onChange?: (selected: SelectedFilters) => void;
 
     /**
-     * Whether or not to display filters title
+     *  Renders a custom title on top of filters
      */
-    displayFilterTitle?: boolean;
-
-    /**
-     * Whether to render a close icon on the filter component
-     */
-    renderMobile?: boolean;
+    title?: string;
 
     /**
      * Optional external reset trigger such as city change

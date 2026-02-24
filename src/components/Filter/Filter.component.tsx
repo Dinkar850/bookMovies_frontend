@@ -15,14 +15,13 @@ import { FilterProps } from './Filter.types';
  * Custom filter component that renders date and chip filters as provided in ui with heading, clearable icon in mobile and tab views
  */
 export const Filter = (props: FilterProps) => {
-    const { sections, selected, onChange, displayFilterTitle, renderMobile } =
-        props;
+    const { title, sections, selected, onChange } = props;
 
     const {
         classes,
         cx,
         theme: { palette },
-    } = useStyles({ renderMobile });
+    } = useStyles();
 
     const [openSections, setOpenSections] = useState<Record<string, boolean>>(
         {},
@@ -50,9 +49,7 @@ export const Filter = (props: FilterProps) => {
     return (
         <Stack spacing={6} sx={{ p: 4 }}>
             <Box className={classes.header}>
-                <Typography variant="h2">
-                    {displayFilterTitle ? 'Filters' : ' '}
-                </Typography>
+                {title && <Typography variant="h2">{title}</Typography>}
 
                 <Button onClick={clearAll} sx={{ p: 0 }}>
                     <Typography color={palette.secondary.main}>

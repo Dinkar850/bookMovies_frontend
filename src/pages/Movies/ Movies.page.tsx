@@ -248,8 +248,7 @@ export const Movies = () => {
                 <Filter
                     sections={filterSections}
                     selected={selectedFilters}
-                    renderMobile={!isDesktop}
-                    displayFilterTitle={!isDesktop}
+                    title={!isDesktop ? 'Filters' : ' '}
                     resetKey={cityId}
                     onChange={(next) => {
                         setSearchParams(
