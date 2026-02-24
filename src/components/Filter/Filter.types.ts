@@ -24,7 +24,7 @@ export interface FilterSection {
      */
     queryParamName: string;
 
-    /**F
+    /**
      * UI control type used to render the filter
      */
     uiType: 'chips' | 'date';

@@ -50,3 +50,13 @@ export const CINEMA_ERROR_MESSAGES = {
     NO_CINEMA_FOR_CITY:
         'No cinemas found for the selected city. Try selecting a different city to view content.',
 };
+
+/**
+ * Slot error messages
+ * @constant
+ */
+export const SLOT_ERROR_MESSAGES = {
+    NO_SLOTS_FOUND: 'No slots found',
+    NO_SLOT_FOR_DATE_CITY:
+        'No slots found for the selected city or date. Try selecting a different city or date to view content.',
+};

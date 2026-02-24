@@ -28,7 +28,7 @@ import {
     SelectedFilters,
     SlotItem,
 } from '@components';
-import { STATUS_CODES, TODAY } from '@constants';
+import { SLOT_ERROR_MESSAGES, STATUS_CODES, TODAY } from '@constants';
 import { ContentLayout } from '@layouts';
 import { useGetMovieBySlugQuery, useGetSlotsQuery } from '@services';
 import type { RootState } from '@store';
@@ -269,9 +269,9 @@ export const MovieSlots = () => {
                                         color="secondary"
                                     />
                                 ),
-                                title: 'No slots available',
+                                title: SLOT_ERROR_MESSAGES.NO_SLOTS_FOUND,
                                 description:
-                                    'No slots found for the selected date',
+                                    SLOT_ERROR_MESSAGES.NO_SLOT_FOR_DATE_CITY,
                             }}
                         />
                     </ListItem>
