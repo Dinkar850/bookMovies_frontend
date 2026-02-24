@@ -7,7 +7,7 @@ import { HEADER_HEIGHT } from '@constants';
 export const useStyles = makeStyles()(
     ({ spacing, palette, breakpoints, typography: { pxToRem } }) => ({
         outerContainer: {
-            minHeight: `calc(120dvh - ${pxToRem(HEADER_HEIGHT)})`,
+            minHeight: `calc(100dvh - ${pxToRem(HEADER_HEIGHT)})`,
             display: 'flex',
             flexDirection: 'column',
         },

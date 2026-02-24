@@ -71,6 +71,12 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
         },
     },
 
+    h5: {
+        fontSize: typographyUtil.pxToRem(FONT_SIZES['sm']),
+        fontWeight: 700,
+        lineHeight: 1.5,
+    },
+
     button: {
         fontSize: typographyUtil.pxToRem(FONT_SIZES['xs']),
         fontWeight: 700,
@@ -127,9 +133,10 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
     },
 
     overline: {
-        fontSize: typographyUtil.pxToRem(FONT_SIZES['sm']),
-        fontWeight: 600,
+        fontSize: typographyUtil.pxToRem(FONT_SIZES['lg']),
+        fontWeight: 700,
         lineHeight: 1.5,
+        textTransform: 'none',
     },
 
     caption: {

@@ -6,16 +6,15 @@ import { KeyboardArrowDown, KeyboardArrowUp } from '@mui/icons-material';
 import { Box, Button, Chip, Collapse, Stack, Typography } from '@mui/material';
 
 import { DatePicker } from '@components';
+import { DATE_FORMATS } from '@constants';
 import { capitalizeFirstLetter } from '@utils';
 
 import { useStyles } from './Filter.styles';
 import { FilterProps } from './Filter.types';
 
-/**
- * Custom filter component that renders date and chip filters as provided in ui with heading, clearable icon in mobile and tab views
- */
 export const Filter = (props: FilterProps) => {
-    const { title, sections, selected, onChange } = props;
+    const { sections, selected, onChange, isClearable, filterClasses, title } =
+        props;
 
     const {
         classes,
@@ -27,11 +26,6 @@ export const Filter = (props: FilterProps) => {
         {},
     );
 
-    /**
-     * Handles and manages state of collapse for each filter section
-     *
-     * @param queryParam Unique query param name associated with each section
-     */
     const toggleSection = (queryParam: string) => {
         setOpenSections((prev) => ({
             ...prev,
@@ -39,136 +33,156 @@ export const Filter = (props: FilterProps) => {
         }));
     };
 
-    /**
-     * Clears all filters by calling onChange with an empty object
-     */
     const clearAll = () => {
         onChange?.({});
     };
 
     return (
-        <Stack spacing={6} sx={{ p: 4 }}>
-            <Box className={classes.header}>
-                {title && <Typography variant="h2">{title}</Typography>}
+        <Stack spacing={6} className={filterClasses}>
+            {(title || isClearable) && (
+                <Box className={classes.header}>
+                    {title && <Typography variant="h2">{title}</Typography>}
 
-                <Button onClick={clearAll} sx={{ p: 0 }}>
-                    <Typography color={palette.secondary.main}>
-                        Clear all
-                    </Typography>
-                </Button>
-            </Box>
+                    {isClearable && (
+                        <Button onClick={clearAll} sx={{ p: 0 }}>
+                            <Typography color={palette.secondary.main}>
+                                Clear all
+                            </Typography>
+                        </Button>
+                    )}
+                </Box>
+            )}
 
             <Stack spacing={8}>
                 {sections.map((section, index) => {
+                    const isCollapsable = section.showCollapsable !== false;
+
                     const isOpen =
                         openSections[section.queryParamName] ?? index === 0;
 
                     const selectedValues =
                         selected[section.queryParamName] ?? [];
 
-                    return (
-                        <Stack spacing={6} key={section.queryParamName}>
-                            <Button
-                                className={classes.collapseButton}
-                                onClick={() =>
-                                    toggleSection(section.queryParamName)
-                                }
-                                sx={{ px: 4, py: 3 }}
-                            >
-                                <Typography lines={1} variant="subtitle1">
-                                    {section.title}
-                                </Typography>
-                                {isOpen ? (
-                                    <KeyboardArrowUp color="secondary" />
-                                ) : (
-                                    <KeyboardArrowDown color="secondary" />
-                                )}
-                            </Button>
-
-                            <Collapse in={isOpen}>
-                                {/* Date Filter */}
-                                {section.uiType === 'date' && (
-                                    <DatePicker
-                                        format="YYYY-MM-DD"
-                                        value={
-                                            selectedValues[0]
-                                                ? dayjs(
-                                                      String(selectedValues[0]),
-                                                      'YYYY-MM-DD',
-                                                  )
-                                                : null
-                                        }
-                                        onChange={(value: Dayjs | null) => {
-                                            if (!value || !value.isValid()) {
-                                                onChange?.({
-                                                    ...selected,
-                                                    [section.queryParamName]:
-                                                        [],
-                                                });
-
-                                                return;
-                                            }
-
+                    const content = (
+                        <>
+                            {/* Date Filter */}
+                            {section.uiType === 'date' && (
+                                <DatePicker
+                                    format={DATE_FORMATS.YYYY_MM_DD}
+                                    disablePast={section.disablePastDates}
+                                    value={
+                                        selectedValues[0]
+                                            ? dayjs(
+                                                  String(selectedValues[0]),
+                                                  DATE_FORMATS.YYYY_MM_DD,
+                                              )
+                                            : null
+                                    }
+                                    onChange={(value: Dayjs | null) => {
+                                        if (!value || !value.isValid()) {
                                             onChange?.({
                                                 ...selected,
-                                                [section.queryParamName]: [
-                                                    value.format('YYYY-MM-DD'),
-                                                ],
+                                                [section.queryParamName]: [],
                                             });
-                                        }}
-                                    />
-                                )}
 
-                                {/* Chip Filter */}
-                                {section.uiType === 'chips' && (
-                                    <Box className={classes.chipsContainer}>
-                                        {section.items
-                                            ?.sort((a, b) =>
-                                                a.value.localeCompare(b.value),
-                                            )
-                                            .map((item) => {
-                                                const isSelected =
-                                                    selectedValues.includes(
-                                                        item.key,
-                                                    );
+                                            return;
+                                        }
 
-                                                return (
-                                                    <Chip
-                                                        key={item.key}
-                                                        label={capitalizeFirstLetter(
-                                                            item.value,
-                                                        )}
-                                                        clickable
-                                                        onClick={() => {
-                                                            const nextValues =
-                                                                isSelected
-                                                                    ? selectedValues.filter(
-                                                                          (v) =>
-                                                                              v !==
-                                                                              item.key,
-                                                                      )
-                                                                    : [
-                                                                          ...selectedValues,
-                                                                          item.key,
-                                                                      ];
+                                        onChange?.({
+                                            ...selected,
+                                            [section.queryParamName]: [
+                                                value.format(
+                                                    DATE_FORMATS.YYYY_MM_DD,
+                                                ),
+                                            ],
+                                        });
+                                    }}
+                                />
+                            )}
 
-                                                            onChange?.({
-                                                                ...selected,
-                                                                [section.queryParamName]:
-                                                                    nextValues,
-                                                            });
-                                                        }}
-                                                        className={cx(
-                                                            classes.chip,
-                                                            isSelected &&
-                                                                classes.chipSelected,
-                                                        )}
-                                                    />
+                            {/* Chip Filter */}
+                            {section.uiType === 'chips' && (
+                                <Box className={classes.chipsContainer}>
+                                    {section.items
+                                        ?.sort((a, b) =>
+                                            a.value.localeCompare(b.value),
+                                        )
+                                        .map((item) => {
+                                            const isSelected =
+                                                selectedValues.includes(
+                                                    item.key,
                                                 );
-                                            })}
-                                    </Box>
-                                )}
-                            </Collapse>
+
+                                            return (
+                                                <Chip
+                                                    key={item.key}
+                                                    label={capitalizeFirstLetter(
+                                                        item.value,
+                                                    )}
+                                                    clickable
+                                                    onClick={() => {
+                                                        const nextValues =
+                                                            isSelected
+                                                                ? selectedValues.filter(
+                                                                      (v) =>
+                                                                          v !==
+                                                                          item.key,
+                                                                  )
+                                                                : [
+                                                                      ...selectedValues,
+                                                                      item.key,
+                                                                  ];
+
+                                                        onChange?.({
+                                                            ...selected,
+                                                            [section.queryParamName]:
+                                                                nextValues,
+                                                        });
+                                                    }}
+                                                    className={cx(
+                                                        classes.chip,
+                                                        isSelected &&
+                                                            classes.chipSelected,
+                                                    )}
+                                                />
+                                            );
+                                        })}
+                                </Box>
+                            )}
+                        </>
+                    );
+
+                    return (
+                        <Stack spacing={6} key={section.queryParamName}>
+                            {isCollapsable ? (
+                                <>
+                                    <Button
+                                        className={classes.collapseButton}
+                                        onClick={() =>
+                                            toggleSection(
+                                                section.queryParamName,
+                                            )
+                                        }
+                                        sx={{ px: 4, py: 3 }}
+                                    >
+                                        <Typography
+                                            lines={1}
+                                            variant="subtitle1"
+                                        >
+                                            {section.title}
+                                        </Typography>
+                                        {isOpen ? (
+                                            <KeyboardArrowUp color="secondary" />
+                                        ) : (
+                                            <KeyboardArrowDown color="secondary" />
+                                        )}
+                                    </Button>
+
+                                    <Collapse in={isOpen}>{content}</Collapse>
+                                </>
+                            ) : (
+                                content
+                            )}
                         </Stack>
                     );
                 })}

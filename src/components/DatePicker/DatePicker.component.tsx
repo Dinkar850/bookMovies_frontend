@@ -25,6 +25,23 @@ export const DatePicker = (props: DatePickerProps<Dayjs>) => {
                     clearable: true,
                 },
 
+                openPickerButton: {
+                    sx: {
+                        opacity: 1,
+                        visibility: 'visible',
+                    },
+                },
+
+                day: {
+                    sx: {
+                        '&.MuiPickersDay-root.Mui-disabled:not(.Mui-selected)':
+                            {
+                                color: (theme) => theme.palette.text.primary,
+                                opacity: 0.4,
+                            },
+                    },
+                },
+
                 popper: {
                     placement: 'bottom-start',
 

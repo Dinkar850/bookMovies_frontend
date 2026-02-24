@@ -1,3 +1,5 @@
+import dayjs from 'dayjs';
+
 /**
  * Locales constants
  * @constant
@@ -17,6 +19,14 @@ export const CURRENCY = {
     DEFAULT: 'USD',
     IN: 'INR',
     US: 'USD',
+} as const;
+
+/**
+ * Formats for dates
+ * @constant
+ */
+export const DATE_FORMATS = {
+    YYYY_MM_DD: 'YYYY-MM-DD',
 } as const;
 
 /**
@@ -48,3 +58,9 @@ export const FORM_VALIDATION_CONSTANTS = {
     MIN_PASSWORD_LENGTH: 8,
     PHONE_NUMBER_LENGTH: 10,
 } as const;
+
+/**
+ * Constant for today's date with this format
+ * @constants
+ */
+export const TODAY = dayjs().format();

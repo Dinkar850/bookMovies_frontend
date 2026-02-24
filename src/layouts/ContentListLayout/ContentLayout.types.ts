@@ -15,9 +15,19 @@ export interface ContentLayoutProps {
     toolbar?: ReactNode;
 
     /**
+     * Custom classes for toolbar
+     */
+    toolbarClasses?: string;
+
+    /**
      * Content inside drawer
      */
     drawer?: ReactNode;
+
+    /**
+     * Custom classes for toolbar
+     */
+    drawerClasses?: string;
 
     /**
      * Content rendered in children

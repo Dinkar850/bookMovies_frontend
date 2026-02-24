@@ -28,6 +28,7 @@ export const BACKEND_ROUTES = {
     CINEMAS: 'cinemas',
     GENRES: 'genres/',
     LANGUAGES: 'languages/',
+    SLOTS: 'slots/',
 } as const;
 
 /**
