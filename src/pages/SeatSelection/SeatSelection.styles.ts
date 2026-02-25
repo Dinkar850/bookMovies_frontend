@@ -155,7 +155,11 @@ export const useStyles = makeStyles<{ img?: string | null }>()(
         },
 
         bookTicketButton: {
-            padding: spacing(4, 8),
+            padding: spacing(3, 6),
+
+            '&:disabled': {
+                color: alpha(palette.common.black, 0.5),
+            },
 
             [breakpoints.up('xs')]: {
                 padding: spacing(6, 15),
@@ -171,11 +175,15 @@ export const useStyles = makeStyles<{ img?: string | null }>()(
         },
 
         bookingFooterContent: {
-            padding: spacing(1, 0.5),
+            padding: spacing(1.5, 1),
             width: '100%',
             ...flexContainer(undefined, 'center', 'space-between'),
 
-            [breakpoints.up('md')]: {
+            [breakpoints.up('xs')]: {
+                padding: spacing(4, 10),
+            },
+
+            [breakpoints.up('sm')]: {
                 padding: spacing(4, 20),
             },
         },

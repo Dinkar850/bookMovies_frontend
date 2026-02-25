@@ -30,7 +30,7 @@ export const useStyles = makeStyles<Pick<SeatProps, 'size' | 'labelSize'>>()(
         reserved: {
             border: 'none',
             color: alpha(palette.common.white, 0.5),
-            backgroundColor: alpha(palette.primary.main, 0.5),
+            backgroundColor: alpha(palette.primary.main, 0.4),
             pointerEvents: 'none',
             cursor: 'not-allowed',
         },

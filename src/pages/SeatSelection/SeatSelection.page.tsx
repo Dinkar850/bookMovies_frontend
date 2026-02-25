@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
 import { AccessTime, LocationOn } from '@mui/icons-material';
-import { Box, Button, Stack, Typography } from '@mui/material';
+import { Box, Button, Stack, Typography, useMediaQuery } from '@mui/material';
 
 import {
     ConfirmDialog,
@@ -28,6 +28,7 @@ import {
 } from '@services';
 import {
     durationFormatter,
+    EXPANDED_FORMATTER_OPTIONS,
     generateSeatRowLabel,
     numberFormatter,
 } from '@utils';
@@ -128,8 +129,10 @@ export const SeatSelection = () => {
     const {
         classes,
         cx,
-        theme: { palette },
+        theme: { palette, breakpoints },
     } = useStyles({ img: movie?.coverImage });
+
+    const isTab = useMediaQuery(breakpoints.up('xs'));
 
     if (
         slotError &&
@@ -289,6 +292,9 @@ export const SeatSelection = () => {
                                     {numberFormatter(
                                         selectedSeatIds.length * slot.price,
                                         true,
+                                        isTab
+                                            ? EXPANDED_FORMATTER_OPTIONS
+                                            : undefined,
                                     )}
                                 </Typography>
                             </Stack>
