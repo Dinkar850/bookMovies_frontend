@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { useSelector } from 'react-redux';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 import { LocationOnOutlined } from '@mui/icons-material';
 import {
@@ -36,7 +36,6 @@ export const Header = () => {
 
     const open = Boolean(anchorEl);
     const { user, isAuthenticated, isAuthLoading } = useAuth();
-    const navigate = useNavigate();
     const location = useLocation();
     const { data: cities, isError } = useGetCitiesQuery();
 
@@ -172,7 +171,9 @@ export const Header = () => {
                             <Button
                                 variant="contained"
                                 className={classes.loginButton}
-                                onClick={() => void navigate(ROUTES.LOGIN)}
+                                component={Link}
+                                to={`/${ROUTES.LOGIN}`}
+                                state={{ from: location.pathname }}
                             >
                                 Log in
                             </Button>

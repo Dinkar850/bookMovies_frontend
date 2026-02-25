@@ -60,3 +60,10 @@ export const SLOT_ERROR_MESSAGES = {
     NO_SLOT_FOR_DATE_CITY:
         'No slots found for the selected city or date. Try selecting a different city or date to view content.',
 };
+
+/**
+ * Booking error messages
+ */
+export const BOOKING_ERROR_MESSAGES = {
+    BOOKING_FAILED: 'Booking failed. Please try again.',
+};

@@ -5,7 +5,8 @@ import { ROUTES } from '@constants';
 import { useAuth } from '@hooks';
 
 /**
- * Component that redirects to login page if user is not authenticated
+ * Redirects unauthenticated users to login
+ * and remembers the page they originally wanted
  */
 export const ProtectedRoute = () => {
     const { isAuthenticated, isAuthLoading } = useAuth();

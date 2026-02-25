@@ -55,7 +55,7 @@ export const useStyles = makeStyles()(
             padding: spacing(2),
 
             '&:hover': {
-                backgroundColor: alpha(palette.primary.main, 0.5),
+                backgroundColor: alpha(palette.primary.main, 0.2),
 
                 svg: {
                     color: palette.common.white,
@@ -73,7 +73,7 @@ export const useStyles = makeStyles()(
 
         locationIcon: {
             padding: spacing(2),
-            backgroundColor: palette.primary.main,
+            backgroundColor: palette.background.paper,
             borderRadius: '50%',
             display: 'flex',
         },

@@ -1,9 +1,9 @@
 import { BACKEND_ROUTES } from '@constants';
 import { baseApi } from '@services';
-import { PaginatedCinemas } from '@types';
+import { CinemaDetails, PaginatedCinemas } from '@types';
 
 import {
-    CinemaListApiItem,
+    CinemaDetailsApiItem,
     CinemaQueryParamTypes,
     PaginatedCinemaApiResponse,
 } from './cinema.types';
@@ -36,12 +36,19 @@ export const cinemaApi = baseApi.injectEndpoints({
             providesTags: ['Cinema'],
         }),
 
-        getCinemaById: builder.query<CinemaListApiItem, number>({
+        getCinemaById: builder.query<CinemaDetails, number>({
             query: (id) => ({
                 url: `${BACKEND_ROUTES.CINEMAS}/${id}/`,
             }),
 
-            providesTags: ['Cinema'],
+            transformResponse: (
+                response: CinemaDetailsApiItem,
+            ): CinemaDetails => ({
+                ...response,
+                seatsPerRow: response.seats_per_row,
+            }),
+
+            providesTags: (_res, _err, id) => [{ type: 'Cinema', id }],
         }),
     }),
     overrideExisting: false,

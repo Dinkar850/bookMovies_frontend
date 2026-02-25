@@ -6,3 +6,4 @@ export * from './Movies';
 export * from './MovieDetails';
 export * from './CinemaSlots';
 export * from './MovieSlots';
+export * from './SeatSelection';

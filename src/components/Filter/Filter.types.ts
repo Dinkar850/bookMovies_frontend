@@ -1,3 +1,5 @@
+import { StackProps } from '@mui/material';
+
 export interface FilterItem {
     /**
      * Unique identifier for the filter item
@@ -69,7 +71,7 @@ export type SelectedFilters = Record<string, (number | string)[]>;
 /**
  * Props for Filter component
  */
-export interface FilterProps {
+export interface FilterProps extends StackProps {
     /**
      * List of filter sections to render
      */
@@ -83,7 +85,7 @@ export interface FilterProps {
     /**
      * Emits selected filter ids per section
      */
-    onChange?: (selected: SelectedFilters) => void;
+    onFilterChange?: (selected: SelectedFilters) => void;
 
     /**
      *  Renders a custom title on top of filters

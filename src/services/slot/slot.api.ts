@@ -1,8 +1,9 @@
 import { BACKEND_ROUTES } from '@constants';
 import { baseApi } from '@services';
-import { Slot } from '@types';
+import { Slot, SlotDetails } from '@types';
 
-import { SlotQueryParamTypes } from './slot.types';
+import { mapSeatApiToSeat } from './slot.helpers';
+import { SlotDetailsApiItem, SlotQueryParamTypes } from './slot.types';
 
 export const slotsApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
@@ -21,8 +22,26 @@ export const slotsApi = baseApi.injectEndpoints({
 
             providesTags: ['Slot'],
         }),
+
+        getSlotDetails: builder.query<SlotDetails, number>({
+            query: (slotId) => ({
+                url: `${BACKEND_ROUTES.SLOTS}${slotId}/`,
+            }),
+            transformResponse: (response: SlotDetailsApiItem): SlotDetails => ({
+                id: response.id,
+                schedule: response.schedule,
+                price: response.price,
+                language: response.language,
+                movie: { slug: response.movie.slug },
+                cinema: { id: response.cinema.id },
+                seats: response.seats.map(mapSeatApiToSeat),
+                bookedSeats: response.booked_seats.map(mapSeatApiToSeat),
+                activeSeats: response.active_seats.map(mapSeatApiToSeat),
+            }),
+            providesTags: (_res, _err, id) => [{ type: 'Slot', id }],
+        }),
     }),
     overrideExisting: false,
 });
 
-export const { useGetSlotsQuery } = slotsApi;
+export const { useGetSlotsQuery, useGetSlotDetailsQuery } = slotsApi;

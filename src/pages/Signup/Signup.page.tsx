@@ -1,5 +1,5 @@
 import { UseFormSetError } from 'react-hook-form';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 import { Box, Divider, Stack, Typography } from '@mui/material';
 
@@ -19,11 +19,14 @@ export const Signup = () => {
     } = useStyles();
 
     const navigate = useNavigate();
+    const location = useLocation();
+
+    const from = (location.state as { from?: string })?.from ?? ROUTES.ROOT;
 
     const [signup] = useSignupMutation();
 
     /**
-     * Submit function for Signup form
+     * Submit function for Signup form, navigates to from by setting previous location state as null
      *
      * @param data Data entered in the form to be submitted
      * @param setError Sets error for react-hook-form (field or root specific)
@@ -34,7 +37,11 @@ export const Signup = () => {
     ) => {
         try {
             await signup(data).unwrap();
-            void navigate(ROUTES.ROOT);
+
+            void navigate(from, {
+                replace: true,
+                state: null,
+            });
         } catch (err) {
             formErrorHandler<SignupForm>(err, setError, signupKeyMap);
         }

@@ -28,7 +28,7 @@ import {
     SelectedFilters,
     SlotItem,
 } from '@components';
-import { SLOT_ERROR_MESSAGES, STATUS_CODES, TODAY } from '@constants';
+import { ROUTES, SLOT_ERROR_MESSAGES, STATUS_CODES, TODAY } from '@constants';
 import { ContentLayout } from '@layouts';
 import { useGetMovieBySlugQuery, useGetSlotsQuery } from '@services';
 import type { RootState } from '@store';
@@ -216,7 +216,7 @@ export const MovieSlots = () => {
                         selected={selectedFilters}
                         isClearable={false}
                         resetKey={cityId}
-                        onChange={(next) => {
+                        onFilterChange={(next) => {
                             setSearchParams(
                                 filtersDeserializer(next, slotsFilterSections),
                             );
@@ -331,7 +331,7 @@ export const MovieSlots = () => {
                                             }) => (
                                                 <Link
                                                     key={slotId}
-                                                    to={`${slotId}`}
+                                                    to={`/${ROUTES.SLOTS}/${slotId}/${ROUTES.SEAT_LAYOUT}`}
                                                     className={classes.link}
                                                 >
                                                     <SlotItem

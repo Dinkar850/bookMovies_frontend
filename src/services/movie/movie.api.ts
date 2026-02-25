@@ -70,7 +70,7 @@ export const movieApi = baseApi.injectEndpoints({
                 releaseDate: release_date,
             }),
 
-            providesTags: ['Movie'],
+            providesTags: (_res, _err, slug) => [{ type: 'Movie', id: slug }],
         }),
     }),
     overrideExisting: false,

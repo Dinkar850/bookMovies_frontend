@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 
-import { useSelector } from 'react-redux';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 
 import {
@@ -21,16 +20,16 @@ import {
 } from '@mui/material';
 
 import {
+    Chip,
     Error as ErrorComponent,
     Filter,
     Loader,
     SelectedFilters,
     SlotItem,
 } from '@components';
-import { SLOT_ERROR_MESSAGES, STATUS_CODES, TODAY } from '@constants';
+import { ROUTES, SLOT_ERROR_MESSAGES, STATUS_CODES, TODAY } from '@constants';
 import { ContentLayout } from '@layouts';
 import { useGetCinemaByIdQuery, useGetSlotsQuery } from '@services';
-import type { RootState } from '@store';
 import {
     capitalizeFirstLetter,
     durationFormatter,
@@ -47,8 +46,6 @@ export const CinemaSlots = () => {
     const { id } = useParams<{ id: string }>();
 
     const cinemaId = id ? Number(id) : undefined;
-
-    const cityId = useSelector((state: RootState) => state.city.selectedCityId);
 
     const [searchParams, setSearchParams] = useSearchParams();
 
@@ -98,11 +95,11 @@ export const CinemaSlots = () => {
     } = useGetSlotsQuery(
         {
             cinemaId: cinemaId!,
-            cityId,
+            cityId: cinema?.city.id,
             ...selectedFilters,
         },
         {
-            skip: !cinemaId || !cityId,
+            skip: !cinemaId || !cinema,
         },
     );
 
@@ -148,6 +145,14 @@ export const CinemaSlots = () => {
                                 </Typography>
                             </Box>
                         </Box>
+                        <Chip
+                            label={cinema.city.name}
+                            height={32}
+                            fontSize={18}
+                            applyBorder
+                            backgroundColor={palette.background.default}
+                            textColor={palette.primary.light}
+                        />
                     </Stack>
                 </Stack>
             }
@@ -165,11 +170,11 @@ export const CinemaSlots = () => {
                     </Typography>
 
                     <Filter
+                        sx={{ p: 1 }}
                         sections={slotsFilterSections}
                         selected={selectedFilters}
                         isClearable={false}
-                        resetKey={cityId}
-                        onChange={(next) => {
+                        onFilterChange={(next) => {
                             setSearchParams(
                                 filtersDeserializer(next, slotsFilterSections),
                             );
@@ -289,7 +294,7 @@ export const CinemaSlots = () => {
                                             }) => (
                                                 <Link
                                                     key={slotId}
-                                                    to={`${slotId}`}
+                                                    to={`/${ROUTES.SLOTS}/${slotId}/${ROUTES.SEAT_LAYOUT}`}
                                                     className={classes.link}
                                                 >
                                                     <SlotItem

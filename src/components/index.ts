@@ -15,3 +15,6 @@ export * from './Grid';
 export * from './Filter';
 export * from './DatePicker';
 export * from './SlotItem';
+export * from './SeatStructure';
+export * from './Seat';
+export * from './ConfirmDialogue';

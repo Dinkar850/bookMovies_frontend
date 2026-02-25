@@ -55,7 +55,6 @@ export const useStyles = makeStyles()(
 
         listItem: {
             padding: spacing(8, 4),
-            borderBottom: `${pxToRem(1)} solid ${palette.divider}`,
 
             [breakpoints.up('xs')]: {
                 padding: spacing(10, 8),

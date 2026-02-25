@@ -1,17 +1,18 @@
-import { CinemaInSlots } from './cinema.types';
-import { MovieInSlots } from './movie.types';
+import { CinemaId, CinemaInSlots } from './cinema.types';
+import { MovieInSlots, MovieSlug } from './movie.types';
+import { Seat } from './seat.types';
 
 /**
- * Slot representation used in movie and cinema slots view
+ * Base slot interface
  */
-export interface Slot {
+export interface BaseSlot {
     /**
      * Unique slot identifier
      */
     id: number;
 
     /**
-     * Slot start date and time
+     * Slot start date and time (ISO string)
      */
     schedule: string;
 
@@ -21,17 +22,54 @@ export interface Slot {
     price: number;
 
     /**
-     * Language of the slot
+     * Slot's language
      */
     language: string;
+}
 
+/**
+ * Slot representation used in list views
+ *
+ */
+export interface Slot extends BaseSlot {
     /**
-     * Movie information used only for slots
+     * Minimal movie information required for slot listing
      */
     movie: MovieInSlots;
 
     /**
-     * Cinema information used only for slots
+     * Minimal cinema information required for slot listing
      */
     cinema: CinemaInSlots;
+}
+
+/**
+ * Detailed slot representation
+ *
+ */
+export interface SlotDetails extends BaseSlot {
+    /**
+     * Movie with slug
+     */
+    movie: MovieSlug;
+
+    /**
+     * Cinema with ID
+     */
+    cinema: CinemaId;
+
+    /**
+     * All seats of the slot's cinema
+     */
+    seats: Seat[];
+
+    /**
+     * Seats that are already booked for this slot
+     */
+    bookedSeats: Seat[];
+
+    /**
+     * Seats that are currently available for booking
+     */
+    activeSeats: Seat[];
 }

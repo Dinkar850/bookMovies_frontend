@@ -7,10 +7,18 @@ import { useStyles } from './ContentLayout.styles';
 import { ContentLayoutProps } from './ContentLayout.types';
 
 export const ContentLayout = (props: ContentLayoutProps) => {
-    const { header, toolbar, children, drawer, mobileOpen, setMobileOpen } =
-        props;
+    const {
+        header,
+        toolbar,
+        toolbarClassName,
+        children,
+        drawer,
+        mobileOpen,
+        setMobileOpen,
+    } = props;
     const {
         classes,
+        cx,
         theme: { breakpoints, palette },
     } = useStyles();
     const isDesktop = useMediaQuery(breakpoints.up('sm'));
@@ -19,7 +27,10 @@ export const ContentLayout = (props: ContentLayoutProps) => {
         <Stack className={classes.outerContainer}>
             {header}
             {toolbar && (
-                <Toolbar className={classes.toolbar} disableGutters>
+                <Toolbar
+                    className={cx(classes.toolbar, toolbarClassName)}
+                    disableGutters
+                >
                     {toolbar}
                 </Toolbar>
             )}

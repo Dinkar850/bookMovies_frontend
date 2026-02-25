@@ -11,6 +11,7 @@ import {
     MovieDetails,
     Movies,
     MovieSlots,
+    SeatSelection,
     Signup,
 } from '@pages';
 
@@ -27,44 +28,29 @@ export const router = createBrowserRouter([
                 fullScreen
             />
         ),
-
         children: [
             {
                 element: <PublicOnlyRoute />,
                 children: [
-                    {
-                        path: ROUTES.LOGIN,
-                        element: <Login />,
-                    },
-                    {
-                        path: ROUTES.SIGNUP,
-                        element: <Signup />,
-                    },
+                    { path: ROUTES.LOGIN, element: <Login /> },
+                    { path: ROUTES.SIGNUP, element: <Signup /> },
                 ],
             },
-            {
-                element: <Home />,
-                index: true,
-            },
-            {
-                element: <Movies />,
-                path: ROUTES.MOVIES,
-            },
-            {
-                path: `${ROUTES.MOVIES}/:slug`,
-                element: <MovieDetails />,
-            },
+            { index: true, element: <Home /> },
+            { path: ROUTES.MOVIES, element: <Movies /> },
+            { path: `${ROUTES.MOVIES}/:slug`, element: <MovieDetails /> },
             {
                 path: `${ROUTES.MOVIES}/:slug/${ROUTES.SLOTS}`,
                 element: <MovieSlots />,
             },
-            {
-                path: ROUTES.CINEMAS,
-                element: <Cinemas />,
-            },
+            { path: ROUTES.CINEMAS, element: <Cinemas /> },
             {
                 path: `${ROUTES.CINEMAS}/:id/${ROUTES.SLOTS}`,
                 element: <CinemaSlots />,
+            },
+            {
+                path: `${ROUTES.SLOTS}/:id/${ROUTES.SEAT_LAYOUT}`,
+                element: <SeatSelection />,
             },
             {
                 path: '*',

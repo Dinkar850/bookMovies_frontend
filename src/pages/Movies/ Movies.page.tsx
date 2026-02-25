@@ -246,11 +246,12 @@ export const Movies = () => {
             }
             drawer={
                 <Filter
+                    sx={{ p: 4 }}
                     sections={filterSections}
                     selected={selectedFilters}
                     title={!isDesktop ? 'Filters' : ' '}
                     resetKey={cityId}
-                    onChange={(next) => {
+                    onFilterChange={(next) => {
                         setSearchParams(
                             filtersDeserializer(next, filterSections),
                         );

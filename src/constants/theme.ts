@@ -74,7 +74,7 @@ export const SPACING = {
  */
 export const SCROLLBAR = {
     WIDTH: 5,
-    HEIGHT: 3,
+    HEIGHT: 5,
     BORDER_RADIUS: 4,
     COLOR: COLORS.INDIGO[400],
 } as const;

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import dayjs, { Dayjs } from 'dayjs';
 
@@ -13,7 +13,15 @@ import { useStyles } from './Filter.styles';
 import { FilterProps } from './Filter.types';
 
 export const Filter = (props: FilterProps) => {
-    const { sections, selected, onChange, isClearable, title } = props;
+    const {
+        sections,
+        selected,
+        onFilterChange,
+        isClearable,
+        title,
+        resetKey,
+        ...stackProps
+    } = props;
 
     const {
         classes,
@@ -33,11 +41,18 @@ export const Filter = (props: FilterProps) => {
     };
 
     const clearAll = () => {
-        onChange?.({});
+        onFilterChange?.({});
     };
 
+    useEffect(() => {
+        if (resetKey === undefined) return;
+
+        setOpenSections({});
+        onFilterChange?.({});
+    }, [resetKey]);
+
     return (
-        <Stack spacing={6} sx={{ p: 4 }}>
+        <Stack spacing={6} {...stackProps}>
             {(title || isClearable) && (
                 <Box className={classes.header}>
                     {title && <Typography variant="h2">{title}</Typography>}
@@ -79,7 +94,7 @@ export const Filter = (props: FilterProps) => {
                                     }
                                     onChange={(value: Dayjs | null) => {
                                         if (!value || !value.isValid()) {
-                                            onChange?.({
+                                            onFilterChange?.({
                                                 ...selected,
                                                 [section.queryParamName]: [],
                                             });
@@ -87,7 +102,7 @@ export const Filter = (props: FilterProps) => {
                                             return;
                                         }
 
-                                        onChange?.({
+                                        onFilterChange?.({
                                             ...selected,
                                             [section.queryParamName]: [
                                                 value.format(
@@ -132,7 +147,7 @@ export const Filter = (props: FilterProps) => {
                                                                       item.key,
                                                                   ];
 
-                                                        onChange?.({
+                                                        onFilterChange?.({
                                                             ...selected,
                                                             [section.queryParamName]:
                                                                 nextValues,

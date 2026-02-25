@@ -10,7 +10,7 @@ export const ROUTES = {
     CINEMAS: 'cinemas',
     SLOTS: 'slots',
     PROFILE: 'user',
-    SEAT_BOOKINGS: 'seat-layout',
+    SEAT_LAYOUT: 'seat-layout',
 } as const;
 
 /**
@@ -29,6 +29,7 @@ export const BACKEND_ROUTES = {
     GENRES: 'genres/',
     LANGUAGES: 'languages/',
     SLOTS: 'slots/',
+    BOOKINGS: 'bookings/',
 } as const;
 
 /**

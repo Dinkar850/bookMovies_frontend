@@ -8,7 +8,7 @@ const INDIGO = {
     200: '#c2d3de',
     300: '#8faec0',
     400: '#567f98',
-    500: '#0c2e49',
+    500: '#13436bff',
     600: '#07263b',
     700: '#001b30',
     800: '#001524',
@@ -20,7 +20,7 @@ const LIGHT_BLUE = {
     200: '#cce5f1',
     300: '#99cbe3',
     400: '#66b0d5',
-    500: '#3991c4ff',
+    500: '#3991c4',
     600: '#0469a8',
     700: '#06578d',
     800: '#00365a',
@@ -66,7 +66,7 @@ export const COLORS = {
     DIVIDER: INDIGO[400],
 
     PRIMARY: {
-        MAIN: LIGHT_BLUE[500],
+        MAIN: INDIGO[500],
         DARK: LIGHT_BLUE[600],
         LIGHT: LIGHT_BLUE[400],
         CONTRAST: WHITE,

@@ -7,7 +7,7 @@
 export const NUMBER_FORMATTER_OPTIONS = {
     notation: 'compact',
     compactDisplay: 'short',
-    maximumFractionDigits: 1,
+    maximumFractionDigits: 2,
 } satisfies Intl.NumberFormatOptions;
 
 /**

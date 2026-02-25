@@ -1,7 +1,9 @@
+import { NamedEntity } from '@types';
+
 /**
- * Single cinema item returned from API
+ * Base props for cinema API response
  */
-export interface CinemaListApiItem {
+export interface BaseCinemaProps {
     /**
      * Unique cinema identifier
      */
@@ -16,11 +18,36 @@ export interface CinemaListApiItem {
      * Full address of the cinema
      */
     address: string;
+}
 
+/**
+ * Single cinema item returned from API for list
+ */
+export interface CinemaListApiItem extends BaseCinemaProps {
     /**
      * City name where cinema is located
      */
     city: string;
+}
+
+/**
+ * Single cinema item with cinema details returned from API response
+ */
+export interface CinemaDetailsApiItem extends BaseCinemaProps {
+    /**
+     * City details with ID
+     */
+    city: NamedEntity;
+
+    /**
+     * Total rows in cinema
+     */
+    rows: number;
+
+    /**
+     * Total seats per row in cinema
+     */
+    seats_per_row: number;
 }
 
 /**

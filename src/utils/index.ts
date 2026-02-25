@@ -6,3 +6,4 @@ export * from './string.utils';
 export * from './filterUrlSerializer.utils';
 export * from './formErrorHandler.util';
 export * from './isValidDate.util';
+export * from './rowLabelGenerator.util';

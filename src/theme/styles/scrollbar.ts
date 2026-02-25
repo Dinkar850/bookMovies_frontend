@@ -5,6 +5,7 @@ import { CSSObject } from '@emotion/react';
 export const scrollbarStyles = {
     '*::-webkit-scrollbar': {
         width: SCROLLBAR.WIDTH,
+        height: SCROLLBAR.HEIGHT,
     },
 
     '*::-webkit-scrollbar-track': {

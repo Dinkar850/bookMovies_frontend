@@ -1,7 +1,17 @@
 /**
+ * Movie type with just slug meant for fetching movie detail params
+ */
+export interface MovieSlug {
+    /**
+     * URL friendly movie identifier
+     */
+    slug: string;
+}
+
+/**
  * Base types for each movie
  */
-export interface BaseMovie {
+export interface BaseMovie extends MovieSlug {
     /**
      * Unique movie identifier
      */
@@ -11,11 +21,6 @@ export interface BaseMovie {
      * Movie title
      */
     name: string;
-
-    /**
-     * URL friendly movie identifier
-     */
-    slug: string;
 }
 
 /**

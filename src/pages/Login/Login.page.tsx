@@ -1,5 +1,5 @@
 import { UseFormSetError } from 'react-hook-form';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 import { Box, Stack, Typography } from '@mui/material';
 
@@ -19,12 +19,16 @@ export const Login = () => {
     } = useStyles();
 
     const [login] = useLoginMutation();
+    const navigate = useNavigate();
+    const location = useLocation();
+
+    const from = (location.state as { from?: string })?.from ?? ROUTES.ROOT;
 
     /**
-     * Submit function for Login form
+     * Handles on submit upon login
      *
-     * @param data Data entered in the form to be submitted
-     * @param setError Sets error for react-hook-form (field or root specific)
+     * @param data Data from login form
+     * @param setError Sets error if occurs in any field in login form
      */
     const onSubmit = async (
         data: LoginForm,
@@ -32,6 +36,11 @@ export const Login = () => {
     ) => {
         try {
             await login(data).unwrap();
+
+            void navigate(from, {
+                replace: true,
+                state: null,
+            });
         } catch (err) {
             formErrorHandler<LoginForm>(err, setError);
         }

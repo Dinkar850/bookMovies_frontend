@@ -58,7 +58,7 @@ export const useStyles = makeStyles()(
             color: palette.primary.light,
             padding: spacing(1.5),
             borderRadius: pxToRem(5),
-            backgroundColor: palette.primary.main,
+            backgroundColor: palette.background.paper,
             flex: '0 0 auto',
             minWidth: 0,
 
@@ -80,7 +80,7 @@ export const useStyles = makeStyles()(
             },
 
             '&:hover': {
-                backgroundColor: palette.primary.main,
+                backgroundColor: palette.background.paper,
             },
         },
 

@@ -8,7 +8,7 @@ export const palette: PaletteOptions = {
     divider: COLORS.DIVIDER,
 
     primary: {
-        main: COLORS.BACKGROUND.PAPER,
+        main: COLORS.PRIMARY.MAIN,
         contrastText: COLORS.PRIMARY.CONTRAST,
         dark: COLORS.PRIMARY.DARK,
         light: COLORS.PRIMARY.LIGHT,
