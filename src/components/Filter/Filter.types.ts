@@ -93,11 +93,6 @@ export interface FilterProps extends StackProps {
     title?: string;
 
     /**
-     * Optional external reset trigger such as city change
-     */
-    resetKey?: number | null;
-
-    /**
      * Whether or not whole filter component is clearable
      */
     isClearable?: boolean;

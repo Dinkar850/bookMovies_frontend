@@ -215,7 +215,6 @@ export const MovieSlots = () => {
                         sections={slotsFilterSections}
                         selected={selectedFilters}
                         isClearable={false}
-                        resetKey={cityId}
                         onFilterChange={(next) => {
                             setSearchParams(
                                 filtersDeserializer(next, slotsFilterSections),

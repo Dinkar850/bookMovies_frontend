@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 import dayjs, { Dayjs } from 'dayjs';
 
@@ -19,7 +19,6 @@ export const Filter = (props: FilterProps) => {
         onFilterChange,
         isClearable,
         title,
-        resetKey,
         ...stackProps
     } = props;
 
@@ -43,13 +42,6 @@ export const Filter = (props: FilterProps) => {
     const clearAll = () => {
         onFilterChange?.({});
     };
-
-    useEffect(() => {
-        if (resetKey === undefined) return;
-
-        setOpenSections({});
-        onFilterChange?.({});
-    }, [resetKey]);
 
     return (
         <Stack spacing={6} {...stackProps}>
