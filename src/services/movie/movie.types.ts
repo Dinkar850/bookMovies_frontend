@@ -74,6 +74,35 @@ export interface PaginatedMovieApiResponse {
     results: MovieListApiItem[];
 }
 
+export interface MovieSlotInBookingApi {
+    /**
+     * Unique movie identifier
+     */
+    id: number;
+
+    /**
+     * Movie title
+     */
+    name: string;
+
+    /**
+     * URL friendly movie identifier
+     */
+    slug: string;
+
+    /**
+     * List of language names
+     */
+    languages: string[];
+
+    /**
+     * Cover image URL in backend format
+     */
+    cover_image: string | null;
+
+    duration: string;
+}
+
 /**
  * Query parameters accepted by movie list API
  */

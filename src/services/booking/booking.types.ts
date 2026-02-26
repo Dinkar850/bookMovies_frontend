@@ -1,4 +1,4 @@
-import { SeatApiItem } from 'services/slot/slot.types';
+import { SeatApiItem, SlotDetailsInBooking } from '@services';
 
 /**
  * Booking creation API response structure
@@ -36,4 +36,8 @@ export interface CreateBookingApiResponse {
      * List of booked seats
      */
     seats: SeatApiItem[];
+}
+
+export interface BookingListApiResponse extends CreateBookingApiResponse {
+    slot: SlotDetailsInBooking;
 }

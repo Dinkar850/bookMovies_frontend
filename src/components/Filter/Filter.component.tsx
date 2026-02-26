@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import dayjs, { Dayjs } from 'dayjs';
 
@@ -31,6 +31,19 @@ export const Filter = (props: FilterProps) => {
     const [openSections, setOpenSections] = useState<Record<string, boolean>>(
         {},
     );
+
+    useEffect(() => {
+        const nextOpen: Record<string, boolean> = {};
+
+        sections.forEach((section) => {
+            const values = selected[section.queryParamName];
+            if (Array.isArray(values) && values.length > 0) {
+                nextOpen[section.queryParamName] = true;
+            }
+        });
+
+        setOpenSections((prev) => ({ ...prev, ...nextOpen }));
+    }, [selected, sections]);
 
     const toggleSection = (queryParam: string) => {
         setOpenSections((prev) => ({
@@ -71,7 +84,6 @@ export const Filter = (props: FilterProps) => {
 
                     const content = (
                         <>
-                            {/* Date Filter */}
                             {section.uiType === 'date' && (
                                 <DatePicker
                                     format={DATE_FORMATS.YYYY_MM_DD}
@@ -106,7 +118,6 @@ export const Filter = (props: FilterProps) => {
                                 />
                             )}
 
-                            {/* Chip Filter */}
                             {section.uiType === 'chips' && (
                                 <Box className={classes.chipsContainer}>
                                     {section.items

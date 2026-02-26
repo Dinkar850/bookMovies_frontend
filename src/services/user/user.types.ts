@@ -7,5 +7,5 @@ export interface BackendUser {
     last_name: string;
     email: string;
     phone_number: string;
-    profile_image: string;
+    profile_image?: string;
 }

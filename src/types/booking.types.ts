@@ -1,4 +1,5 @@
 import { Seat } from './seat.types';
+import { SlotInBooking } from './slot.types';
 
 /**
  * Payload for creating a booking
@@ -48,4 +49,8 @@ export interface Booking {
      * List of booked seats
      */
     seats: Seat[];
+}
+
+export interface BookingList extends Booking {
+    slot: SlotInBooking;
 }

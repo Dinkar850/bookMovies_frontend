@@ -1,8 +1,8 @@
-import { createBrowserRouter } from 'react-router-dom';
+import { createBrowserRouter, Navigate } from 'react-router-dom';
 
 import { Error } from '@components';
 import { ROUTES, STATUS_CODES } from '@constants';
-import { RootLayout } from '@layouts';
+import { ProfileLayout, RootLayout } from '@layouts';
 import {
     Cinemas,
     CinemaSlots,
@@ -13,8 +13,11 @@ import {
     MovieSlots,
     SeatSelection,
     Signup,
+    UserBookings,
+    UserProfile,
 } from '@pages';
 
+import { ProtectedRoute } from './ProtectedRoute';
 import { PublicOnlyRoute } from './PublicOnlyRoute';
 
 export const router = createBrowserRouter([
@@ -34,6 +37,31 @@ export const router = createBrowserRouter([
                 children: [
                     { path: ROUTES.LOGIN, element: <Login /> },
                     { path: ROUTES.SIGNUP, element: <Signup /> },
+                ],
+            },
+            {
+                element: <ProtectedRoute />,
+                children: [
+                    {
+                        path: ROUTES.USER,
+                        element: <ProfileLayout />,
+                        children: [
+                            {
+                                index: true,
+                                element: (
+                                    <Navigate to={ROUTES.PROFILE} replace />
+                                ),
+                            },
+                            {
+                                path: ROUTES.BOOKINGS,
+                                element: <UserBookings />,
+                            },
+                            {
+                                path: ROUTES.PROFILE,
+                                element: <UserProfile />,
+                            },
+                        ],
+                    },
                 ],
             },
             { index: true, element: <Home /> },

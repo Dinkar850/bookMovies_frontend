@@ -30,5 +30,5 @@ export interface User {
     /**
      * Profile image of user
      */
-    profileImage: string;
+    profileImage?: string;
 }

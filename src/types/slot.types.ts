@@ -1,5 +1,5 @@
 import { CinemaId, CinemaInSlots } from './cinema.types';
-import { MovieInSlots, MovieSlug } from './movie.types';
+import { MovieInSlots, MovieSlotInBooking, MovieSlug } from './movie.types';
 import { Seat } from './seat.types';
 
 /**
@@ -62,4 +62,9 @@ export interface SlotDetails extends BaseSlot {
      * All seats of the slot's cinema
      */
     seats: Seat[];
+}
+
+export interface SlotInBooking extends BaseSlot {
+    movie: MovieSlotInBooking;
+    cinema: CinemaInSlots;
 }

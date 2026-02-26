@@ -78,7 +78,7 @@ export const SeatSelection = () => {
 
             setOpenConfirmDialog(false);
             dispatch(clearSelectedSeats(slotId));
-            void navigate(`/${ROUTES.PROFILE}`);
+            void navigate(`/${ROUTES.USER}/${ROUTES.BOOKINGS}`);
         } catch (error) {
             console.error(BOOKING_ERROR_MESSAGES.BOOKING_FAILED, error);
             setOpenErrorSnackbar(true);

@@ -92,3 +92,7 @@ export interface PaginatedMovies {
      */
     nextCursor: string | null;
 }
+
+export interface MovieSlotInBooking extends MovieInSlots {
+    coverImage: string | null;
+}

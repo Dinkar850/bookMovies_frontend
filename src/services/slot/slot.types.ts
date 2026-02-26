@@ -1,3 +1,5 @@
+import { CinemaListApiItem, MovieSlotInBookingApi } from '@services';
+
 /**
  * Query parameters used for fetching slots
  */
@@ -96,4 +98,30 @@ export interface SlotDetailsApiItem {
      * Seats of slot's cinema
      */
     seats: SeatApiItem[];
+}
+
+export interface SlotDetailsInBooking {
+    /**
+     * Unique slot identifier
+     */
+    id: number;
+
+    /**
+     * Slot start date and time
+     */
+    schedule: string;
+
+    /**
+     * Ticket price for the slot
+     */
+    price: number;
+
+    /**
+     * Language of the slot
+     */
+    language: string;
+
+    movie: MovieSlotInBookingApi;
+
+    cinema: CinemaListApiItem;
 }

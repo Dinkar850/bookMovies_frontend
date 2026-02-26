@@ -138,7 +138,7 @@ export const UserPopover = ({
                         <Button
                             variant="text"
                             component={Link}
-                            to={ROUTES.PROFILE}
+                            to={ROUTES.USER}
                             startIcon={<PersonOutline />}
                             className={classes.popoverButtons}
                             onClick={onCloseUserPopover}
