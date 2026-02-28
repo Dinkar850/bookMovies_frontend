@@ -10,7 +10,7 @@ import { loginSchema } from './Login.validations';
 const loginFormFields = [
     {
         name: 'email',
-        label: 'Email',
+        label: 'Email *',
         type: 'email',
         placeholderText: 'jamesarthur@gmail.com',
         startIcon: <Email />,
@@ -18,7 +18,7 @@ const loginFormFields = [
     },
     {
         name: 'password',
-        label: 'Password',
+        label: 'Password *',
         type: 'password',
         placeholderText: '********',
         autocomplete: 'current-password',

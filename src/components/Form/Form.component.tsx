@@ -125,7 +125,7 @@ export const Form = <T extends FieldValues>({
                         const { ref, ...rest } = rhfField;
 
                         return (
-                            <Stack>
+                            <Stack spacing={1}>
                                 <Box
                                     component="label"
                                     htmlFor={`${id}-${field.name}`}
