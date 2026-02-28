@@ -80,7 +80,10 @@ export const UserProfile = () => {
                         innerRingWidth={3}
                         backgroundColor="transparent"
                         textColor={palette.secondary.main}
-                    ></Avatar>
+                        className={classes.avatar}
+                    >
+                        {!user.profileImage && user.firstName[0]}
+                    </Avatar>
                 </Stack>
                 <Box className={classes.infoRow}>
                     <Box className={classes.infoIcon}>

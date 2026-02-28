@@ -1,10 +1,13 @@
+import { mapSeatApiToSeat } from 'services/slot/slot.helpers';
+
 import { BACKEND_ROUTES } from '@constants';
 import { baseApi } from '@services';
-import { Booking, BookingList } from '@types';
+import { Booking, PaginatedBookings } from '@types';
 
 import {
-    BookingListApiResponse,
+    BookingQueryParamTypes,
     CreateBookingApiResponse,
+    PaginatedBookingApiResponse,
 } from './booking.types';
 
 export const bookingApi = baseApi.injectEndpoints({
@@ -43,38 +46,58 @@ export const bookingApi = baseApi.injectEndpoints({
             ],
         }),
 
-        getBookings: builder.query<BookingList[], void>({
-            query: () => ({
+        getBookings: builder.query<PaginatedBookings, BookingQueryParamTypes>({
+            query: ({ cursor, status, timeframe }) => ({
                 url: BACKEND_ROUTES.BOOKINGS,
                 method: 'GET',
+                params: {
+                    ...(cursor ? { cursor } : {}),
+                    ...(timeframe?.[0] && {
+                        timeframe: timeframe[0],
+                    }),
+                    ...(status?.[0] && {
+                        status: status[0],
+                    }),
+                },
             }),
 
             transformResponse: (
-                response: BookingListApiResponse[],
-            ): BookingList[] =>
-                response.map((booking) => ({
-                    id: booking.id,
-                    createdAt: booking.created_at,
-                    status: booking.status,
-                    totalPrice: booking.total_price,
-                    seatCount: booking.seat_count,
+                response: PaginatedBookingApiResponse,
+            ): PaginatedBookings => {
+                const nextCursor = response.next
+                    ? new URL(response.next).searchParams.get('cursor')
+                    : null;
 
-                    slot: {
-                        ...booking.slot,
-                        movie: {
-                            ...booking.slot.movie,
-                            coverImage: booking.slot.movie.cover_image,
-                        },
-                    },
-
-                    seats: booking.seats.map((seat) => ({
-                        id: seat.id,
-                        seatRow: seat.seat_row,
-                        seatNumber: seat.seat_number,
-                    })),
-                })),
-
-            providesTags: ['Booking'],
+                return {
+                    bookings: response.results.map(
+                        ({
+                            created_at,
+                            seat_count,
+                            total_price,
+                            slot: {
+                                movie: { cover_image, ...movieRest },
+                                ...slotRest
+                            },
+                            seats,
+                            ...rest
+                        }) => ({
+                            createdAt: created_at,
+                            seatCount: seat_count,
+                            totalPrice: total_price,
+                            slot: {
+                                movie: {
+                                    coverImage: cover_image,
+                                    ...movieRest,
+                                },
+                                ...slotRest,
+                            },
+                            seats: seats.map(mapSeatApiToSeat),
+                            ...rest,
+                        }),
+                    ),
+                    nextCursor,
+                };
+            },
         }),
 
         cancelBooking: builder.mutation<

@@ -27,7 +27,7 @@ export const userProfileConfig = (
         },
         {
             name: 'firstName',
-            label: 'First Name',
+            label: 'First Name *',
             type: 'text',
             startIcon: <Person />,
             autocomplete: 'given-name',
@@ -41,7 +41,7 @@ export const userProfileConfig = (
         },
         {
             name: 'phoneNumber',
-            label: 'Phone Number',
+            label: 'Phone Number *',
             type: 'number',
             startIcon: <Phone />,
             autocomplete: 'tel-national',

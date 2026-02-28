@@ -1,4 +1,5 @@
 import { SeatApiItem, SlotDetailsInBooking } from '@services';
+import { BookingStatusCodes } from '@types';
 
 /**
  * Booking creation API response structure
@@ -40,4 +41,41 @@ export interface CreateBookingApiResponse {
 
 export interface BookingListApiResponse extends CreateBookingApiResponse {
     slot: SlotDetailsInBooking;
+}
+
+/**
+ * Paginated response returned by bookking list API
+ */
+export interface PaginatedBookingApiResponse {
+    /**
+     * URL for next page
+     */
+    next: string | null;
+
+    /**
+     * URL for previous page
+     */
+    previous: string | null;
+
+    /**
+     * Actual booking list from response
+     */
+    results: BookingListApiResponse[];
+}
+
+export interface BookingQueryParamTypes {
+    /**
+     * Pagination cursor
+     */
+    cursor?: string | null;
+
+    /**
+     * Status of booking (cancelled or booked)
+     */
+    status?: BookingStatusCodes;
+
+    /**
+     * Timeframe of booking
+     */
+    timeframe?: 'upcoming' | 'past';
 }

@@ -36,6 +36,10 @@ export const useStyles = makeStyles()(
             minWidth: 0,
         },
 
+        avatar: {
+            fontSize: pxToRem(100),
+        },
+
         infoIcon: {
             display: 'flex',
             color: palette.primary.light,

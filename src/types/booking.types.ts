@@ -51,6 +51,70 @@ export interface Booking {
     seats: Seat[];
 }
 
+/**
+ * Booking status codes returned by backend
+ */
+export enum BookingStatusCodes {
+    /**
+     * Booking is confirmed
+     */
+    BOOKED = 'B',
+
+    /**
+     * Booking has been cancelled
+     */
+    CANCELLED = 'C',
+}
+
+/**
+ * Human-readable labels for booking status codes
+ *
+ * Used only for UI display purposes
+ */
+export const BookingStatusLabels: Record<BookingStatusCodes, string> = {
+    [BookingStatusCodes.BOOKED]: 'booked',
+    [BookingStatusCodes.CANCELLED]: 'cancelled',
+};
+
+/**
+ * Timeframe categories used for filtering bookings
+ */
+export enum BookingTimeframe {
+    /**
+     * Future bookings that are yet to occur
+     */
+    UPCOMING = 'upcoming',
+
+    /**
+     * Bookings that have already occurred
+     */
+    PAST = 'past',
+}
+
+/**
+ * Booking model used in booking list views
+ *
+ * Extends the base Booking model with slot information
+ */
 export interface BookingList extends Booking {
+    /**
+     * Slot details associated with the booking
+     */
     slot: SlotInBooking;
+}
+
+/**
+ * Paginated bookings response structure
+ */
+export interface PaginatedBookings {
+    /**
+     * List of bookings for the current page
+     */
+    bookings: BookingList[];
+
+    /**
+     * Cursor for fetching the next page of bookings
+     * Null when no more pages are available
+     */
+    nextCursor: string | null;
 }

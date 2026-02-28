@@ -5,7 +5,7 @@ import { FORM_ERROR_MESSAGES, FORM_VALIDATION_CONSTANTS } from '@constants';
 export const userProfileSchema = yup.object({
     firstName: yup.string().required(FORM_ERROR_MESSAGES.REQUIRED_FIRST_NAME),
 
-    lastName: yup.string().required(FORM_ERROR_MESSAGES.REQUIRED_LAST_NAME),
+    lastName: yup.string().notRequired(),
 
     phoneNumber: yup
         .string()
