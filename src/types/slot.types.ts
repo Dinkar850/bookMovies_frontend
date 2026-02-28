@@ -62,14 +62,4 @@ export interface SlotDetails extends BaseSlot {
      * All seats of the slot's cinema
      */
     seats: Seat[];
-
-    /**
-     * Seats that are already booked for this slot
-     */
-    bookedSeats: Seat[];
-
-    /**
-     * Seats that are currently available for booking
-     */
-    activeSeats: Seat[];
 }

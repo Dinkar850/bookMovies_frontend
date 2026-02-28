@@ -1,4 +1,4 @@
-import { ASCII_CODES, TOTAL_ALPHABETS } from '@constants';
+import { ASCII_CODES, TOTAL_ALPHABETS } from './rowLabelGenerator.constants';
 
 /**
  * Converts a 1-based row number to alphabetic seat row label.

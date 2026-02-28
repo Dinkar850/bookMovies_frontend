@@ -12,4 +12,5 @@ export const mapSeatApiToSeat = (seat: SeatApiItem): Seat => ({
     id: seat.id,
     seatRow: seat.seat_row,
     seatNumber: seat.seat_number,
+    status: seat.status,
 });

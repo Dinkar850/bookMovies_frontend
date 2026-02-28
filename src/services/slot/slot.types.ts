@@ -41,6 +41,11 @@ export interface SeatApiItem {
      * Seat number within the row
      */
     seat_number: number;
+
+    /**
+     * Seat's status
+     */
+    status: 'A' | 'I' | 'B';
 }
 
 /**
@@ -91,14 +96,4 @@ export interface SlotDetailsApiItem {
      * Seats of slot's cinema
      */
     seats: SeatApiItem[];
-
-    /**
-     * Seats already booked for the slot
-     */
-    booked_seats: SeatApiItem[];
-
-    /**
-     * Seats currently available for booking
-     */
-    active_seats: SeatApiItem[];
 }

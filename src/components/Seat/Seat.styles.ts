@@ -2,19 +2,14 @@ import { makeStyles } from 'tss-react/mui';
 
 import { alpha } from '@mui/material';
 
-import { SeatProps } from './Seat.types';
-
-export const useStyles = makeStyles<Pick<SeatProps, 'size' | 'labelSize'>>()(
-    (
-        { palette, typography: { pxToRem }, mixins: { flexContainer } },
-        { size, labelSize },
-    ) => ({
+export const useStyles = makeStyles()(
+    ({ palette, typography: { pxToRem }, mixins: { flexContainer } }) => ({
         seat: {
-            height: pxToRem(size ?? 25),
-            width: pxToRem(size ?? 25),
+            height: pxToRem(25),
+            width: pxToRem(25),
             borderRadius: pxToRem(4),
             ...flexContainer(undefined, 'center', 'center'),
-            fontSize: pxToRem(labelSize ?? 10),
+            fontSize: pxToRem(10),
         },
 
         active: {

@@ -16,4 +16,9 @@ export interface Seat {
      * Row number of seat
      */
     seatRow: number;
+
+    /**
+     * Status of each seat
+     */
+    status: 'A' | 'I' | 'B';
 }

@@ -125,12 +125,6 @@ export const useStyles = makeStyles<{ img?: string | null }>()(
             paddingTop: 0,
         },
 
-        seatLegend: {
-            height: pxToRem(20),
-            width: pxToRem(20),
-            borderRadius: pxToRem(4),
-        },
-
         active: {
             backgroundColor: palette.primary.main,
 
@@ -191,12 +185,6 @@ export const useStyles = makeStyles<{ img?: string | null }>()(
         seatFooter: {
             ...flexContainer(spacing(1)),
             flexWrap: 'wrap',
-        },
-
-        bookingFooter: {
-            width: '100%',
-            padding: spacing(4),
-            backgroundColor: palette.common.black,
         },
     }),
 );

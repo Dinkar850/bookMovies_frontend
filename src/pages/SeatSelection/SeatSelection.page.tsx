@@ -1,14 +1,24 @@
 import { useState } from 'react';
 
+import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
 import { AccessTime, LocationOn } from '@mui/icons-material';
-import { Box, Button, Stack, Typography, useMediaQuery } from '@mui/material';
+import {
+    Alert,
+    Box,
+    Button,
+    Snackbar,
+    Stack,
+    Typography,
+    useMediaQuery,
+} from '@mui/material';
 
 import {
     ConfirmDialog,
     Error as ErrorComponent,
     Loader,
+    Seat,
     SeatStructure,
     SlotItem,
 } from '@components';
@@ -26,6 +36,8 @@ import {
     useGetMovieBySlugQuery,
     useGetSlotDetailsQuery,
 } from '@services';
+import { setSelectedSeats } from '@slice';
+import { RootState } from '@store';
 import {
     durationFormatter,
     EXPANDED_FORMATTER_OPTIONS,
@@ -40,12 +52,19 @@ export const SeatSelection = () => {
     const { id } = useParams<{ id: string }>();
     const slotId = id ? Number(id) : undefined;
     const [openConfirmDialog, setOpenConfirmDialog] = useState(false);
-    const [selectedSeatIds, setSelectedSeatIds] = useState<number[]>([]);
+
     const navigate = useNavigate();
     const location = useLocation();
+    const dispatch = useDispatch();
+
+    const selectedSeatIds = useSelector((state: RootState) =>
+        slotId ? (state.seatSelection.selectedSeatsBySlot[slotId] ?? []) : [],
+    );
+
+    const [openErrorSnackbar, setOpenErrorSnackbar] = useState(false);
 
     const { isAuthenticated, isAuthLoading } = useAuth();
-    const [createBooking, { isLoading: isBookingLoading, isError, reset }] =
+    const [createBooking, { isLoading: isBookingLoading }] =
         useCreateBookingMutation();
 
     const handleConfirmBooking = async () => {
@@ -61,6 +80,7 @@ export const SeatSelection = () => {
             void navigate(`/${ROUTES.PROFILE}`);
         } catch (error) {
             console.error(BOOKING_ERROR_MESSAGES.BOOKING_FAILED, error);
+            setOpenErrorSnackbar(true);
         }
     };
 
@@ -76,13 +96,7 @@ export const SeatSelection = () => {
 
             return;
         }
-        reset();
         setOpenConfirmDialog(true);
-    };
-
-    const handleCloseConfirmDialog = () => {
-        reset();
-        setOpenConfirmDialog(false);
     };
 
     const {
@@ -94,19 +108,23 @@ export const SeatSelection = () => {
     });
 
     const toggleSeat = (seatId: number) => {
-        setSelectedSeatIds((prev) => {
-            if (prev.includes(seatId)) {
-                return prev.filter(
-                    (selectedSeatId) => selectedSeatId !== seatId,
-                );
-            }
+        if (!slotId) return;
 
-            if (prev.length >= MAX_SEATS) {
-                return prev;
-            }
+        let updatedSeats: number[];
 
-            return [...prev, seatId];
-        });
+        if (selectedSeatIds.includes(seatId)) {
+            updatedSeats = selectedSeatIds.filter((sId) => sId !== seatId);
+        } else {
+            if (selectedSeatIds.length >= MAX_SEATS) return;
+            updatedSeats = [...selectedSeatIds, seatId];
+        }
+
+        dispatch(
+            setSelectedSeats({
+                slotId,
+                seatIds: updatedSeats,
+            }),
+        );
     };
 
     const movieSlug = slot?.movie.slug;
@@ -128,7 +146,6 @@ export const SeatSelection = () => {
 
     const {
         classes,
-        cx,
         theme: { palette, breakpoints },
     } = useStyles({ img: movie?.coverImage });
 
@@ -200,21 +217,15 @@ export const SeatSelection = () => {
             toolbar={
                 <Box className={classes.detailsContainer}>
                     <Box className={classes.detail}>
-                        <Box
-                            className={cx(classes.seatLegend, classes.active)}
-                        />
+                        <Seat status="active" />
                         <Typography>: Available</Typography>
                     </Box>
                     <Box className={classes.detail}>
-                        <Box
-                            className={cx(classes.seatLegend, classes.reserved)}
-                        />
+                        <Seat status="reserved" />
                         <Typography>: Booked</Typography>
                     </Box>
                     <Box className={classes.detail}>
-                        <Box
-                            className={cx(classes.seatLegend, classes.selected)}
-                        />
+                        <Seat status="selected" />
                         <Typography>: Selected</Typography>
                     </Box>
                 </Box>
@@ -239,12 +250,10 @@ export const SeatSelection = () => {
                             <SeatStructure
                                 seatRows={cinema.rows}
                                 seatsPerRow={cinema.seatsPerRow}
-                                seatsBeforeGap={SEATS_BEFORE_GAP}
+                                seatsBeforeCorridor={SEATS_BEFORE_GAP}
                                 corridorGap={20}
                                 seats={slot.seats}
-                                activeSeats={slot.activeSeats}
                                 selectedSeatIds={selectedSeatIds}
-                                bookedSeats={slot.bookedSeats}
                                 onToggleSeat={toggleSeat}
                                 showSeatLabels={true}
                                 showRowLabels={true}
@@ -261,21 +270,15 @@ export const SeatSelection = () => {
                                     variant="button"
                                     color={palette.secondary.main}
                                 >
-                                    None Selected
+                                    No seats Selected
                                 </Typography>
                             ) : (
-                                selectedSeatLabels.map((label, index) => (
-                                    <Typography
-                                        key={label}
-                                        variant="button"
-                                        color="secondary.main"
-                                    >
-                                        {label}
-                                        {index !==
-                                            selectedSeatLabels.length - 1 &&
-                                            ','}
-                                    </Typography>
-                                ))
+                                <Typography
+                                    variant="button"
+                                    color="secondary.main"
+                                >
+                                    {selectedSeatLabels.join(', ')}
+                                </Typography>
                             )}
                         </Stack>
                     </Box>
@@ -315,22 +318,13 @@ export const SeatSelection = () => {
             </Stack>
             <ConfirmDialog
                 open={openConfirmDialog}
-                onClose={handleCloseConfirmDialog}
+                onClose={() => setOpenConfirmDialog(false)}
                 title="Confirm Booking"
                 subtitle={`Do you wish to confirm booking for ${selectedSeatIds.length} seat(s)?`}
                 dialogActions={
                     <>
-                        {isError && (
-                            <Typography
-                                color="error"
-                                sx={{ mr: 'auto', pl: 2 }}
-                            >
-                                {BOOKING_ERROR_MESSAGES.BOOKING_FAILED}
-                            </Typography>
-                        )}
-
                         <Button
-                            onClick={handleCloseConfirmDialog}
+                            onClick={() => setOpenConfirmDialog(false)}
                             disabled={isBookingLoading}
                         >
                             No
@@ -347,6 +341,20 @@ export const SeatSelection = () => {
                     </>
                 }
             />
+            <Snackbar
+                open={openErrorSnackbar}
+                autoHideDuration={4000}
+                onClose={() => setOpenErrorSnackbar(false)}
+                anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+            >
+                <Alert
+                    onClose={() => setOpenErrorSnackbar(false)}
+                    severity="error"
+                    variant="filled"
+                >
+                    {BOOKING_ERROR_MESSAGES.BOOKING_FAILED}
+                </Alert>
+            </Snackbar>
         </ContentLayout>
     );
 };

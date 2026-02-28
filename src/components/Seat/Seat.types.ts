@@ -15,12 +15,6 @@ export interface SeatProps extends BoxProps {
     seatId?: number;
 
     /**
-     * Size (height and width) of seat in px
-     * @default 25
-     */
-    size?: number;
-
-    /**
      * Status of each seat
      */
     status: SeatStatus;
@@ -29,12 +23,6 @@ export interface SeatProps extends BoxProps {
      * Label inside seat if provided
      */
     label?: string | number;
-
-    /**
-     * Label's font size in px
-     * @default 10
-     */
-    labelSize?: number;
 
     /**
      * Triggers action upon seat selection

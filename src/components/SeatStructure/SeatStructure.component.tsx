@@ -3,39 +3,40 @@ import { Box, Stack, useTheme } from '@mui/material';
 import { Seat } from '@components';
 import { generateSeatRowLabel } from '@utils';
 
-import { buildSeatRowMap } from './SeatStructure.helpers';
 import { useStyles } from './SeatStructure.styles';
 import { SeatStructureProps } from './SeatStructure.types';
 
-export const SeatStructure = (props: SeatStructureProps) => {
-    const {
-        seats,
-        activeSeats,
-        selectedSeatIds,
-        bookedSeats,
-        seatsBeforeGap,
-        corridorGap,
-        seatsGap = 1,
-        showSeatLabels,
-        showRowLabels,
-        onToggleSeat,
-    } = props;
-    const seatRowMap = buildSeatRowMap({
-        seats,
-        activeSeats,
-        selectedSeatIds,
-        bookedSeats,
-    });
+export const SeatStructure = ({
+    seats,
+    selectedSeatIds,
+    seatsBeforeCorridor,
+    corridorGap,
+    seatsGap = 1,
+    showSeatLabels,
+    showRowLabels,
+    onToggleSeat,
+}: SeatStructureProps) => {
     const {
         typography: { pxToRem },
     } = useTheme();
 
     const { classes } = useStyles();
 
+    // Group seats by row
+    const seatsByRow = seats.reduce<Record<number, typeof seats>>(
+        (acc, seat) => {
+            acc[seat.seatRow] = acc[seat.seatRow] || [];
+            acc[seat.seatRow].push(seat);
+
+            return acc;
+        },
+        {},
+    );
+
     return (
         <Stack spacing={seatsGap} alignItems="center">
-            {Array.from(seatRowMap.entries())
-                .sort(([rowA], [rowB]) => rowA - rowB)
+            {Object.entries(seatsByRow)
+                .sort(([a], [b]) => Number(a) - Number(b))
                 .map(([rowNumber, rowSeats]) => (
                     <Stack
                         key={rowNumber}
@@ -45,29 +46,46 @@ export const SeatStructure = (props: SeatStructureProps) => {
                     >
                         {showRowLabels && (
                             <Box className={classes.rowLabel}>
-                                {generateSeatRowLabel(rowNumber)}
+                                {generateSeatRowLabel(Number(rowNumber))}
                             </Box>
                         )}
 
                         <Stack direction="row" spacing={seatsGap}>
                             {rowSeats.map((seat, index) => {
                                 const isGap =
-                                    (index + 1) % seatsBeforeGap === 0 &&
+                                    seatsBeforeCorridor &&
+                                    (index + 1) % seatsBeforeCorridor === 0 &&
                                     index !== rowSeats.length - 1;
+
+                                const isSelected =
+                                    selectedSeatIds?.includes(seat.id) ?? false;
+
+                                let uiStatus:
+                                    | 'active'
+                                    | 'reserved'
+                                    | 'selected';
+
+                                if (seat.status === 'A') {
+                                    uiStatus = isSelected
+                                        ? 'selected'
+                                        : 'active';
+                                } else {
+                                    uiStatus = 'reserved';
+                                }
 
                                 return (
                                     <Seat
                                         key={seat.id}
                                         seatId={seat.id}
-                                        status={seat.status}
+                                        status={uiStatus}
                                         label={
                                             showSeatLabels
                                                 ? seat.seatNumber
                                                 : undefined
                                         }
                                         onToggleSeat={
-                                            seat.status === 'active' ||
-                                            seat.status === 'selected'
+                                            uiStatus === 'active' ||
+                                            uiStatus === 'selected'
                                                 ? onToggleSeat
                                                 : undefined
                                         }

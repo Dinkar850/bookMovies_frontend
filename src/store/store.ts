@@ -1,6 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { baseApi } from '@services';
-import { authReducer, cityReducer } from '@slice';
+import { authReducer, cityReducer, seatSelectionReducer } from '@slice';
 
 import { cityPersistenceListener } from './middlewares';
 
@@ -8,6 +8,7 @@ export const store = configureStore({
     reducer: {
         auth: authReducer,
         city: cityReducer,
+        seatSelection: seatSelectionReducer,
         [baseApi.reducerPath]: baseApi.reducer,
     },
     middleware: (getDefaultMiddleware) =>

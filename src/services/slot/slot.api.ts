@@ -35,8 +35,6 @@ export const slotsApi = baseApi.injectEndpoints({
                 movie: { slug: response.movie.slug },
                 cinema: { id: response.cinema.id },
                 seats: response.seats.map(mapSeatApiToSeat),
-                bookedSeats: response.booked_seats.map(mapSeatApiToSeat),
-                activeSeats: response.active_seats.map(mapSeatApiToSeat),
             }),
             providesTags: (_res, _err, id) => [{ type: 'Slot', id }],
         }),

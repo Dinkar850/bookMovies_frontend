@@ -4,19 +4,11 @@ import { useStyles } from './Seat.styles';
 import { SeatProps } from './Seat.types';
 
 export const Seat = (props: SeatProps) => {
-    const {
-        seatId,
-        status,
-        label,
-        size,
-        labelSize,
-        onToggleSeat,
-        ...boxProps
-    } = props;
+    const { seatId, status, label, onToggleSeat, ...boxProps } = props;
 
-    const { classes, cx } = useStyles({ size, labelSize });
+    const { classes, cx } = useStyles();
 
-    const isInteractive = Boolean(onToggleSeat);
+    const isInteractive = Boolean(onToggleSeat) && seatId;
     const isDisabled = status === 'reserved';
 
     return (
@@ -27,7 +19,7 @@ export const Seat = (props: SeatProps) => {
             disabled={isInteractive ? isDisabled : undefined}
             onClick={
                 isInteractive && !isDisabled
-                    ? () => onToggleSeat?.(seatId!)
+                    ? () => onToggleSeat?.(seatId)
                     : undefined
             }
             className={cx(
