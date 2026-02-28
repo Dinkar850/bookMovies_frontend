@@ -9,7 +9,7 @@ export const useStyles = makeStyles()(
         contentWrapper: {
             ...flexContainer(spacing(5), 'flex-start', undefined, 'column'),
             padding: spacing(10),
-            backgroundColor: palette.background.paper,
+            backgroundColor: palette.common.black,
             width: '100%',
 
             [breakpoints.up('sm')]: {
