@@ -42,6 +42,7 @@ export const bookingApi = baseApi.injectEndpoints({
             }),
 
             invalidatesTags: (_res, _err, { slotId }) => [
+                { type: 'Booking', id: 'LIST' },
                 { type: 'Slot', id: slotId },
             ],
         }),
@@ -98,6 +99,17 @@ export const bookingApi = baseApi.injectEndpoints({
                     nextCursor,
                 };
             },
+
+            providesTags: (result) =>
+                result
+                    ? [
+                          { type: 'Booking', id: 'LIST' },
+                          ...result.bookings.map((b) => ({
+                              type: 'Booking' as const,
+                              id: b.id,
+                          })),
+                      ]
+                    : [{ type: 'Booking', id: 'LIST' }],
         }),
 
         cancelBooking: builder.mutation<
@@ -110,7 +122,7 @@ export const bookingApi = baseApi.injectEndpoints({
             }),
 
             invalidatesTags: (_res, _err, { bookingId, slotId }) => [
-                { type: 'Booking' },
+                { type: 'Booking', id: 'LIST' },
                 { type: 'Booking', id: bookingId },
                 { type: 'Slot', id: slotId },
             ],

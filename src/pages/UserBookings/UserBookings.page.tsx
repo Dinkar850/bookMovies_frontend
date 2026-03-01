@@ -3,69 +3,43 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import {
-    AccessTime,
-    CalendarMonth,
-    Chair,
-    LanguageRounded,
-    LocationOn,
-} from '@mui/icons-material';
-import {
+    Alert,
     Box,
     Button,
     CircularProgress,
+    Snackbar,
     Stack,
     Toolbar,
-    Typography,
-    useMediaQuery,
 } from '@mui/material';
 
-import placeholder from '@assets/images/placeholder.webp';
 import {
-    Chip,
+    BookingItem,
     ConfirmDialog,
     Error as ErrorComponent,
     Filter,
-    GlassCard,
     Loader,
     SelectedFilters,
 } from '@components';
 import {
     BOOKING_ERROR_MESSAGES,
-    BOOKING_STATUS,
-    FONT_SIZES,
     SERVER_ERROR_MESSAGES,
     STATUS_CODES,
 } from '@constants';
 import { useIntersectionObserver } from '@hooks';
 import { useCancelBookingMutation, useGetBookingsQuery } from '@services';
 import { BookingList } from '@types';
-import {
-    capitalizeFirstLetter,
-    dateFormatter,
-    durationFormatter,
-    EXPANDED_FORMATTER_OPTIONS,
-    filtersDeserializer,
-    filtersSeriazlier,
-    generateSeatRowLabel,
-    numberFormatter,
-} from '@utils';
+import { filtersDeserializer, filtersSeriazlier } from '@utils';
 
 import { bookingsFilterConfig } from './UserBookings.config';
 import { useStyles } from './UserBookings.styles';
 
 export const UserBookings = () => {
-    const {
-        classes,
-        theme: { palette, breakpoints },
-    } = useStyles();
-
-    const isTab = useMediaQuery(breakpoints.up('xs'));
-
+    const { classes } = useStyles();
     const [openConfirmDialog, setOpenConfirmDialog] = useState(false);
+    const [openErrorSnackbar, setOpenErrorSnackbar] = useState(false);
     const [bookings, setBookings] = useState<BookingList[]>([]);
     const [cursor, setCursor] = useState<string | null>(null);
     const [observerEnabled, setObserverEnabled] = useState(false);
-
     const [searchParams, setSearchParams] = useSearchParams();
     const stringSearchParams = searchParams.toString();
 
@@ -73,10 +47,8 @@ export const UserBookings = () => {
         null,
     );
 
-    const [
-        cancelBooking,
-        { isLoading: isCancelling, isError: isCancellationError, reset },
-    ] = useCancelBookingMutation();
+    const [cancelBooking, { isLoading: isCancelling }] =
+        useCancelBookingMutation();
 
     const filterSections = bookingsFilterConfig;
 
@@ -108,7 +80,7 @@ export const UserBookings = () => {
         setBookings((prev) =>
             cursor === null ? data.bookings : [...prev, ...data.bookings],
         );
-    }, [data, cursor]);
+    }, [data]);
 
     useEffect(() => {
         if (!data) return;
@@ -144,7 +116,6 @@ export const UserBookings = () => {
      * @param booking Booking list
      */
     const handleOpenConfirmDialog = (booking: BookingList) => {
-        reset();
         setBookingToCancel(booking);
         setOpenConfirmDialog(true);
     };
@@ -153,7 +124,6 @@ export const UserBookings = () => {
      * Closes confirm dialog and resets all states
      */
     const handleCloseConfirmDialog = () => {
-        reset();
         setBookingToCancel(null);
         setOpenConfirmDialog(false);
     };
@@ -161,15 +131,22 @@ export const UserBookings = () => {
     /**
      * Handles cancellation of booking, invalidation of slot of that ID
      */
-    const handleCancelBooking = () => {
+    const handleCancelBooking = async () => {
         if (!bookingToCancel) return;
 
-        void cancelBooking({
-            bookingId: bookingToCancel.id,
-            slotId: bookingToCancel.slot.id,
-        });
+        try {
+            await cancelBooking({
+                bookingId: bookingToCancel.id,
+                slotId: bookingToCancel.slot.id,
+            }).unwrap();
 
-        handleCloseConfirmDialog();
+            setCursor(null);
+            setBookings([]);
+            handleCloseConfirmDialog();
+        } catch (error) {
+            console.error(BOOKING_ERROR_MESSAGES.BOOKING_FAILED, error);
+            setOpenErrorSnackbar(true);
+        }
     };
 
     if (isLoading || isCancelling) {
@@ -214,179 +191,13 @@ export const UserBookings = () => {
                 ) : (
                     <>
                         {bookings.map((booking) => (
-                            <GlassCard
+                            <BookingItem
                                 key={booking.id}
-                                applyBorder
-                                applyShadow
-                                className={classes.bookingContainer}
-                            >
-                                <Stack sx={{ width: '100%' }} spacing={6}>
-                                    <Box className={classes.bookingCardHeader}>
-                                        <Typography variant="h2">
-                                            Booking{' '}
-                                            <span className={classes.yellow}>
-                                                #{booking.id}
-                                            </span>
-                                        </Typography>
-
-                                        <Chip
-                                            label={capitalizeFirstLetter(
-                                                booking.status === 'B'
-                                                    ? BOOKING_STATUS.BOOKED
-                                                    : BOOKING_STATUS.CANCELLED,
-                                            )}
-                                            textColor={
-                                                booking.status === 'C'
-                                                    ? palette.error.main
-                                                    : palette.success.main
-                                            }
-                                            backgroundColor={
-                                                booking.status === 'C'
-                                                    ? palette.error.dark
-                                                    : palette.success.dark
-                                            }
-                                            applyBorder
-                                            fontSize={
-                                                isTab
-                                                    ? FONT_SIZES.sm
-                                                    : FONT_SIZES.xxs
-                                            }
-                                        />
-                                    </Box>
-
-                                    <Box className={classes.detail}>
-                                        <CalendarMonth color="secondary" />
-                                        <Typography variant="subtitle1">
-                                            Booked on:
-                                        </Typography>
-                                        <Typography
-                                            color={palette.secondary.main}
-                                            variant="subtitle1"
-                                        >
-                                            {dateFormatter(booking.createdAt)}
-                                        </Typography>
-                                    </Box>
-
-                                    <Box className={classes.detailsContainer}>
-                                        {isTab && (
-                                            <Box
-                                                className={
-                                                    classes.imageContainer
-                                                }
-                                            >
-                                                <img
-                                                    src={
-                                                        booking.slot.movie
-                                                            .coverImage ??
-                                                        placeholder
-                                                    }
-                                                    alt={
-                                                        booking.slot.movie.name
-                                                    }
-                                                />
-                                            </Box>
-                                        )}
-
-                                        <Stack spacing={2}>
-                                            <Typography variant="h3" lines={2}>
-                                                {booking.slot.movie.name}
-                                            </Typography>
-
-                                            <Box
-                                                className={
-                                                    classes.slotDetailsContainer
-                                                }
-                                            >
-                                                <Box className={classes.detail}>
-                                                    <AccessTime color="secondary" />
-                                                    <Typography>
-                                                        {durationFormatter(
-                                                            booking.slot.movie
-                                                                .duration,
-                                                        )}
-                                                    </Typography>
-                                                </Box>
-
-                                                <Box className={classes.dot} />
-
-                                                <Box className={classes.detail}>
-                                                    <CalendarMonth color="secondary" />
-                                                    <Typography>
-                                                        {dateFormatter(
-                                                            booking.slot
-                                                                .schedule,
-                                                        )}
-                                                    </Typography>
-                                                </Box>
-                                            </Box>
-
-                                            <Box className={classes.detail}>
-                                                <LanguageRounded color="secondary" />
-                                                <Typography>
-                                                    {capitalizeFirstLetter(
-                                                        booking.slot.language,
-                                                    )}
-                                                </Typography>
-                                            </Box>
-
-                                            <Box className={classes.detail}>
-                                                <LocationOn color="secondary" />
-                                                <Typography lines={3}>
-                                                    {booking.slot.cinema.name},{' '}
-                                                    {
-                                                        booking.slot.cinema
-                                                            .address
-                                                    }
-                                                    , {booking.slot.cinema.city}
-                                                </Typography>
-                                            </Box>
-
-                                            <Box className={classes.detail}>
-                                                <Chair color="secondary" />
-                                                <Typography variant="button">
-                                                    {booking.seats
-                                                        .map(
-                                                            (seat) =>
-                                                                `${generateSeatRowLabel(
-                                                                    seat.seatRow,
-                                                                )}${seat.seatNumber}`,
-                                                        )
-                                                        .join(', ')}
-                                                </Typography>
-                                            </Box>
-                                        </Stack>
-                                    </Box>
-
-                                    <Box className={classes.bookingCardFooter}>
-                                        <Typography variant="h3">
-                                            Price:{' '}
-                                            <span className={classes.yellow}>
-                                                {numberFormatter(
-                                                    booking.totalPrice,
-                                                    true,
-                                                    isTab
-                                                        ? EXPANDED_FORMATTER_OPTIONS
-                                                        : undefined,
-                                                )}
-                                            </span>
-                                        </Typography>
-
-                                        {booking.status !== 'C' && (
-                                            <Button
-                                                variant="contained"
-                                                className={classes.cancelButton}
-                                                onClick={() =>
-                                                    handleOpenConfirmDialog(
-                                                        booking,
-                                                    )
-                                                }
-                                            >
-                                                Cancel
-                                            </Button>
-                                        )}
-                                    </Box>
-                                </Stack>
-                            </GlassCard>
+                                booking={booking}
+                                onCancel={() =>
+                                    void handleOpenConfirmDialog(booking)
+                                }
+                            />
                         ))}
 
                         {observerEnabled && (
@@ -410,15 +221,6 @@ export const UserBookings = () => {
                 subtitle="Are you sure you wish to cancel this booking. The action is irreversible."
                 dialogActions={
                     <>
-                        {isCancellationError && (
-                            <Typography
-                                color="error"
-                                sx={{ mr: 'auto', pl: 2 }}
-                            >
-                                {BOOKING_ERROR_MESSAGES.CANCELLATION_FAILED}
-                            </Typography>
-                        )}
-
                         <Button
                             onClick={handleCloseConfirmDialog}
                             disabled={isCancelling}
@@ -429,7 +231,7 @@ export const UserBookings = () => {
                         <Button
                             variant="contained"
                             color="secondary"
-                            onClick={handleCancelBooking}
+                            onClick={() => void handleCancelBooking()}
                             disabled={isCancelling}
                         >
                             Yes
@@ -437,6 +239,20 @@ export const UserBookings = () => {
                     </>
                 }
             />
+            <Snackbar
+                open={openErrorSnackbar}
+                autoHideDuration={4000}
+                onClose={() => setOpenErrorSnackbar(false)}
+                anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+            >
+                <Alert
+                    onClose={() => setOpenErrorSnackbar(false)}
+                    severity="error"
+                    variant="filled"
+                >
+                    {BOOKING_ERROR_MESSAGES.BOOKING_FAILED}
+                </Alert>
+            </Snackbar>
         </Stack>
     );
 };
