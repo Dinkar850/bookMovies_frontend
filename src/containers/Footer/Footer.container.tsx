@@ -2,7 +2,6 @@ import { Box, Typography } from '@mui/material';
 
 import { IconButton } from '@components';
 import { TODAY } from '@constants';
-import { dateFormatter } from '@utils';
 
 import { footerConfig } from './Footer.config';
 import { useStyles } from './Footer.styles';
@@ -18,7 +17,7 @@ export const Footer = () => {
                 lines={2}
                 sx={{ width: '90%', minWidth: 0 }}
             >
-                © {dateFormatter(TODAY).slice(7)} BookMovies, LLC. All rights
+                © {new Date(TODAY).getFullYear()} BookMovies, LLC. All rights
                 reserved.
             </Typography>
             <Box className={classes.iconsWrapper}>
@@ -31,6 +30,7 @@ export const Footer = () => {
                             label={label}
                             key={index}
                             to={path}
+                            color="secondary"
                         >
                             {icon}
                         </IconButton>
