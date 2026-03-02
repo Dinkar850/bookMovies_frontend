@@ -18,7 +18,7 @@ import { Avatar, IconButton, Logo } from '@components';
 import { ROUTES, SERVER_ERROR_MESSAGES } from '@constants';
 import { CitySelector, UserPopover } from '@containers';
 import { useAuth } from '@hooks';
-import { useGetCitiesQuery } from '@services';
+import { useGetCitiesQuery, useGetUserQuery } from '@services';
 import { RootState } from '@store';
 
 import { USER_POPOVER_VERTICAL_OFFSET } from './Header.constants';
@@ -35,7 +35,14 @@ export const Header = () => {
     const [openCityModal, setOpenCityModal] = useState(false);
 
     const open = Boolean(anchorEl);
-    const { user, isAuthenticated, isAuthLoading } = useAuth();
+    const { isAuthenticated, isAuthLoading } = useAuth();
+    const { data: user, isLoading: isUserLoading } = useGetUserQuery(
+        undefined,
+        {
+            skip: !isAuthenticated,
+        },
+    );
+
     const location = useLocation();
     const { data: cities, isError } = useGetCitiesQuery();
 
@@ -74,6 +81,11 @@ export const Header = () => {
 
     if (isError) {
         throw new Error(SERVER_ERROR_MESSAGES.SOMETHING_WENT_WRONG);
+    }
+
+    if (!isAuthLoading || !isUserLoading) {
+        console.log(user);
+        console.log(isAuthenticated);
     }
 
     return (
@@ -120,7 +132,7 @@ export const Header = () => {
                             </Button>
                         )}
 
-                        {isAuthLoading ? (
+                        {isAuthLoading || isUserLoading ? (
                             <Skeleton
                                 variant="circular"
                                 width={40}
@@ -161,6 +173,7 @@ export const Header = () => {
                                     open={open}
                                     onCloseUserPopover={handleCloseUserPopover}
                                     anchorEl={anchorEl}
+                                    user={user}
                                     anchorOrigin={{
                                         vertical: USER_POPOVER_VERTICAL_OFFSET,
                                         horizontal: 'left',

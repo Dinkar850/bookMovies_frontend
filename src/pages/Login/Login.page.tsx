@@ -6,6 +6,7 @@ import { Box, Stack, Typography } from '@mui/material';
 import { Form, GlassCard } from '@components';
 import { ROUTES } from '@constants';
 import { useLoginMutation } from '@services';
+import { AuthLocationState } from '@types';
 import { formErrorHandler } from '@utils';
 
 import { loginConfig } from './Login.config';
@@ -22,7 +23,8 @@ export const Login = () => {
     const navigate = useNavigate();
     const location = useLocation();
 
-    const from = (location.state as { from?: string })?.from ?? ROUTES.ROOT;
+    const state = location.state as AuthLocationState | null;
+    const from = state?.from ?? ROUTES.ROOT;
 
     /**
      * Handles on submit upon login
@@ -83,6 +85,7 @@ export const Login = () => {
                             Don&apos;t have an account?{' '}
                             <Link
                                 to={`/${ROUTES.SIGNUP}`}
+                                state={state}
                                 className={classes.link}
                             >
                                 Create one now
