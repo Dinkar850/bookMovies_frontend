@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useEffect, useId } from 'react';
 
 import { Controller, FieldValues, useForm } from 'react-hook-form';
 
@@ -37,6 +37,7 @@ export const Form = <T extends FieldValues>({
         handleSubmit,
         formState: { isDirty, isSubmitting, errors },
         setError,
+        reset,
         setValue,
     } = methods;
 
@@ -44,6 +45,17 @@ export const Form = <T extends FieldValues>({
         classes,
         theme: { palette },
     } = useStyles();
+
+    // Responsible for updating default values to update dirty state on user profile change
+    useEffect(() => {
+        if (!defaultValues) return;
+
+        reset(defaultValues, {
+            keepDirty: false,
+            keepTouched: false,
+            keepErrors: false,
+        });
+    }, [defaultValues]);
 
     return (
         <Stack

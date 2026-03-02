@@ -88,6 +88,9 @@ export const CinemaSlots = () => {
         }
     }, [selectedFilters.date, setSearchParams]);
 
+    const isDateValid =
+        selectedFilters.date && isValidDate(selectedFilters.date[0] as string);
+
     const {
         data: initialSlots,
         isFetching,
@@ -99,7 +102,7 @@ export const CinemaSlots = () => {
             ...selectedFilters,
         },
         {
-            skip: !cinemaId || !cinema,
+            skip: !cinemaId || !cinema || isDateValid,
         },
     );
 
