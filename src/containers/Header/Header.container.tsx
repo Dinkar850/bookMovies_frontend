@@ -83,11 +83,6 @@ export const Header = () => {
         throw new Error(SERVER_ERROR_MESSAGES.SOMETHING_WENT_WRONG);
     }
 
-    if (!isAuthLoading || !isUserLoading) {
-        console.log(user);
-        console.log(isAuthenticated);
-    }
-
     return (
         <AppBar className={classes.appBar} position="static">
             <Toolbar className={classes.toolbar}>

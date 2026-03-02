@@ -27,13 +27,11 @@ export const useAuth = () => {
     // 🔑 Rehydrate auth on refresh
     useEffect(() => {
         if (user && !isAuthenticated) {
-            console.log('this ran');
             dispatch(setAuthenticated(true));
         }
     }, [user, isAuthenticated, dispatch]);
 
     return {
-        user,
         isAuthenticated,
         isAuthLoading: isLoading || isFetching,
         isAuthError: isError,

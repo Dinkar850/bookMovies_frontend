@@ -10,10 +10,9 @@ import {
     useMediaQuery,
 } from '@mui/material';
 
-import { Avatar, Error, Form, Loader } from '@components';
-import { STATUS_CODES } from '@constants';
+import { Avatar, Form, Loader } from '@components';
 import { useAuth } from '@hooks';
-import { useUpdateProfileMutation } from '@services';
+import { useGetUserQuery, useUpdateProfileMutation } from '@services';
 import type { User } from '@types';
 import { formErrorHandler } from '@utils';
 
@@ -21,25 +20,27 @@ import { userProfileConfig, userProfileKeyMap } from './UserProfile.config';
 import { useStyles } from './UserProfile.styles';
 
 export const UserProfile = () => {
-    const { user, isAuthLoading, isAuthError } = useAuth();
     const [userProfile, { isSuccess, reset }] = useUpdateProfileMutation();
     const {
         classes,
         theme: { palette, breakpoints },
     } = useStyles();
+
+    const { isAuthenticated, isAuthLoading, isAuthError } = useAuth();
+    const { data: user, isLoading: isUserLoading } = useGetUserQuery(
+        undefined,
+        {
+            skip: !isAuthenticated,
+        },
+    );
     const isTab = useMediaQuery(breakpoints.up('xs'));
 
-    if (isAuthLoading) {
+    if (isAuthLoading || isUserLoading) {
         return <Loader />;
     }
 
     if (isAuthError || !user) {
-        return (
-            <Error
-                variant="page"
-                statusCode={STATUS_CODES.INTERNAL_SERVER_ERROR}
-            />
-        );
+        throw new Error('Something went wrong');
     }
 
     const onSubmit = async (data: User, setError: UseFormSetError<User>) => {

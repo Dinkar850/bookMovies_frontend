@@ -5,10 +5,11 @@ import { NavLink, Outlet } from 'react-router-dom';
 import { AccountCircle, Menu, Person, ReceiptLong } from '@mui/icons-material';
 import { Box, Stack, Typography, useMediaQuery } from '@mui/material';
 
-import { Error, IconButton, Loader } from '@components';
-import { ROUTES, STATUS_CODES } from '@constants';
+import { IconButton, Loader } from '@components';
+import { ROUTES } from '@constants';
 import { useAuth } from '@hooks';
 import { ContentLayout } from '@layouts';
+import { useGetUserQuery } from '@services';
 
 import { useStyles } from './ProfileLayout.styles';
 
@@ -22,16 +23,16 @@ export const ProfileLayout = () => {
     const isTab = useMediaQuery(breakpoints.up('sm'));
     const handleOpenDrawer = () => setMobileOpen(true);
 
-    const { user, isAuthLoading, isAuthError } = useAuth();
+    const { isAuthenticated, isAuthLoading, isAuthError } = useAuth();
+    const { data: user, isLoading: isUserLoading } = useGetUserQuery(
+        undefined,
+        {
+            skip: !isAuthenticated,
+        },
+    );
 
-    if (isAuthLoading) return <Loader />;
-    if (!user || isAuthError)
-        return (
-            <Error
-                variant="page"
-                statusCode={STATUS_CODES.INTERNAL_SERVER_ERROR}
-            />
-        );
+    if (isAuthLoading || isUserLoading) return <Loader />;
+    if (!user || isAuthError) throw new Error('Something went wrong');
 
     return (
         <ContentLayout
