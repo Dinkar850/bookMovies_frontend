@@ -102,7 +102,7 @@ export const CinemaSlots = () => {
             ...selectedFilters,
         },
         {
-            skip: !cinemaId || !cinema || isDateValid,
+            skip: !cinemaId || !cinema || !isDateValid,
         },
     );
 
