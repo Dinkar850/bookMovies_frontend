@@ -36,7 +36,7 @@ import {
     useGetMovieBySlugQuery,
     useGetSlotDetailsQuery,
 } from '@services';
-import { setSelectedSeats } from '@slice';
+import { clearSelectedSeats, setSelectedSeats } from '@slice';
 import { RootState } from '@store';
 import {
     durationFormatter,
@@ -77,6 +77,7 @@ export const SeatSelection = () => {
             }).unwrap();
 
             setOpenConfirmDialog(false);
+            dispatch(clearSelectedSeats(slotId));
             void navigate(`/${ROUTES.PROFILE}`);
         } catch (error) {
             console.error(BOOKING_ERROR_MESSAGES.BOOKING_FAILED, error);
