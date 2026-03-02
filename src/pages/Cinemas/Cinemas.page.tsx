@@ -238,31 +238,6 @@ export const Cinemas = () => {
                                           />
                                       </Link>
                                   ))}
-                            <InfoCard
-                                className={classes.card}
-                                title={'potato'}
-                                description={'tomato'}
-                                chipArray={['papeeta']}
-                            />
-                            <InfoCard
-                                className={classes.card}
-                                title={'potato'}
-                                description={'tomato'}
-                                chipArray={['papeeta']}
-                            />
-                            <InfoCard
-                                className={classes.card}
-                                title={'potato'}
-                                description={'tomato'}
-                                chipArray={['papeeta']}
-                            />
-                            <InfoCard
-                                className={classes.card}
-                                title={'potato'}
-                                description={'tomato'}
-                                chipArray={['papeeta']}
-                                sx={{ minHeight: 223 }}
-                            />
                         </Grid>
                         {/* Sentinel */}
                         {observerEnabled && <Box ref={observerRef} />}
