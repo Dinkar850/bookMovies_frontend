@@ -12,3 +12,8 @@ export interface NamedEntity {
      */
     name: string;
 }
+
+/**
+ * Type for auth location state
+ */
+export type AuthLocationState = { from?: string };

@@ -66,8 +66,19 @@ export interface FormField<T extends FieldValues> {
      */
     disabled?: boolean;
 
+    /**
+     * Text on upload button
+     */
     uploadText?: string;
+
+    /**
+     * Files supported on upload
+     */
     accept?: string;
+
+    /**
+     * Custom class styles passed to this component
+     */
     inputClassName?: string;
 
     /**

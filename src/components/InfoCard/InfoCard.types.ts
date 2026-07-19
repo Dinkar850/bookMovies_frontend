@@ -1,9 +1,9 @@
-import { CardMediaProps } from '@mui/material';
+import { CardMediaProps, CardProps } from '@mui/material';
 
 /**
  * Props for InfoCard component
  */
-export interface InfoCardProps {
+export interface InfoCardProps extends CardProps {
     /**
      * Primary title text
      */

@@ -27,6 +27,7 @@ export const SeatStructure = ({
         (acc, seat) => {
             acc[seat.seatRow] = acc[seat.seatRow] || [];
             acc[seat.seatRow].push(seat);
+            acc[seat.seatRow].sort((a, b) => a.seatNumber - b.seatNumber);
 
             return acc;
         },

@@ -6,4 +6,6 @@ export interface AuthState {
      * Current user's access token
      */
     accessToken: string | null;
+
+    isAuthenticated: boolean;
 }

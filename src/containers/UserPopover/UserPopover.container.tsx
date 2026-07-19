@@ -17,7 +17,6 @@ import {
 
 import { Avatar, Chip, GlassCard } from '@components';
 import { ROUTES } from '@constants';
-import { useAuth } from '@hooks';
 import { useLogoutMutation } from '@services';
 import { isFetchBaseQueryError } from '@utils';
 
@@ -26,6 +25,7 @@ import { UserPopoverProps } from './UserPopover.types';
 
 export const UserPopover = ({
     onCloseUserPopover,
+    user,
     ...props
 }: UserPopoverProps) => {
     const {
@@ -35,10 +35,8 @@ export const UserPopover = ({
     } = useStyles();
 
     const [logout] = useLogoutMutation();
-    const { user } = useAuth();
 
     // Avatar on header ensures that user is authenticated and loaded before accessing this user popover through clicking Avatar, and so has been loosely handled
-    if (!user) return;
 
     /**
      * Handles logout functionality and error logging

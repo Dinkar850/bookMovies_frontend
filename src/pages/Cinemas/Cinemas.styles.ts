@@ -51,6 +51,7 @@ export const useStyles = makeStyles()(
         card: {
             overflow: 'hidden',
             transition: 'box-shadow 0.3s ease',
+            minHeight: pxToRem(223),
         },
 
         textField: {

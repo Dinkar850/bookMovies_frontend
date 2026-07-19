@@ -53,6 +53,7 @@ import { useStyles } from './Movies.styles';
 export const Movies = () => {
     const [movies, setMovies] = useState<MovieList[]>([]);
     const [cursor, setCursor] = useState<string | null>(null);
+    const [observerEnabled, setObserverEnabled] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
     const cityId = useSelector((state: RootState) => state.city.selectedCityId);
     const [searchParams, setSearchParams] = useSearchParams();
@@ -118,6 +119,21 @@ export const Movies = () => {
         );
     }, [data]);
 
+    // Responsible for enabling intersection observer based on data presence
+    useEffect(() => {
+        if (!data) return;
+
+        // enable observer only if first page has data
+        if (data.movies.length > 0) {
+            setObserverEnabled(true);
+        }
+
+        // disable observer if no next page
+        if (!data.nextCursor) {
+            setObserverEnabled(false);
+        }
+    }, [data]);
+
     // Enables debouncing on search for setting in url params and setting search param key
     useEffect(() => {
         setSearchParams((prev) => {
@@ -135,7 +151,7 @@ export const Movies = () => {
 
     // Obtains the ref returned by the intersection observer hook to be attached to the senitel element
     const observerRef = useIntersectionObserver({
-        enabled: !!data?.nextCursor,
+        enabled: observerEnabled,
         onIntersect: () => {
             if (!data?.nextCursor || isFetching) return;
 
@@ -292,52 +308,55 @@ export const Movies = () => {
                         }}
                     />
                 ) : (
-                    <Grid
-                        gap={4}
-                        minWidth={150}
-                        widths={{ xs: 200, sm: 232 }}
-                        gaps={{ sm: 10 }}
-                    >
-                        {isFetching && !movies.length
-                            ? Array.from({
-                                  length: MOVIE_SKELETONS_COUNT,
-                              }).map((_, index) => (
-                                  <InfoCard
-                                      key={index}
-                                      isLoading
-                                      className={classes.skeletonItem}
-                                  />
-                              ))
-                            : movies.map((movie) => (
-                                  <Link
-                                      key={movie.id}
-                                      to={`/${ROUTES.MOVIES}/${movie.slug}`}
-                                      className={classes.noDecoration}
-                                  >
+                    <>
+                        <Grid
+                            gap={4}
+                            minWidth={150}
+                            widths={{ xs: 200, sm: 232 }}
+                            gaps={{ sm: 10 }}
+                        >
+                            {isFetching && !movies.length
+                                ? Array.from({
+                                      length: MOVIE_SKELETONS_COUNT,
+                                  }).map((_, index) => (
                                       <InfoCard
-                                          className={classes.card}
-                                          cardMedia={{
-                                              image:
-                                                  movie.coverImage ??
-                                                  placeholderImage,
-                                              title: movie.name,
-                                          }}
-                                          subtitle={movie.name}
-                                          chipArray={movie.genres}
+                                          key={index}
+                                          isLoading
+                                          className={classes.skeletonItem}
                                       />
-                                  </Link>
-                              ))}
-                    </Grid>
-                )}
+                                  ))
+                                : movies.map((movie) => (
+                                      <Link
+                                          key={movie.id}
+                                          to={`/${ROUTES.MOVIES}/${movie.slug}`}
+                                          className={classes.noDecoration}
+                                      >
+                                          <InfoCard
+                                              className={classes.card}
+                                              cardMedia={{
+                                                  image:
+                                                      movie.coverImage ??
+                                                      placeholderImage,
+                                                  title: movie.name,
+                                              }}
+                                              subtitle={movie.name}
+                                              chipArray={movie.genres}
+                                          />
+                                      </Link>
+                                  ))}
+                            {/* Sentinel */}
+                            {observerEnabled && (
+                                <Box ref={observerRef} sx={{ height: 1 }} />
+                            )}
+                        </Grid>
 
-                {/* Sentinel */}
-                <div ref={observerRef} />
-
-                {isFetching && movies.length > 0 && (
-                    <CircularProgress
-                        color="secondary"
-                        sx={{ margin: '0 auto', display: 'flex' }}
-                    />
+                        {isFetching && movies.length > 0 && (
+                            <CircularProgress
+                                color="secondary"
+                                sx={{ margin: '0 auto', display: 'flex' }}
+                            />
+                        )}
+                    </>
                 )}
             </Box>
         </ContentLayout>

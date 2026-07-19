@@ -73,6 +73,9 @@ export const MovieSlots = () => {
 
     const isTab = useMediaQuery(breakpoints.up('xs'));
 
+    const isDateValid =
+        selectedFilters.date && isValidDate(selectedFilters.date[0] as string);
+
     // Injects today's date into URL if missing or invalid date is passed
     useEffect(() => {
         const dateFromUrl = selectedFilters.date?.[0] as string;
@@ -102,7 +105,7 @@ export const MovieSlots = () => {
             ...selectedFilters,
         },
         {
-            skip: !slug || !cityId,
+            skip: !slug || !cityId || !isDateValid,
         },
     );
 

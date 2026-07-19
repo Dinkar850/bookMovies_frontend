@@ -36,6 +36,7 @@ import { useStyles } from './Cinemas.styles';
 export const Cinemas = () => {
     const [cinemas, setCinemas] = useState<CinemaList[]>([]);
     const [cursor, setCursor] = useState<string | null>(null);
+    const [observerEnabled, setObserverEnabled] = useState(false);
     const cityId = useSelector((state: RootState) => state.city.selectedCityId);
     const { data: cities } = useGetCitiesQuery();
     const [searchParams, setSearchParams] = useSearchParams();
@@ -64,6 +65,21 @@ export const Cinemas = () => {
         setCinemas((prev) =>
             cursor === null ? data.cinemas : [...prev, ...data.cinemas],
         );
+    }, [data]);
+
+    // Responsible for enabling intersection observer based on data presence
+    useEffect(() => {
+        if (!data) return;
+
+        // enable observer only if first page has data
+        if (data.cinemas.length > 0) {
+            setObserverEnabled(true);
+        }
+
+        // disable observer if no next page
+        if (!data.nextCursor) {
+            setObserverEnabled(false);
+        }
     }, [data]);
 
     // Enables debouncing on search for setting in url params and setting search param key
@@ -116,7 +132,7 @@ export const Cinemas = () => {
 
     // Obtains the ref returned by the intersection observer hook to be attached to the senitel element
     const observerRef = useIntersectionObserver({
-        enabled: !!data?.nextCursor,
+        enabled: observerEnabled,
         onIntersect: () => {
             if (!data?.nextCursor || isFetching) return;
 
@@ -191,41 +207,42 @@ export const Cinemas = () => {
                         }}
                     />
                 ) : (
-                    <Grid
-                        gap={4}
-                        minWidth={150}
-                        widths={{ xs: 200, sm: 232 }}
-                        gaps={{ sm: 10 }}
-                    >
-                        {isFetching && !cinemas.length
-                            ? Array.from({
-                                  length: CINEMA_SKELETONS_COUNT,
-                              }).map((_, index) => (
-                                  <InfoCard
-                                      key={index}
-                                      isLoading
-                                      className={classes.skeletonItem}
-                                  />
-                              ))
-                            : cinemas.map((cinema) => (
-                                  <Link
-                                      to={`/${ROUTES.CINEMAS}/${cinema.id}/${ROUTES.SLOTS}`}
-                                      className={classes.noDecoration}
-                                      key={cinema.id}
-                                  >
+                    <>
+                        <Grid
+                            gap={4}
+                            minWidth={150}
+                            widths={{ xs: 200, sm: 232 }}
+                            gaps={{ sm: 10 }}
+                        >
+                            {isFetching && !cinemas.length
+                                ? Array.from({
+                                      length: CINEMA_SKELETONS_COUNT,
+                                  }).map((_, index) => (
                                       <InfoCard
-                                          className={classes.card}
-                                          title={cinema.name}
-                                          description={cinema.address}
-                                          chipArray={[cinema.city]}
+                                          key={index}
+                                          isLoading
+                                          className={classes.skeletonItem}
                                       />
-                                  </Link>
-                              ))}
-                    </Grid>
+                                  ))
+                                : cinemas.map((cinema) => (
+                                      <Link
+                                          to={`/${ROUTES.CINEMAS}/${cinema.id}/${ROUTES.SLOTS}`}
+                                          className={classes.noDecoration}
+                                          key={cinema.id}
+                                      >
+                                          <InfoCard
+                                              className={classes.card}
+                                              title={cinema.name}
+                                              description={cinema.address}
+                                              chipArray={[cinema.city]}
+                                          />
+                                      </Link>
+                                  ))}
+                        </Grid>
+                        {/* Sentinel */}
+                        {observerEnabled && <Box ref={observerRef} />}
+                    </>
                 )}
-
-                {/* Sentinel */}
-                <div ref={observerRef} />
 
                 {isFetching && cinemas.length > 0 && (
                     <CircularProgress

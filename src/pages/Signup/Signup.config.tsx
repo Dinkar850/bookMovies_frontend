@@ -14,7 +14,7 @@ export const signupKeyMap: Record<string, keyof SignupForm> = {
 const signupFormFields = [
     {
         name: 'firstName',
-        label: 'First Name',
+        label: 'First Name *',
         type: 'text',
         placeholderText: 'James',
         startIcon: <Person />,
@@ -30,7 +30,7 @@ const signupFormFields = [
     },
     {
         name: 'email',
-        label: 'Email',
+        label: 'Email *',
         type: 'email',
         placeholderText: 'jamesarthur@gmail.com',
         startIcon: <Email />,
@@ -38,7 +38,7 @@ const signupFormFields = [
     },
     {
         name: 'phoneNumber',
-        label: 'Phone Number',
+        label: 'Phone Number *',
         type: 'number',
         placeholderText: '9999999999',
         startIcon: <Phone />,
@@ -46,14 +46,14 @@ const signupFormFields = [
     },
     {
         name: 'password',
-        label: 'Password',
+        label: 'Password *',
         type: 'password',
         placeholderText: '********',
         autocomplete: 'new-password',
     },
     {
         name: 'confirmPassword',
-        label: 'Confirm Password',
+        label: 'Confirm Password *',
         type: 'password',
         placeholderText: '********',
         autocomplete: 'new-password',
