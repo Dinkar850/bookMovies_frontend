@@ -11,7 +11,7 @@ import { AnyObjectSchema } from 'yup';
 /**
  * Defines the type of input field being included
  */
-export type FieldType = 'text' | 'email' | 'password' | 'number';
+export type FieldType = 'text' | 'email' | 'password' | 'number' | 'file';
 
 /**
  * Defines the type of autocomplete tokens used by browser for recognising auto generated fields
@@ -58,7 +58,17 @@ export interface FormField<T extends FieldValues> {
     /**
      * Placeholder text to be rendered at each field
      */
-    placeholderText: string;
+    placeholderText?: string;
+
+    /**
+     * Disabled for each field
+     * @default false
+     */
+    disabled?: boolean;
+
+    uploadText?: string;
+    accept?: string;
+    inputClassName?: string;
 
     /**
      * Autocomplete token to be used by each field

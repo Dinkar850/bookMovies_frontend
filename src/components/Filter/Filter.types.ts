@@ -4,7 +4,7 @@ export interface FilterItem {
     /**
      * Unique identifier for the filter item
      */
-    key: number;
+    key: number | string;
 
     /**
      * Display value for the filter item
@@ -29,7 +29,7 @@ export interface FilterSection {
     /**
      * UI control type used to render the filter
      */
-    uiType: 'chips' | 'date';
+    uiType: 'chips' | 'date' | 'select';
 
     /**
      * Selection behavior for the filter values
@@ -61,6 +61,11 @@ export interface FilterSection {
      * Converts serialized value back into string form
      */
     deserializeValue?: (value: number | string) => string;
+
+    /**
+     * Text to be on placeholder of select or other elements
+     */
+    placeholderText?: string;
 }
 
 /**
@@ -96,4 +101,10 @@ export interface FilterProps extends StackProps {
      * Whether or not whole filter component is clearable
      */
     isClearable?: boolean;
+
+    /**
+     * Orientation of all filters (vertical / horizontal)
+     * @default vertical
+     */
+    orientation?: 'vertical' | 'horizontal';
 }

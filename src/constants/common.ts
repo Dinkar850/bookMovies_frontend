@@ -64,3 +64,11 @@ export const FORM_VALIDATION_CONSTANTS = {
  * @constants
  */
 export const TODAY = dayjs().format();
+/**
+ * Constant for  booking status
+ * @constants
+ */
+export const BOOKING_STATUS = {
+    CANCELLED: 'cancelled',
+    BOOKED: 'booked',
+} as const;

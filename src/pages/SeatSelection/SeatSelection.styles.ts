@@ -151,10 +151,6 @@ export const useStyles = makeStyles<{ img?: string | null }>()(
         bookTicketButton: {
             padding: spacing(3, 6),
 
-            '&:disabled': {
-                color: alpha(palette.common.black, 0.5),
-            },
-
             [breakpoints.up('xs')]: {
                 padding: spacing(6, 15),
             },

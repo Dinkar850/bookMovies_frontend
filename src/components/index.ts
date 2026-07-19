@@ -18,3 +18,4 @@ export * from './SlotItem';
 export * from './SeatStructure';
 export * from './Seat';
 export * from './ConfirmDialogue';
+export * from './BookingItem';

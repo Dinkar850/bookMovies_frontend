@@ -1,7 +1,7 @@
 const WHITE = '#FFFF';
-const GREEN = { 100: '#41d495ff', 800: '#03543F' } as const;
+const GREEN = { 100: '#b1eeafff', 200: '#35da2fff', 800: '#165403ff' } as const;
 const BLUE = { 100: '#64a8f0ff', 800: '#1E429F' } as const;
-const RED = { 100: '#f07d7dff', 200: '#f55757ff', 800: '#9B1C1C' } as const;
+const RED = { 100: '#f07d7dff', 200: '#ff6464ff', 800: '#9B1C1C' } as const;
 
 const INDIGO = {
     100: '#e6edf2',
@@ -82,6 +82,7 @@ export const COLORS = {
     TEXT: {
         PRIMARY: LIGHT_BLUE[100],
         SECONDARY: INDIGO[300],
+        DISABLED: INDIGO[400],
     },
 
     BACKGROUND: {
@@ -91,8 +92,9 @@ export const COLORS = {
     },
 
     SUCCESS: {
-        MAIN: GREEN[100],
+        MAIN: GREEN[200],
         TEXT: GREEN[800],
+        LIGHT: GREEN[100],
     },
 
     ERROR: {

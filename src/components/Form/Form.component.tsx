@@ -35,8 +35,9 @@ export const Form = <T extends FieldValues>({
     const {
         control,
         handleSubmit,
-        formState: { isSubmitting, errors },
+        formState: { isDirty, isSubmitting, errors },
         setError,
+        setValue,
     } = methods;
 
     const {
@@ -67,12 +68,60 @@ export const Form = <T extends FieldValues>({
                     name={field.name}
                     control={control}
                     render={({ field: rhfField, fieldState: { error } }) => {
+                        if (field.type === 'file') {
+                            return (
+                                <Stack sx={{ mb: 2 }}>
+                                    <Box component="label">
+                                        <Typography
+                                            lines={2}
+                                            variant="caption"
+                                            color={palette.text.secondary}
+                                        >
+                                            {field.label.toUpperCase()}
+                                        </Typography>
+                                    </Box>
+
+                                    <input
+                                        type="file"
+                                        accept={field.accept}
+                                        className={field.inputClassName}
+                                        disabled={field.disabled}
+                                        onChange={(e) => {
+                                            const file =
+                                                e.target.files &&
+                                                e.target.files.length > 0
+                                                    ? e.target.files[0]
+                                                    : null;
+
+                                            setValue(
+                                                field.name,
+                                                file as T[typeof field.name],
+                                                {
+                                                    shouldDirty: true,
+                                                    shouldTouch: true,
+                                                    shouldValidate: true,
+                                                },
+                                            );
+                                        }}
+                                    />
+
+                                    {error && (
+                                        <Typography
+                                            variant="caption"
+                                            color="error"
+                                        >
+                                            {error.message}
+                                        </Typography>
+                                    )}
+                                </Stack>
+                            );
+                        }
+
                         const InputComponent =
                             field.type === 'password'
                                 ? PasswordField
                                 : TextField;
 
-                        // ref keeps the default behaviour of auto field focus provided by react-hook-form for MUI Textfield
                         const { ref, ...rest } = rhfField;
 
                         return (
@@ -89,22 +138,22 @@ export const Form = <T extends FieldValues>({
                                         {field.label.toUpperCase()}
                                     </Typography>
                                 </Box>
+
                                 <InputComponent
                                     {...rest}
                                     id={`${id}-${field.name}`}
                                     inputRef={ref}
                                     className={classes.textField}
-                                    fullWidth={true}
+                                    fullWidth
                                     type={
                                         field.type !== 'password'
                                             ? field.type
                                             : undefined
                                     }
                                     error={!!error}
-                                    helperText={
-                                        error?.message ? error.message : ' '
-                                    }
-                                    placeholder={field.placeholderText}
+                                    helperText={error?.message ?? ' '}
+                                    placeholder={field.placeholderText ?? ''}
+                                    disabled={field.disabled ?? false}
                                     autoComplete={field.autocomplete}
                                     slotProps={{
                                         input: {
@@ -113,7 +162,6 @@ export const Form = <T extends FieldValues>({
                                                     {field.startIcon}
                                                 </InputAdornment>
                                             ),
-
                                             endAdornment: field.endIcon && (
                                                 <InputAdornment position="end">
                                                     {field.endIcon}
@@ -132,7 +180,7 @@ export const Form = <T extends FieldValues>({
                 type="submit"
                 aria-label={submitLabel}
                 variant="glow"
-                disabled={isSubmitting}
+                disabled={!isDirty || isSubmitting}
             >
                 {submitLabel}
             </Button>

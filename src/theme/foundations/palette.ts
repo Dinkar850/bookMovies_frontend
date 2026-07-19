@@ -23,11 +23,13 @@ export const palette: PaletteOptions = {
     text: {
         primary: COLORS.TEXT.PRIMARY,
         secondary: COLORS.TEXT.SECONDARY,
+        disabled: COLORS.TEXT.DISABLED,
     },
 
     success: {
         main: COLORS.SUCCESS.MAIN,
         contrastText: COLORS.SUCCESS.TEXT,
+        light: COLORS.SUCCESS.LIGHT,
     },
 
     error: {

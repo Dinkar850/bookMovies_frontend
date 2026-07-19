@@ -19,11 +19,33 @@ export const userApi = baseApi.injectEndpoints({
                 phoneNumber: response.phone_number,
                 profileImage: response.profile_image,
             }),
+
             providesTags: ['User'],
+        }),
+
+        updateProfile: builder.mutation<void, User>({
+            query: ({ firstName, lastName, phoneNumber, profileImage }) => {
+                const formData = new FormData();
+
+                formData.append('first_name', firstName);
+                formData.append('last_name', lastName);
+                formData.append('phone_number', phoneNumber);
+
+                if (profileImage) {
+                    formData.append('profile_image', profileImage);
+                }
+
+                return {
+                    url: BACKEND_ROUTES.USER,
+                    method: 'PATCH',
+                    body: formData,
+                };
+            },
+            invalidatesTags: ['User'],
         }),
     }),
 
     overrideExisting: false,
 });
 
-export const { useGetUserQuery } = userApi;
+export const { useGetUserQuery, useUpdateProfileMutation } = userApi;

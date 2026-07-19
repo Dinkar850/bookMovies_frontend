@@ -54,6 +54,10 @@ export const MuiButton: Components<Theme>['MuiButton'] = {
                     boxShadow: `0 0 ${theme.typography.pxToRem(24)} ${alpha(theme.palette.secondary.light, 0.5)}`,
                     transform: 'scale(1.03) translateY(-1px)',
                 },
+
+                '&:disabled': {
+                    color: alpha(theme.palette.common.black, 0.5),
+                },
             }),
         },
         {

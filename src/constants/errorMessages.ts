@@ -66,4 +66,7 @@ export const SLOT_ERROR_MESSAGES = {
  */
 export const BOOKING_ERROR_MESSAGES = {
     BOOKING_FAILED: 'Booking failed. Please try again.',
+    NO_BOOKINGS_FOUND: 'No bookings found',
+    NO_BOOKINGS_DESCRIPTION: 'No bookings found for this user',
+    CANCELLATION_FAILED: 'Failed to cancel this booking. Try again!',
 };

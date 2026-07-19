@@ -19,10 +19,16 @@ export const useStyles = makeStyles()(
             },
 
             [`& .${outlinedInputClasses.root}`]: {
-                borderColor: palette.secondary.main,
+                '&:not(.Mui-disabled):hover': {
+                    backgroundColor: alpha(palette.background.paper, 0.3),
+
+                    [`& .${outlinedInputClasses.notchedOutline}`]: {
+                        borderColor: palette.text.secondary,
+                    },
+                },
 
                 '&.Mui-focused': {
-                    fieldset: {
+                    [`& .${outlinedInputClasses.notchedOutline}`]: {
                         borderColor: palette.secondary.main,
                     },
 
@@ -34,15 +40,13 @@ export const useStyles = makeStyles()(
                         color: palette.secondary.main,
                     },
                 },
-            },
 
-            '&:hover': {
-                [`& .${outlinedInputClasses.notchedOutline}`]: {
-                    borderColor: palette.text.secondary,
-                },
+                '&.Mui-disabled': {
+                    backgroundColor: 'transparent',
 
-                [`& .${outlinedInputClasses.root}`]: {
-                    backgroundColor: alpha(palette.background.paper, 0.3),
+                    [`& .${outlinedInputClasses.notchedOutline}`]: {
+                        borderColor: alpha(palette.text.secondary, 0.2),
+                    },
                 },
             },
         },

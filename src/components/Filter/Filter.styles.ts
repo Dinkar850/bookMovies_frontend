@@ -21,6 +21,22 @@ export const useStyles = makeStyles()(
             left: pxToRem(6),
         },
 
+        selectFilter: {
+            '& .MuiOutlinedInput-notchedOutline': {
+                borderColor: palette.primary.light,
+            },
+            '&:hover .MuiOutlinedInput-notchedOutline': {
+                borderColor: palette.primary.light,
+            },
+            '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                borderColor: palette.primary.light,
+                borderWidth: 2,
+            },
+            '& .MuiSelect-icon': {
+                color: palette.primary.light,
+            },
+        },
+
         header: {
             ...flexContainer(undefined, 'center', 'space-between'),
             padding: spacing(10, 0, 4, 0),

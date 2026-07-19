@@ -1,9 +1,18 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import dayjs, { Dayjs } from 'dayjs';
 
 import { KeyboardArrowDown, KeyboardArrowUp } from '@mui/icons-material';
-import { Box, Button, Chip, Collapse, Stack, Typography } from '@mui/material';
+import {
+    Box,
+    Button,
+    Chip,
+    Collapse,
+    MenuItem,
+    Select,
+    Stack,
+    Typography,
+} from '@mui/material';
 
 import { DatePicker } from '@components';
 import { DATE_FORMATS } from '@constants';
@@ -19,6 +28,7 @@ export const Filter = (props: FilterProps) => {
         onFilterChange,
         isClearable,
         title,
+        orientation,
         ...stackProps
     } = props;
 
@@ -31,6 +41,19 @@ export const Filter = (props: FilterProps) => {
     const [openSections, setOpenSections] = useState<Record<string, boolean>>(
         {},
     );
+
+    useEffect(() => {
+        const nextOpen: Record<string, boolean> = {};
+
+        sections.forEach((section) => {
+            const values = selected[section.queryParamName];
+            if (Array.isArray(values) && values.length > 0) {
+                nextOpen[section.queryParamName] = true;
+            }
+        });
+
+        setOpenSections((prev) => ({ ...prev, ...nextOpen }));
+    }, [selected, sections]);
 
     const toggleSection = (queryParam: string) => {
         setOpenSections((prev) => ({
@@ -59,7 +82,14 @@ export const Filter = (props: FilterProps) => {
                 </Box>
             )}
 
-            <Stack spacing={8}>
+            <Stack
+                spacing={8}
+                direction={
+                    orientation && orientation === 'horizontal'
+                        ? 'row'
+                        : 'column'
+                }
+            >
                 {sections.map((section, index) => {
                     const isCollapsable = section.showCollapsable !== false;
 
@@ -71,7 +101,6 @@ export const Filter = (props: FilterProps) => {
 
                     const content = (
                         <>
-                            {/* Date Filter */}
                             {section.uiType === 'date' && (
                                 <DatePicker
                                     format={DATE_FORMATS.YYYY_MM_DD}
@@ -106,7 +135,6 @@ export const Filter = (props: FilterProps) => {
                                 />
                             )}
 
-                            {/* Chip Filter */}
                             {section.uiType === 'chips' && (
                                 <Box className={classes.chipsContainer}>
                                     {section.items
@@ -154,6 +182,57 @@ export const Filter = (props: FilterProps) => {
                                             );
                                         })}
                                 </Box>
+                            )}
+                            {section.uiType === 'select' && (
+                                <Select
+                                    fullWidth
+                                    className={classes.selectFilter}
+                                    displayEmpty
+                                    value={selectedValues[0] ?? ''}
+                                    renderValue={(value) => {
+                                        if (!value) {
+                                            return (
+                                                <Typography color="text.secondary">
+                                                    {section.placeholderText ??
+                                                        'Select'}
+                                                </Typography>
+                                            );
+                                        }
+
+                                        const item = section.items?.find(
+                                            (i) => i.key === value,
+                                        );
+
+                                        return item
+                                            ? capitalizeFirstLetter(item.value)
+                                            : value;
+                                    }}
+                                    onChange={(event) => {
+                                        const value = event.target.value;
+
+                                        onFilterChange?.({
+                                            ...selected,
+                                            [section.queryParamName]:
+                                                value === '' ? [] : [value],
+                                        });
+                                    }}
+                                >
+                                    <MenuItem value="">
+                                        <Typography color="text.secondary">
+                                            {section.placeholderText ??
+                                                'Select'}
+                                        </Typography>
+                                    </MenuItem>
+
+                                    {section.items?.map((item) => (
+                                        <MenuItem
+                                            key={item.key}
+                                            value={item.key}
+                                        >
+                                            {capitalizeFirstLetter(item.value)}
+                                        </MenuItem>
+                                    ))}
+                                </Select>
                             )}
                         </>
                     );
